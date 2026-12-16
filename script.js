@@ -15,6 +15,38 @@
     const STUDIO_WHATSAPP = "919322342957";
     const THEME_STORAGE_KEY = "ns_theme";
 
+    /* ---------------- 3-Dot Bouncing Preloader ---------------- */
+    function initPageLoader() {
+        const loader = document.getElementById("pageLoader");
+        if (!loader) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            loader.classList.add("is-done");
+            return;
+        }
+
+        const startTime = Date.now();
+        const MIN_VISIBLE_MS = 380;
+        let dismissed = false;
+
+        const dismiss = () => {
+            if (dismissed) return;
+            dismissed = true;
+            const elapsed = Date.now() - startTime;
+            const remaining = Math.max(0, MIN_VISIBLE_MS - elapsed);
+            setTimeout(() => {
+                loader.classList.add("is-done");
+            }, remaining);
+        };
+
+        if (document.readyState === "complete") {
+            dismiss();
+        } else {
+            window.addEventListener("load", dismiss, { once: true });
+            setTimeout(dismiss, 1400);
+        }
+    }
+
     /* ---------------- Toast Feedback ---------------- */
     let toastEl = null;
     let toastTimer = null;
@@ -446,17 +478,37 @@
         }
     }
 
-    /* ---------------- Card Spotlight Depth ---------------- */
+    /* ---------------- Section & Card Hover Spotlights ---------------- */
     function initCardSpotlight() {
         if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        document.querySelectorAll(".card").forEach((card) => {
+        document.querySelectorAll(".card, .skill-card, .service-card, .contact-card:not(.static)").forEach((card) => {
             card.addEventListener("pointermove", (event) => {
                 const rect = card.getBoundingClientRect();
-                const x = event.clientX - rect.left;
-                const y = event.clientY - rect.top;
-                card.style.setProperty("--mouse-x", `${x}px`);
-                card.style.setProperty("--mouse-y", `${y}px`);
+                card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+                card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+            });
+        });
+
+        const hero = document.querySelector(".hero");
+        if (hero) {
+            hero.addEventListener("pointermove", (event) => {
+                const rect = hero.getBoundingClientRect();
+                hero.style.setProperty("--hero-x", `${event.clientX - rect.left}px`);
+                hero.style.setProperty("--hero-y", `${event.clientY - rect.top}px`);
+                hero.style.setProperty("--hero-spot-opacity", "1");
+            });
+            hero.addEventListener("pointerleave", () => {
+                hero.style.setProperty("--hero-spot-opacity", "0");
+            });
+        }
+
+        document.querySelectorAll(".cta-panel").forEach((panel) => {
+            panel.addEventListener("pointermove", (event) => {
+                const rect = panel.getBoundingClientRect();
+                panel.style.setProperty("--cta-x", `${event.clientX - rect.left}px`);
+                panel.style.setProperty("--cta-y", `${event.clientY - rect.top}px`);
             });
         });
     }
@@ -1122,6 +1174,7 @@
     }
 
     /* ---------------- Initialize Studio Engine ---------------- */
+    initPageLoader();
     initThemeToggle();
     initStudioClock();
     initActiveNav();
