@@ -536,6 +536,38 @@
         targets.forEach((el) => observer.observe(el));
     }
 
+    /* ---------------- Staggered Technical Arsenal Scroll Reveal ---------------- */
+    function initArsenalReveal() {
+        const cards = document.querySelectorAll(".arsenal-card");
+        if (!cards.length) return;
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced || !("IntersectionObserver" in window)) {
+            cards.forEach((card) => card.classList.add("is-revealed"));
+            return;
+        }
+
+        const revealCard = (card) => {
+            card.querySelectorAll(".arsenal-chip").forEach((chip, idx) => {
+                chip.style.transitionDelay = `${Math.min(idx * 40, 360)}ms`;
+            });
+            card.classList.add("is-revealed");
+        };
+
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    revealCard(entry.target);
+                    obs.unobserve(entry.target);
+                });
+            },
+            { threshold: 0.14, rootMargin: "0px 0px -32px 0px" }
+        );
+
+        cards.forEach((card) => observer.observe(card));
+    }
+
     /* ---------------- Navbar & Header Spotlight ---------------- */
     function initNavbarSpotlight() {
         if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -585,7 +617,7 @@
         if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        document.querySelectorAll(".card, .skill-card, .service-card, .contact-card:not(.static)").forEach((card) => {
+        document.querySelectorAll(".card, .skill-card, .arsenal-card, .service-card, .contact-card:not(.static)").forEach((card) => {
             card.addEventListener("pointermove", (event) => {
                 const rect = card.getBoundingClientRect();
                 card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
@@ -1409,6 +1441,7 @@
 
         const COMMANDS = [
             { title: "Featured Work & Case Studies", hint: "Section", run: () => { window.location.href = `${prefix}index.html#work`; } },
+            { title: "Technical Arsenal (Languages, AI, 3D & Tools)", hint: "Skills", run: () => { window.location.href = `${prefix}index.html#tech-arsenal`; } },
             { title: "Estimate Project Scope (INR / USD)", hint: "Calculator", run: () => { window.location.href = `${prefix}index.html#estimator`; } },
             { title: "Before vs. After Redesign Slider", hint: "Compare", run: () => { window.location.href = `${prefix}index.html#redesignSlider`; } },
             { title: "Case Study: MentorIND", hint: "Full-Stack", run: () => { window.location.href = `${prefix}work/mentorind.html`; } },
@@ -1551,6 +1584,7 @@
     initSmoothScroll();
     initGhostTypography();
     initRevealAnimations();
+    initArsenalReveal();
     initCardSpotlight();
     initNavbarSpotlight();
     initPerspectiveTilt();

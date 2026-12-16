@@ -7,39 +7,44 @@
 html[data-theme="dark"] {
     color-scheme: dark;
 
-    /* Canvas & Surfaces */
-    --bg-canvas: #08090d;
-    --bg-elevated: #10121a;
-    --bg-surface: #131620;
-    --bg-subtle: #181c28;
-    --bg-glass: rgba(8, 9, 13, 0.84);
-    --bg-drawer: #0a0b10;
-    --bg-mockup: #0b0d14;
-    --bg-mockup-bar: #131622;
+    /* Canvas & Real Smoked Glass Surfaces */
+    --bg-canvas: #060810;
+    --bg-elevated: rgba(16, 21, 36, 0.56);
+    --bg-surface: rgba(12, 16, 28, 0.44);
+    --bg-subtle: rgba(255, 255, 255, 0.055);
+    --bg-glass: rgba(6, 8, 16, 0.72);
+    --bg-drawer: #080b14;
+    --bg-mockup: rgba(11, 14, 24, 0.85);
+    --bg-mockup-bar: rgba(19, 24, 40, 0.85);
+    --bg-ba-after: #0e1322;
+    --bg-dialog: rgba(13, 18, 32, 0.88);
+    --glass-blur: blur(22px) saturate(165%);
+    --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 
     /* Typography Colors */
     --text-primary: #f4f5f7;
-    --text-secondary: #b5bcc9;
-    --text-muted: #7f8798;
-    --text-dim: #5d6474;
+    --text-secondary: #bcc4d2;
+    --text-muted: #848da0;
+    --text-dim: #626a7b;
 
     /* Brand Accent (Surgical Studio Teal) */
     --accent: #18e6c8;
     --accent-hover: #4df5dc;
     --accent-secondary: #38bdf8;
-    --accent-soft: rgba(24, 230, 200, 0.11);
-    --accent-border: rgba(24, 230, 200, 0.34);
+    --accent-soft: rgba(24, 230, 200, 0.12);
+    --accent-border: rgba(24, 230, 200, 0.36);
     --accent-ink: #041311;
 
-    /* Borders, Strokes & Ambient Grid */
-    --border-hairline: rgba(255, 255, 255, 0.085);
-    --border-strong: rgba(255, 255, 255, 0.18);
+    /* Borders, Strokes & Ambient Refraction */
+    --border-hairline: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.22);
     --ghost-stroke: rgba(244, 245, 247, 0.24);
-    --grid-line: rgba(255, 255, 255, 0.028);
-    --ambient-glow: rgba(24, 230, 200, 0.065);
-    --ambient-glow-alt: rgba(56, 189, 248, 0.05);
-    --shadow-soft: 0 22px 54px rgba(0, 0, 0, 0.52);
-    --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.65);
+    --grid-line: rgba(255, 255, 255, 0.03);
+    --ambient-glow: rgba(24, 230, 200, 0.11);
+    --ambient-glow-alt: rgba(56, 189, 248, 0.09);
+    --ambient-glow-violet: rgba(139, 92, 246, 0.08);
+    --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.48);
+    --shadow-hover: 0 26px 64px rgba(0, 0, 0, 0.62);
 
     /* Status & Semantic */
     --status-good: #22c55e;
@@ -50,39 +55,44 @@ html[data-theme="dark"] {
 html[data-theme="light"] {
     color-scheme: light;
 
-    /* Canvas & Surfaces — Warm Architectural Stone */
-    --bg-canvas: #f4f3ef;
-    --bg-elevated: #ffffff;
-    --bg-surface: #fbfaf7;
-    --bg-subtle: #eae8e1;
-    --bg-glass: rgba(244, 243, 239, 0.88);
-    --bg-drawer: #f4f3ef;
-    --bg-mockup: #f8f7f4;
-    --bg-mockup-bar: #eceae3;
+    /* Canvas & Real Frosted Crystal Glass Surfaces */
+    --bg-canvas: #ebf0f6;
+    --bg-elevated: rgba(255, 255, 255, 0.62);
+    --bg-surface: rgba(255, 255, 255, 0.42);
+    --bg-subtle: rgba(15, 23, 42, 0.048);
+    --bg-glass: rgba(235, 240, 246, 0.74);
+    --bg-drawer: #ebf0f6;
+    --bg-mockup: rgba(248, 250, 253, 0.9);
+    --bg-mockup-bar: rgba(226, 232, 240, 0.85);
+    --bg-ba-after: #ffffff;
+    --bg-dialog: rgba(255, 255, 255, 0.88);
+    --glass-blur: blur(22px) saturate(185%);
+    --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
 
     /* Typography Colors */
-    --text-primary: #111216;
-    --text-secondary: #424854;
-    --text-muted: #616875;
-    --text-dim: #7b8290;
+    --text-primary: #0f172a;
+    --text-secondary: #3b4454;
+    --text-muted: #5b6475;
+    --text-dim: #737d8f;
 
     /* Brand Accent — Deep Editorial Emerald-Teal */
     --accent: #0b7a6f;
     --accent-hover: #08635a;
-    --accent-secondary: #0369a1;
-    --accent-soft: rgba(11, 122, 111, 0.09);
+    --accent-secondary: #0284c7;
+    --accent-soft: rgba(11, 122, 111, 0.10);
     --accent-border: rgba(11, 122, 111, 0.34);
     --accent-ink: #ffffff;
 
-    /* Borders, Strokes & Ambient Grid */
-    --border-hairline: rgba(17, 18, 22, 0.1);
-    --border-strong: rgba(17, 18, 22, 0.22);
-    --ghost-stroke: rgba(17, 18, 22, 0.24);
-    --grid-line: rgba(17, 18, 22, 0.045);
-    --ambient-glow: rgba(11, 122, 111, 0.055);
-    --ambient-glow-alt: rgba(3, 105, 161, 0.045);
-    --shadow-soft: 0 16px 40px rgba(17, 18, 22, 0.065);
-    --shadow-hover: 0 22px 50px rgba(17, 18, 22, 0.11);
+    /* Borders, Strokes & Ambient Refraction */
+    --border-hairline: rgba(15, 23, 42, 0.10);
+    --border-strong: rgba(15, 23, 42, 0.20);
+    --ghost-stroke: rgba(15, 23, 42, 0.24);
+    --grid-line: rgba(15, 23, 42, 0.045);
+    --ambient-glow: rgba(16, 185, 129, 0.13);
+    --ambient-glow-alt: rgba(14, 165, 233, 0.14);
+    --ambient-glow-violet: rgba(99, 102, 241, 0.10);
+    --shadow-soft: 0 16px 42px rgba(15, 23, 42, 0.075);
+    --shadow-hover: 0 24px 54px rgba(15, 23, 42, 0.12);
 
     --status-good: #15803d;
     --status-warn: #b45309;
@@ -140,7 +150,7 @@ body {
     transition: background-color 0.28s ease, color 0.28s ease;
 }
 
-/* Subtle Architectural Draft Grid */
+/* Subtle Architectural Draft Grid + Glass Refraction Light Orbs */
 body::before {
     content: "";
     position: fixed;
@@ -151,6 +161,18 @@ body::before {
     background-size: 72px 72px;
     mask-image: radial-gradient(ellipse 92% 70% at 50% 22%, #000 35%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 92% 70% at 50% 22%, #000 35%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(620px circle at 14% 28%, var(--ambient-glow), transparent 65%),
+        radial-gradient(560px circle at 84% 48%, var(--ambient-glow-alt), transparent 65%),
+        radial-gradient(540px circle at 48% 84%, var(--ambient-glow-violet), transparent 68%);
     pointer-events: none;
     z-index: 0;
 }
@@ -4267,6 +4289,230 @@ html[data-theme="light"] .frost-card p {
     padding-top: 0;
 }
 
+/* ================= REAL FROSTED GLASS THEME SURFACES ================= */
+
+.card,
+.case-card,
+.skill-card,
+.compare-card,
+.scope-card,
+.estimator-panel,
+.estimator-summary,
+.hero-showcase,
+.info-card,
+.service-card,
+.contact-card,
+.brief-box,
+.faq-item,
+.milestone-drawer,
+.cta-panel,
+.legal-card,
+.founder-card,
+.ba-wrapper {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-rim), var(--shadow-soft);
+}
+
+.modal-dialog,
+.cmd-dialog {
+    background: var(--bg-dialog);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    box-shadow: var(--glass-rim), var(--shadow-hover);
+}
+
+.ba-layer-after {
+    background: var(--bg-ba-after);
+}
+
+/* ================= TECHNICAL ARSENAL & STAGGERED SCROLL REVEAL ================= */
+
+.arsenal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.arsenal-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 3vw, 32px);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-rim), var(--shadow-soft);
+    transition:
+        opacity 0.65s var(--ease-out),
+        transform 0.65s var(--ease-out),
+        border-color var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.js-enhanced .arsenal-card {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+}
+
+.js-enhanced .arsenal-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.arsenal-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+        var(--accent-soft),
+        transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.arsenal-card:hover::before {
+    opacity: 1;
+}
+
+.arsenal-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--glass-rim), var(--shadow-hover);
+}
+
+.arsenal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.arsenal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.arsenal-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.35s var(--ease-out), background-color 0.25s ease, color 0.25s ease;
+}
+
+.arsenal-card:hover .arsenal-icon {
+    transform: rotate(-6deg) scale(1.07);
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.arsenal-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.arsenal-head h3 {
+    font-size: 19.5px;
+    font-weight: 700;
+}
+
+.arsenal-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.arsenal-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.arsenal-subgroup-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 9px;
+}
+
+.arsenal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.arsenal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+        opacity 0.48s var(--ease-out),
+        transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color var(--transition-fast),
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.arsenal-chip::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.8;
+    flex-shrink: 0;
+}
+
+.js-enhanced .arsenal-chip {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+}
+
+.js-enhanced .arsenal-card.is-revealed .arsenal-chip {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.arsenal-chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
 /* ================= RESPONSIVE BREAKPOINTS ================= */
 
 @media (max-width: 1100px) {
@@ -4361,7 +4607,8 @@ html[data-theme="light"] .frost-card p {
     .grid-3,
     .case-deep-grid,
     .ba-mock-grid,
-    .milestone-drawer {
+    .milestone-drawer,
+    .arsenal-grid {
         grid-template-columns: 1fr;
     }
 
@@ -4461,7 +4708,9 @@ html[data-theme="light"] .frost-card p {
         transition-duration: 0.01ms !important;
     }
 
-    .js-enhanced .fade {
+    .js-enhanced .fade,
+    .js-enhanced .arsenal-card,
+    .js-enhanced .arsenal-chip {
         opacity: 1;
         transform: none;
     }
