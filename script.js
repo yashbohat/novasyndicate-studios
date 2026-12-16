@@ -1645,6 +1645,7 @@
         const listEl = document.getElementById("cmdList");
 
         const COMMANDS = [
+            { title: "Founder & Director: Yash Bohat", hint: "Leadership", run: () => { window.location.href = `${prefix}index.html#founder`; } },
             { title: "Featured Work & Case Studies", hint: "Section", run: () => { window.location.href = `${prefix}index.html#work`; } },
             { title: "Technical Arsenal (Languages, AI, 3D & Tools)", hint: "Skills", run: () => { window.location.href = `${prefix}index.html#tech-arsenal`; } },
             { title: "Estimate Project Scope (INR / USD)", hint: "Calculator", run: () => { window.location.href = `${prefix}index.html#estimator`; } },
@@ -1781,6 +1782,75 @@
         });
     }
 
+    /* ---------------- Animated Studio Metric Counters ---------------- */
+    function initMetricCounters() {
+        const counters = document.querySelectorAll("[data-count-to]");
+        if (!counters.length) return;
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const formatVal = (val, decimals, prefix, suffix) => {
+            const str = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+            return `${prefix}${str}${suffix}`;
+        };
+
+        const runCounter = (el) => {
+            const target = parseFloat(el.getAttribute("data-count-to") || "0");
+            const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+            const prefix = el.getAttribute("data-prefix") || "";
+            const suffix = el.getAttribute("data-suffix") || "";
+            if (prefersReduced) {
+                el.textContent = formatVal(target, decimals, prefix, suffix);
+                return;
+            }
+            const duration = 1150;
+            const startTime = performance.now();
+            const step = (now) => {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = formatVal(target * eased, decimals, prefix, suffix);
+                if (progress < 1) requestAnimationFrame(step);
+                else el.textContent = formatVal(target, decimals, prefix, suffix);
+            };
+            requestAnimationFrame(step);
+        };
+
+        if (prefersReduced || !("IntersectionObserver" in window)) {
+            counters.forEach(runCounter);
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    runCounter(entry.target);
+                    obs.unobserve(entry.target);
+                });
+            },
+            { threshold: 0.35 }
+        );
+        counters.forEach((el) => observer.observe(el));
+    }
+
+    /* ---------------- Tactile Magnetic CTA Buttons ---------------- */
+    function initMagneticButtons() {
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        document.querySelectorAll(".btn-primary, .nav-cta").forEach((btn) => {
+            btn.addEventListener("pointermove", (event) => {
+                const rect = btn.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 9;
+                const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 7;
+                btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+            });
+            btn.addEventListener("pointerleave", () => {
+                btn.style.transform = "";
+            });
+        });
+    }
+
     /* ---------------- Initialize Studio Engine ---------------- */
     initStudioIntro();
     initPageLoader();
@@ -1793,6 +1863,8 @@
     initSmoothScroll();
     initGhostTypography();
     initRevealAnimations();
+    initMetricCounters();
+    initMagneticButtons();
     initWorkShowcase();
     initSkillsReveal();
     initArsenalReveal();
