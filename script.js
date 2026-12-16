@@ -2077,6 +2077,347 @@
         window.addEventListener("resize", onScroll, { passive: true });
     }
 
+    /* ---------------- Your Name (Kimi no Na wa) Tiamat Splitting Comet Canvas ---------------- */
+    function initTiamatComet() {
+        const canvas = document.getElementById("tiamatCometCanvas");
+        if (!canvas || !canvas.getContext) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const ctx = canvas.getContext("2d");
+        let w = 0;
+        let h = 0;
+        let dpr = 1;
+        let rafId = null;
+
+        const stars = Array.from({ length: 68 }, () => ({
+            x: Math.random(),
+            y: Math.random() * 0.78,
+            r: 0.6 + Math.random() * 1.35,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.8 + Math.random() * 1.6,
+            warm: Math.random() > 0.72
+        }));
+
+        const embers = Array.from({ length: 42 }, (_, i) => ({
+            t: i / 42,
+            offset: (Math.random() - 0.5) * 24,
+            drift: 0.018 + Math.random() * 0.03,
+            r: 0.8 + Math.random() * 1.8,
+            hue: Math.random()
+        }));
+
+        let shooter = null;
+        let nextShootAt = 2400;
+
+        const resize = () => {
+            dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+
+        const bezierPt = (p0, p1, p2, t) => {
+            const u = 1 - t;
+            return {
+                x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+                y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
+            };
+        };
+
+        const render = (now) => {
+            ctx.clearRect(0, 0, w, h);
+            const isLight = document.documentElement.getAttribute("data-theme") === "light";
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const scrollProg = Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll));
+            const sec = now * 0.001;
+
+            // 1. Subtle dusk amber glow at horizon + twinkling sky stars
+            if (!isLight) {
+                const dusk = ctx.createRadialGradient(w * 0.25, h * 0.96, 20, w * 0.35, h * 0.98, Math.max(w, h) * 0.65);
+                dusk.addColorStop(0, "rgba(251, 146, 60, 0.09)");
+                dusk.addColorStop(0.45, "rgba(139, 92, 246, 0.05)");
+                dusk.addColorStop(1, "rgba(6, 8, 16, 0)");
+                ctx.fillStyle = dusk;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            stars.forEach((s) => {
+                const alpha = (isLight ? 0.14 : 0.42) + Math.sin(sec * s.speed + s.phase) * (isLight ? 0.08 : 0.28);
+                ctx.fillStyle = s.warm
+                    ? `rgba(253, 224, 171, ${Math.max(0.04, alpha).toFixed(2)})`
+                    : `rgba(186, 230, 253, ${Math.max(0.04, alpha).toFixed(2)})`;
+                ctx.beginPath();
+                ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 2. Tiamat Comet Trajectory (top-right nebula tail sweeping diagonally across twilight sky)
+            const travel = Math.sin(sec * 0.18) * 0.03 + scrollProg * 0.22;
+            const pStart = { x: w * 1.06, y: h * (-0.06) };
+            const endY = w < 640 ? h * 0.22 : h * 0.48;
+            const endPt = { x: w * (w < 640 ? 0.22 : 0.16), y: endY };
+            const pCtrl = { x: w * 0.64, y: h * (0.08 + travel * 0.06) };
+            const headPos = bezierPt(pStart, pCtrl, endPt, Math.min(0.88, 0.62 + travel));
+
+            ctx.save();
+            ctx.globalCompositeOperation = isLight ? "source-over" : "lighter";
+
+            // Layer A: Broad ionized violet-magenta-cyan plasma ribbon tail
+            const nebulaGrad = ctx.createLinearGradient(pStart.x, pStart.y, headPos.x, headPos.y);
+            if (isLight) {
+                nebulaGrad.addColorStop(0, "rgba(139, 92, 246, 0.04)");
+                nebulaGrad.addColorStop(0.45, "rgba(56, 189, 248, 0.12)");
+                nebulaGrad.addColorStop(0.8, "rgba(14, 165, 233, 0.22)");
+                nebulaGrad.addColorStop(1, "rgba(255, 255, 255, 0.45)");
+            } else {
+                nebulaGrad.addColorStop(0, "rgba(139, 92, 246, 0.03)");
+                nebulaGrad.addColorStop(0.32, "rgba(217, 70, 239, 0.14)");
+                nebulaGrad.addColorStop(0.68, "rgba(56, 189, 248, 0.24)");
+                nebulaGrad.addColorStop(1, "rgba(224, 247, 255, 0.55)");
+            }
+
+            const steps = 28;
+            for (let pass = 0; pass < 3; pass++) {
+                ctx.beginPath();
+                const spread = pass === 0 ? 34 : pass === 1 ? 14 : 3.2;
+                ctx.lineWidth = spread;
+                ctx.lineCap = "round";
+                if (pass === 0) {
+                    ctx.strokeStyle = nebulaGrad;
+                } else if (pass === 1) {
+                    ctx.strokeStyle = isLight ? "rgba(14, 165, 233, 0.18)" : "rgba(56, 189, 248, 0.34)";
+                } else {
+                    ctx.strokeStyle = isLight ? "rgba(2, 132, 199, 0.45)" : "rgba(224, 249, 255, 0.92)";
+                }
+
+                for (let i = 0; i <= steps; i++) {
+                    const t = (i / steps) * Math.min(0.88, 0.62 + travel);
+                    const pt = bezierPt(pStart, pCtrl, endPt, t);
+                    if (i === 0) ctx.moveTo(pt.x, pt.y);
+                    else ctx.lineTo(pt.x, pt.y);
+                }
+                ctx.stroke();
+            }
+
+            // Layer B: Splitting amber/coral comet fragment (the iconic Kimi no Na wa split!)
+            const splitStart = bezierPt(pStart, pCtrl, endPt, 0.38);
+            const splitTip = {
+                x: headPos.x + w * 0.10,
+                y: headPos.y + h * (0.04 + scrollProg * 0.11)
+            };
+            const splitCtrl = {
+                x: (splitStart.x + splitTip.x) * 0.52,
+                y: (splitStart.y + splitTip.y) * 0.5 + 18
+            };
+            const splitGrad = ctx.createLinearGradient(splitStart.x, splitStart.y, splitTip.x, splitTip.y);
+            splitGrad.addColorStop(0, "rgba(168, 85, 247, 0)");
+            splitGrad.addColorStop(0.55, isLight ? "rgba(245, 158, 11, 0.28)" : "rgba(255, 107, 130, 0.38)");
+            splitGrad.addColorStop(1, isLight ? "rgba(217, 119, 6, 0.68)" : "rgba(254, 240, 138, 0.9)");
+
+            ctx.beginPath();
+            ctx.moveTo(splitStart.x, splitStart.y);
+            ctx.quadraticCurveTo(splitCtrl.x, splitCtrl.y, splitTip.x, splitTip.y);
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = splitGrad;
+            ctx.stroke();
+
+            // Glowing splinter fragment orb + halo
+            const fragGlow = ctx.createRadialGradient(splitTip.x, splitTip.y, 1, splitTip.x, splitTip.y, 16);
+            fragGlow.addColorStop(0, isLight ? "rgba(245, 158, 11, 0.85)" : "rgba(255, 244, 214, 0.95)");
+            fragGlow.addColorStop(0.45, "rgba(251, 146, 60, 0.38)");
+            fragGlow.addColorStop(1, "rgba(251, 146, 60, 0)");
+            ctx.fillStyle = fragGlow;
+            ctx.beginPath();
+            ctx.arc(splitTip.x, splitTip.y, 16, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Layer C: Main Tiamat Comet blazing core + 4-point star flare
+            const headBloom = ctx.createRadialGradient(headPos.x, headPos.y, 2, headPos.x, headPos.y, 38);
+            headBloom.addColorStop(0, isLight ? "rgba(255, 255, 255, 0.95)" : "rgba(240, 253, 255, 0.98)");
+            headBloom.addColorStop(0.28, isLight ? "rgba(56, 189, 248, 0.45)" : "rgba(56, 189, 248, 0.62)");
+            headBloom.addColorStop(0.65, "rgba(168, 85, 247, 0.16)");
+            headBloom.addColorStop(1, "rgba(24, 230, 200, 0)");
+            ctx.fillStyle = headBloom;
+            ctx.beginPath();
+            ctx.arc(headPos.x, headPos.y, 38, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Subtle cross diffraction flare on main comet head
+            ctx.strokeStyle = isLight ? "rgba(14, 165, 233, 0.45)" : "rgba(224, 249, 255, 0.72)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(headPos.x - 16, headPos.y);
+            ctx.lineTo(headPos.x + 16, headPos.y);
+            ctx.moveTo(headPos.x, headPos.y - 16);
+            ctx.lineTo(headPos.x, headPos.y + 16);
+            ctx.stroke();
+
+            // Layer D: Drifting ionized comet embers
+            embers.forEach((e) => {
+                e.t = (e.t - e.drift * 0.014 + 1) % 1;
+                const arcT = e.t * Math.min(0.86, 0.6 + travel);
+                const pt = bezierPt(pStart, pCtrl, endPt, arcT);
+                const ey = pt.y + e.offset * (1 - e.t * 0.5);
+                const ex = pt.x + Math.sin(sec + e.t * 9) * 4;
+                const a = (isLight ? 0.18 : 0.48) * Math.sin(e.t * Math.PI);
+                ctx.fillStyle = e.hue > 0.55
+                    ? `rgba(217, 70, 239, ${a.toFixed(2)})`
+                    : e.hue > 0.25
+                        ? `rgba(56, 189, 248, ${a.toFixed(2)})`
+                        : `rgba(253, 224, 71, ${a.toFixed(2)})`;
+                ctx.beginPath();
+                ctx.arc(ex, ey, e.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Layer E: Periodic fast shooting star meteor in upper sky
+            if (now > nextShootAt && !shooter) {
+                shooter = {
+                    x: w * (0.45 + Math.random() * 0.45),
+                    y: h * (0.04 + Math.random() * 0.18),
+                    vx: -(7 + Math.random() * 5),
+                    vy: 2.5 + Math.random() * 2,
+                    life: 1
+                };
+            }
+            if (shooter) {
+                shooter.x += shooter.vx;
+                shooter.y += shooter.vy;
+                shooter.life -= 0.032;
+                const sx2 = shooter.x - shooter.vx * 7;
+                const sy2 = shooter.y - shooter.vy * 7;
+                const sg = ctx.createLinearGradient(sx2, sy2, shooter.x, shooter.y);
+                sg.addColorStop(0, "rgba(56, 189, 248, 0)");
+                sg.addColorStop(1, `rgba(255, 255, 255, ${(shooter.life * (isLight ? 0.45 : 0.85)).toFixed(2)})`);
+                ctx.beginPath();
+                ctx.moveTo(sx2, sy2);
+                ctx.lineTo(shooter.x, shooter.y);
+                ctx.lineWidth = 1.6;
+                ctx.strokeStyle = sg;
+                ctx.stroke();
+                if (shooter.life <= 0) {
+                    shooter = null;
+                    nextShootAt = now + 3800 + Math.random() * 2800;
+                }
+            }
+
+            ctx.restore();
+            rafId = requestAnimationFrame(render);
+        };
+
+        const startLoop = () => {
+            if (!rafId && !document.hidden) rafId = requestAnimationFrame(render);
+        };
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            } else {
+                startLoop();
+            }
+        });
+        startLoop();
+    }
+
+    /* ---------------- Interactive Hero Showcase Live Preview Deck ---------------- */
+    function initHeroShowcaseTabs() {
+        const tabs = Array.from(document.querySelectorAll("#showcaseTabs .showcase-row[data-sc-img]"));
+        const previewImg = document.getElementById("showcasePreviewImg");
+        const previewLink = document.getElementById("showcasePreviewLink");
+        const previewCat = document.getElementById("showcasePreviewCat");
+        const previewTitle = document.getElementById("showcasePreviewTitle");
+        const previewCta = document.getElementById("showcasePreviewCta");
+        const urlBar = document.getElementById("showcaseUrl");
+        const progBar = document.getElementById("showcaseProgressBar");
+        const showcase = document.getElementById("heroShowcase");
+        if (!tabs.length || !previewImg) return;
+
+        let activeIdx = 0;
+        let timerId = null;
+        const CYCLE_MS = 4200;
+
+        const restartProgress = () => {
+            if (!progBar) return;
+            progBar.style.transition = "none";
+            progBar.style.transform = "scaleX(0)";
+            void progBar.offsetWidth;
+            progBar.style.transition = `transform ${CYCLE_MS}ms linear`;
+            progBar.style.transform = "scaleX(1)";
+        };
+
+        const selectSlide = (idx) => {
+            const tab = tabs[idx];
+            if (!tab) return;
+            activeIdx = idx;
+
+            tabs.forEach((t, i) => {
+                const isActive = i === idx;
+                t.classList.toggle("is-active", isActive);
+                t.setAttribute("aria-selected", String(isActive));
+            });
+
+            const imgSrc = tab.getAttribute("data-sc-img") || "";
+            const title = tab.getAttribute("data-sc-title") || "";
+            const cat = tab.getAttribute("data-sc-cat") || "";
+            const url = tab.getAttribute("data-sc-url") || "";
+            const href = tab.getAttribute("data-sc-href") || "#work";
+            const isExt = tab.getAttribute("data-sc-ext") === "true";
+            const cta = tab.getAttribute("data-sc-cta") || "Inspect \u2192";
+
+            previewImg.classList.add("is-swapping");
+            setTimeout(() => {
+                previewImg.setAttribute("src", imgSrc);
+                previewImg.setAttribute("alt", `${title} preview banner`);
+                if (previewTitle) previewTitle.textContent = title;
+                if (previewCat) previewCat.textContent = cat;
+                if (urlBar) urlBar.textContent = url;
+                if (previewCta) previewCta.textContent = cta;
+                if (previewLink) {
+                    previewLink.setAttribute("href", href);
+                    if (isExt) {
+                        previewLink.setAttribute("target", "_blank");
+                        previewLink.setAttribute("rel", "noopener");
+                    } else {
+                        previewLink.removeAttribute("target");
+                        previewLink.removeAttribute("rel");
+                    }
+                }
+                previewImg.classList.remove("is-swapping");
+            }, 130);
+
+            restartProgress();
+        };
+
+        const startCycle = () => {
+            clearInterval(timerId);
+            restartProgress();
+            timerId = setInterval(() => {
+                selectSlide((activeIdx + 1) % tabs.length);
+            }, CYCLE_MS);
+        };
+
+        tabs.forEach((tab, idx) => {
+            tab.addEventListener("click", () => {
+                selectSlide(idx);
+                startCycle();
+            });
+            tab.addEventListener("pointerenter", () => {
+                if (window.matchMedia("(hover: hover)").matches && idx !== activeIdx) {
+                    selectSlide(idx);
+                }
+            });
+        });
+
+        showcase?.addEventListener("pointerenter", () => clearInterval(timerId));
+        showcase?.addEventListener("pointerleave", startCycle);
+
+        startCycle();
+    }
+
     /* ---------------- Initialize Studio Engine ---------------- */
     initStudioIntro();
     initPageLoader();
@@ -2093,6 +2434,8 @@
     initMagneticButtons();
     initMobileScrollFX();
     initMusubiRibbon();
+    initTiamatComet();
+    initHeroShowcaseTabs();
     initWorkShowcase();
     initSkillsReveal();
     initArsenalReveal();

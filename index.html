@@ -152,6 +152,9 @@
     </div>
 </header>
 
+<!-- YOUR NAME (KIMI NO NA WA) TIAMAT COMET TWILIGHT SKY CANVAS -->
+<canvas id="tiamatCometCanvas" class="comet-canvas" aria-hidden="true"></canvas>
+
 <!-- YOUR NAME (KIMI NO NA WA) MUSUBI GROWING SCROLL RIBBON -->
 <div class="musubi-ribbon-layer" id="musubiRibbonWrap" aria-hidden="true">
     <svg class="musubi-ribbon-svg" viewBox="0 0 180 900" preserveAspectRatio="none">
@@ -242,41 +245,101 @@
                     </div>
                 </a>
 
-                <aside class="hero-showcase" aria-label="Recent Studio Shipments">
+                <aside class="hero-showcase" id="heroShowcase" aria-label="Interactive Production Preview Deck">
                     <div class="showcase-bar">
                         <div class="showcase-dots" aria-hidden="true">
                             <span></span><span></span><span></span>
                         </div>
-                        <span class="showcase-url">studio / shipped-work</span>
+                        <span class="showcase-url" id="showcaseUrl">mentorind.com</span>
+                        <span class="showcase-live-badge"><i class="live-dot" aria-hidden="true"></i>LIVE DECK</span>
+                    </div>
+                    <div class="showcase-progress-track" aria-hidden="true">
+                        <span class="showcase-progress-bar" id="showcaseProgressBar"></span>
                     </div>
                     <div class="showcase-body">
-                        <span class="showcase-label">Selected Production Builds</span>
-                        <div class="showcase-rows">
-                            <a href="work/mentorind.html" class="showcase-row">
-                                <div>
-                                    <div class="showcase-row-title">MentorIND</div>
-                                    <div class="showcase-row-sub">Mentorship &amp; career guidance platform</div>
+                        <div class="showcase-stage">
+                            <a href="https://mentorind.com/" target="_blank" rel="noopener" class="showcase-preview-box" id="showcasePreviewLink">
+                                <img src="assets/posters/mentorind.png" alt="MentorIND live homepage preview" id="showcasePreviewImg" class="showcase-preview-img">
+                                <div class="showcase-preview-scrim">
+                                    <div>
+                                        <span class="showcase-preview-cat" id="showcasePreviewCat">Full-Stack EdTech Platform</span>
+                                        <strong class="showcase-preview-title" id="showcasePreviewTitle">MentorIND</strong>
+                                    </div>
+                                    <span class="showcase-preview-cta" id="showcasePreviewCta">Visit Live &#8599;</span>
                                 </div>
-                                <span class="showcase-row-tag">Full-Stack</span>
-                            </a>
-                            <a href="work/ventoryx.html" class="showcase-row">
-                                <div>
-                                    <div class="showcase-row-title">Ventoryx</div>
-                                    <div class="showcase-row-sub">3D Warehouse Twin &amp; Operations App</div>
-                                </div>
-                                <span class="showcase-row-tag">3D + SaaS</span>
-                            </a>
-                            <a href="work/sai-supermart.html" class="showcase-row">
-                                <div>
-                                    <div class="showcase-row-title">Sai Supermart</div>
-                                    <div class="showcase-row-sub">Django &amp; PostgreSQL eCommerce Store</div>
-                                </div>
-                                <span class="showcase-row-tag">Commerce</span>
                             </a>
                         </div>
+
+                        <div class="showcase-head-row">
+                            <span class="showcase-label">Selected Production Builds</span>
+                            <span class="showcase-count">4 Featured &middot; 7 Total</span>
+                        </div>
+
+                        <div class="showcase-rows" id="showcaseTabs" role="tablist" aria-label="Switch featured project preview">
+                            <button type="button" class="showcase-row is-active" role="tab" aria-selected="true"
+                                data-sc-title="MentorIND"
+                                data-sc-cat="Full-Stack EdTech Platform"
+                                data-sc-url="mentorind.com"
+                                data-sc-img="assets/posters/mentorind.png"
+                                data-sc-href="https://mentorind.com/"
+                                data-sc-ext="true"
+                                data-sc-cta="Visit Live &#8599;">
+                                <div>
+                                    <div class="showcase-row-title">MentorIND</div>
+                                    <div class="showcase-row-sub">Django REST &middot; React &middot; PostgreSQL &middot; OTP</div>
+                                </div>
+                                <span class="showcase-row-tag">Live Site</span>
+                            </button>
+
+                            <button type="button" class="showcase-row" role="tab" aria-selected="false"
+                                data-sc-title="Ventoryx"
+                                data-sc-cat="3D Warehouse &amp; Operations SaaS"
+                                data-sc-url="ventoryx.arcada.app"
+                                data-sc-img="assets/posters/ventoryx.png"
+                                data-sc-href="https://ventoryx-sales-inventory-vhyp.arcada.app/login"
+                                data-sc-ext="true"
+                                data-sc-cta="Open App &#8599;">
+                                <div>
+                                    <div class="showcase-row-title">Ventoryx</div>
+                                    <div class="showcase-row-sub">3D Warehouse Twin &middot; Stock &amp; POS</div>
+                                </div>
+                                <span class="showcase-row-tag">3D + SaaS</span>
+                            </button>
+
+                            <button type="button" class="showcase-row" role="tab" aria-selected="false"
+                                data-sc-title="SaaSMetrics Revenue OS"
+                                data-sc-cat="Multi-Tenant MRR/ARR Analytics"
+                                data-sc-url="github.com/yashbohat/arrowstack-subscription-analytics-saas"
+                                data-sc-img="assets/posters/saasmetrics.png"
+                                data-sc-href="https://github.com/yashbohat/arrowstack-subscription-analytics-saas"
+                                data-sc-ext="true"
+                                data-sc-cta="View Repo &#8599;">
+                                <div>
+                                    <div class="showcase-row-title">SaaSMetrics OS</div>
+                                    <div class="showcase-row-sub">MRR/ARR Engine &middot; Quotas &amp; Webhooks</div>
+                                </div>
+                                <span class="showcase-row-tag">Analytics</span>
+                            </button>
+
+                            <button type="button" class="showcase-row" role="tab" aria-selected="false"
+                                data-sc-title="Sai Supermart"
+                                data-sc-cat="Django &amp; PostgreSQL eCommerce"
+                                data-sc-url="github.com/yashbohat/sai-supermart"
+                                data-sc-img="assets/posters/sai-supermart.png"
+                                data-sc-href="work/sai-supermart.html"
+                                data-sc-ext="false"
+                                data-sc-cta="Case Study &rarr;">
+                                <div>
+                                    <div class="showcase-row-title">Sai Supermart</div>
+                                    <div class="showcase-row-sub">Retail Catalog &middot; Cart &amp; Orders</div>
+                                </div>
+                                <span class="showcase-row-tag">Commerce</span>
+                            </button>
+                        </div>
+
                         <div class="showcase-footer">
-                            <span>UI/UX &rarr; Code &rarr; Custom Domain Launch</span>
-                            <a href="services.html">Full Scope &rarr;</a>
+                            <span>All 7 Live &amp; GitHub Systems</span>
+                            <a href="#work">Inspect All Posters &darr;</a>
                         </div>
                     </div>
                 </aside>
