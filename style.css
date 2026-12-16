@@ -2422,9 +2422,45 @@ html[data-theme="light"] .musubi-ribbon-layer {
 
 .case-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
     align-items: stretch;
+}
+
+.more-repos-block {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-hairline);
+}
+
+.more-repos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.more-repos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.more-repo-card {
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.more-repo-card h3 {
+    font-size: 17.5px;
+    margin-bottom: 8px;
+}
+
+.more-repo-card p {
+    font-size: 13.5px;
+    margin-bottom: 16px;
 }
 
 .case-card {
@@ -5336,6 +5372,7 @@ html[data-theme="light"] .frost-card p {
     .about-content,
     .compare-grid,
     .case-grid,
+    .more-repos-grid,
     .scope-grid,
     .grid-3,
     .case-deep-grid,

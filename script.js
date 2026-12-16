@@ -593,7 +593,6 @@
         }
 
         if (tabs.length && cards.length) {
-            const firstFeatured = cards[0];
             tabs.forEach((tab) => {
                 tab.addEventListener("click", () => {
                     const filter = tab.getAttribute("data-work-filter") || "all";
@@ -603,19 +602,15 @@
                         t.setAttribute("aria-selected", String(active));
                     });
 
-                    if (firstFeatured) {
-                        firstFeatured.classList.toggle("is-featured", filter === "all");
-                    }
-
                     let delay = 0;
                     cards.forEach((card) => {
                         const cats = (card.getAttribute("data-work-cat") || "").split(/\s+/);
                         const matches = filter === "all" || cats.includes(filter);
                         card.classList.toggle("is-hidden", !matches);
                         if (matches) {
-                            card.style.transitionDelay = `${Math.min(delay, 240)}ms`;
+                            card.style.transitionDelay = `${Math.min(delay, 90)}ms`;
                             card.classList.add("is-revealed");
-                            delay += 60;
+                            delay += 30;
                         }
                     });
                 });
