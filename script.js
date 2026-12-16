@@ -1,7 +1,7 @@
 /**
- * NovaSyndicate Studios — Core UI Interactivity
- * Active navigation, header elevation, mobile drawer, scroll reveals,
- * card spotlight, clipboard actions, and project brief composer.
+ * NovaSyndicate Studios — Studio Interactive Engine
+ * Dual Theme (Dark/Light), Ghost-to-Text Typography, Live IST Clock,
+ * Filterable Skills, Case Study Modal, FAQ Accordion, Navigation & Brief Composer.
  */
 
 (function () {
@@ -12,6 +12,7 @@
     const MOBILE_BREAKPOINT = 860;
     const STUDIO_EMAIL = "novasyndicate.studio@gmail.com";
     const STUDIO_WHATSAPP = "919322342957";
+    const THEME_STORAGE_KEY = "ns_theme";
 
     /* ---------------- Toast Feedback ---------------- */
     let toastEl = null;
@@ -58,6 +59,66 @@
         document.body.removeChild(fallback);
     }
 
+    /* ---------------- Dark / Light Theme Switcher ---------------- */
+    function initThemeToggle() {
+        const toggleBtn = document.getElementById("themeToggle");
+        const labelEl = document.getElementById("themeLabel");
+        if (!toggleBtn) return;
+
+        const syncThemeUI = (theme) => {
+            const isLight = theme === "light";
+            document.documentElement.setAttribute("data-theme", theme);
+            toggleBtn.setAttribute("aria-pressed", String(isLight));
+            toggleBtn.setAttribute("aria-label", isLight ? "Switch to Dark Mode" : "Switch to Light Mode");
+            if (labelEl) {
+                labelEl.textContent = isLight ? "Dark" : "Light";
+            }
+        };
+
+        const currentTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+        syncThemeUI(currentTheme);
+
+        toggleBtn.addEventListener("click", () => {
+            const active = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            const nextTheme = active === "light" ? "dark" : "light";
+            syncThemeUI(nextTheme);
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+            } catch (_err) {
+                /* ignore storage restriction */
+            }
+            showToast(nextTheme === "light" ? "Switched to Light Mode" : "Switched to Dark Mode");
+        });
+    }
+
+    /* ---------------- Live Studio Clock (IST) ---------------- */
+    function initStudioClock() {
+        const clockNodes = document.querySelectorAll("#studioClock, [data-studio-clock]");
+        if (!clockNodes.length) return;
+
+        const updateClock = () => {
+            try {
+                const formatted = new Intl.DateTimeFormat("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false
+                }).format(new Date());
+
+                clockNodes.forEach((node) => {
+                    node.textContent = formatted;
+                });
+            } catch (_err) {
+                clockNodes.forEach((node) => {
+                    node.textContent = "IST";
+                });
+            }
+        };
+
+        updateClock();
+        setInterval(updateClock, 30000);
+    }
+
     /* ---------------- Active Nav State ---------------- */
     function initActiveNav() {
         const navLinks = document.querySelectorAll("#nav a[href]");
@@ -96,6 +157,7 @@
 
     /* ---------------- Mobile Drawer Toggle & Auto-Close ---------------- */
     function initMobileDrawer() {
+        const header = document.getElementById("header");
         const hamburger = document.getElementById("hamburger");
         const nav = document.getElementById("nav");
         if (!hamburger || !nav) return;
@@ -104,6 +166,9 @@
             nav.classList.toggle("active", isOpen);
             hamburger.classList.toggle("is-open", isOpen);
             hamburger.setAttribute("aria-expanded", String(isOpen));
+            if (header) {
+                header.classList.toggle("menu-open", isOpen);
+            }
         };
 
         hamburger.addEventListener("click", (event) => {
@@ -161,6 +226,99 @@
         });
     }
 
+    /* ---------------- Ghost-to-Text Scroll Typography ---------------- */
+    function initGhostTypography() {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const statements = document.querySelectorAll("[data-ghost-reveal]");
+        const fillWords = document.querySelectorAll("[data-ghost-fill]");
+
+        // Tokenize manifesto statements into word-by-word ghost spans
+        const tokenizedBlocks = [];
+        statements.forEach((block) => {
+            const tokens = [];
+            const nodes = Array.from(block.childNodes);
+            const fragment = document.createDocumentFragment();
+
+            nodes.forEach((node) => {
+                const isHighlight = node.nodeType === Node.ELEMENT_NODE && node.classList.contains("highlight");
+                const rawText = node.textContent || "";
+                const parts = rawText.split(/(\s+)/);
+
+                parts.forEach((part) => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) {
+                        fragment.appendChild(document.createTextNode(" "));
+                    } else {
+                        const span = document.createElement("span");
+                        span.className = isHighlight ? "ghost-token highlight" : "ghost-token";
+                        span.textContent = part;
+                        if (prefersReduced) {
+                            span.classList.add("lit");
+                        }
+                        fragment.appendChild(span);
+                        tokens.push(span);
+                    }
+                });
+            });
+
+            block.innerHTML = "";
+            block.appendChild(fragment);
+            tokenizedBlocks.push({ block, tokens });
+        });
+
+        if (!prefersReduced && tokenizedBlocks.length) {
+            let ticking = false;
+
+            const updateManifestoTokens = () => {
+                ticking = false;
+                const vh = window.innerHeight || 800;
+                const startY = vh * 0.85;
+                const endY = vh * 0.30;
+
+                tokenizedBlocks.forEach(({ block, tokens }) => {
+                    const rect = block.getBoundingClientRect();
+                    const rawProgress = (startY - rect.top) / Math.max(1, (startY - endY) + rect.height * 0.35);
+                    const progress = Math.max(0, Math.min(1, rawProgress));
+                    const activeCount = Math.round(progress * tokens.length);
+
+                    tokens.forEach((token, idx) => {
+                        token.classList.toggle("lit", idx < activeCount);
+                    });
+                });
+            };
+
+            const onScroll = () => {
+                if (!ticking) {
+                    ticking = true;
+                    window.requestAnimationFrame(updateManifestoTokens);
+                }
+            };
+
+            updateManifestoTokens();
+            window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", onScroll, { passive: true });
+        }
+
+        // Ghost stroke-to-fill headline accents on reveal
+        if (fillWords.length) {
+            if (prefersReduced || !("IntersectionObserver" in window)) {
+                fillWords.forEach((word) => word.classList.add("is-filled"));
+            } else {
+                const fillObserver = new IntersectionObserver(
+                    (entries, obs) => {
+                        entries.forEach((entry) => {
+                            if (!entry.isIntersecting) return;
+                            setTimeout(() => entry.target.classList.add("is-filled"), 220);
+                            obs.unobserve(entry.target);
+                        });
+                    },
+                    { threshold: 0.6 }
+                );
+                fillWords.forEach((word) => fillObserver.observe(word));
+            }
+        }
+    }
+
     /* ---------------- Reveal Animations ---------------- */
     function initRevealAnimations() {
         const targets = document.querySelectorAll(".fade, .service-card");
@@ -177,13 +335,13 @@
                 let batchDelay = 0;
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-                    entry.target.style.transitionDelay = `${Math.min(batchDelay, 220)}ms`;
+                    entry.target.style.transitionDelay = `${Math.min(batchDelay, 200)}ms`;
                     entry.target.classList.add("show");
                     obs.unobserve(entry.target);
-                    batchDelay += 55;
+                    batchDelay += 45;
                 });
             },
-            { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+            { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
         );
 
         targets.forEach((el) => observer.observe(el));
@@ -200,6 +358,158 @@
                 const y = event.clientY - rect.top;
                 card.style.setProperty("--mouse-x", `${x}px`);
                 card.style.setProperty("--mouse-y", `${y}px`);
+            });
+        });
+    }
+
+    /* ---------------- Filterable Skill Cards ---------------- */
+    function initSkillFilter() {
+        const tabs = document.querySelectorAll(".filter-tab[data-filter]");
+        const cards = document.querySelectorAll("#skillsGrid .skill-card[data-category]");
+        if (!tabs.length || !cards.length) return;
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                const filter = tab.getAttribute("data-filter") || "all";
+
+                tabs.forEach((t) => {
+                    const isActive = t === tab;
+                    t.classList.toggle("active", isActive);
+                    t.setAttribute("aria-selected", String(isActive));
+                });
+
+                cards.forEach((card) => {
+                    const category = card.getAttribute("data-category");
+                    const matches = filter === "all" || category === filter;
+                    card.classList.toggle("is-hidden", !matches);
+                    if (matches) {
+                        card.classList.add("show");
+                    }
+                });
+            });
+        });
+    }
+
+    /* ---------------- Case Study Breakdown Modal ---------------- */
+    function initCaseModal() {
+        const modal = document.getElementById("caseModal");
+        if (!modal) return;
+
+        const CASE_DATA = {
+            mentorind: {
+                category: "Full-Stack Platform · EdTech",
+                title: "MentorIND",
+                challenge: "Students and early-career professionals needed a structured way to discover relevant mentors across specialized tracks and submit session requests without getting lost in messy spreadsheets or generic forms.",
+                solution: "Designed and engineered a focused mentorship portal featuring domain-structured discovery, clear mentor value propositions, responsive mobile navigation, and reliable booking/inquiry flows deployed cleanly to production.",
+                tags: ["UI/UX Architecture", "Full-Stack Web App", "Booking Workflows", "Responsive Design", "Cloud Deployment"],
+                ctaHref: "contact.html?project=MentorIND"
+            },
+            ventoryx: {
+                category: "Operations Web App · Inventory SaaS",
+                title: "Ventoryx",
+                challenge: "Growing retail and warehouse teams often lose time tracking SKU levels, low-stock reorder queues, and dispatch logs across fragmented manual sheets.",
+                solution: "Architected an inventory operations interface prioritizing instant visual scanning, structured stock-level tables, status badges, and fast CRUD workflows engineered for daily operational speed.",
+                tags: ["System Architecture", "Dashboard UI", "SKU Workflows", "Performance Tuning", "Data Modeling"],
+                ctaHref: "contact.html?project=Ventoryx"
+            },
+            saisupermart: {
+                category: "Retail Storefront · Local Commerce",
+                title: "Sai Supermart",
+                challenge: "Local supermarkets need customers on mobile devices to quickly check daily essential categories, trust store legitimacy, and place orders without downloading a heavy native app.",
+                solution: "Built a clean, fast-loading local retail storefront structured around core grocery categories, clear neighborhood branding, local search metadata, and instant WhatsApp order handoff.",
+                tags: ["Mobile-First Storefront", "Category UX", "WhatsApp Ordering", "Local SEO", "Edge Hosting"],
+                ctaHref: "contact.html?project=Sai%20Supermart"
+            }
+        };
+
+        const catEl = document.getElementById("modalCategory");
+        const titleEl = document.getElementById("modalTitle");
+        const challengeEl = document.getElementById("modalChallenge");
+        const solutionEl = document.getElementById("modalSolution");
+        const tagsEl = document.getElementById("modalTags");
+        const ctaEl = document.getElementById("modalCta");
+        const closeBtn = document.getElementById("modalClose");
+        const closeFooterBtn = document.getElementById("modalCloseBtn");
+
+        let lastTrigger = null;
+
+        const closeModal = () => {
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            if (lastTrigger) {
+                lastTrigger.focus();
+                lastTrigger = null;
+            }
+        };
+
+        const openModal = (key, triggerEl) => {
+            const data = CASE_DATA[key];
+            if (!data) return;
+
+            lastTrigger = triggerEl || null;
+            if (catEl) catEl.textContent = `[ ${data.category} ]`;
+            if (titleEl) titleEl.textContent = data.title;
+            if (challengeEl) challengeEl.textContent = data.challenge;
+            if (solutionEl) solutionEl.textContent = data.solution;
+            if (ctaEl) ctaEl.setAttribute("href", data.ctaHref);
+
+            if (tagsEl) {
+                tagsEl.innerHTML = "";
+                data.tags.forEach((tag) => {
+                    const li = document.createElement("li");
+                    li.textContent = tag;
+                    tagsEl.appendChild(li);
+                });
+            }
+
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeBtn?.focus();
+        };
+
+        document.querySelectorAll("[data-case]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                openModal(btn.getAttribute("data-case"), btn);
+            });
+        });
+
+        closeBtn?.addEventListener("click", closeModal);
+        closeFooterBtn?.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && modal.classList.contains("open")) {
+                closeModal();
+            }
+        });
+    }
+
+    /* ---------------- FAQ Accordion ---------------- */
+    function initFaqAccordion() {
+        const items = document.querySelectorAll(".faq-item");
+        if (!items.length) return;
+
+        items.forEach((item) => {
+            const trigger = item.querySelector(".faq-trigger");
+            if (!trigger) return;
+
+            trigger.addEventListener("click", () => {
+                const willOpen = !item.classList.contains("open");
+
+                items.forEach((other) => {
+                    other.classList.remove("open");
+                    other.querySelector(".faq-trigger")?.setAttribute("aria-expanded", "false");
+                });
+
+                item.classList.toggle("open", willOpen);
+                trigger.setAttribute("aria-expanded", String(willOpen));
             });
         });
     }
@@ -295,7 +605,7 @@
             const notes = (notesInput?.value || "").trim();
 
             if (!name) {
-                setFeedback("Please enter your name or brand before sending.", true);
+                setFeedback("Please enter your name or company before sending.", true);
                 nameInput?.focus();
                 return null;
             }
@@ -307,8 +617,8 @@
             }
 
             const lines = [
-                `Project Inquiry — NovaSyndicate Studios`,
-                `Client / Brand: ${name}`,
+                "Project Inquiry — NovaSyndicate Studios",
+                `Client / Company: ${name}`,
                 `Project Type: ${type}`,
                 `Target Timeline: ${timeline}`
             ];
@@ -359,13 +669,19 @@
         });
     }
 
-    /* ---------------- Initialize All Modules ---------------- */
+    /* ---------------- Initialize Studio Engine ---------------- */
+    initThemeToggle();
+    initStudioClock();
     initActiveNav();
     initHeaderScroll();
     initMobileDrawer();
     initSmoothScroll();
+    initGhostTypography();
     initRevealAnimations();
     initCardSpotlight();
+    initSkillFilter();
+    initCaseModal();
+    initFaqAccordion();
     initCopyButtons();
     initBriefComposer();
 })();

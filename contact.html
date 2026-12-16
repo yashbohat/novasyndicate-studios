@@ -1,18 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact &mdash; NovaSyndicate Studios</title>
-    <meta name="description" content="Contact NovaSyndicate Studios for professional website engineering, full-stack builds, and production deployment. Direct response within 24 hours.">
-    <meta name="keywords" content="contact NovaSyndicate Studios, hire web developer, website consultation, web deployment">
+    <meta name="description" content="Contact NovaSyndicate Studios for professional website engineering, full-stack web apps, and production deployment. Direct response within 24 hours.">
+    <meta name="keywords" content="contact NovaSyndicate Studios, hire web agency, website consultation, web deployment">
     <meta property="og:title" content="Contact &mdash; NovaSyndicate Studios">
     <meta property="og:description" content="Start your website or full-stack web application project with NovaSyndicate Studios.">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("ns_theme");
+                var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", saved || preferred);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,7 +30,9 @@
     <div class="container nav-container">
         <div class="brand">
             <a href="index.html" class="brand-link">
-                <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                <span class="brand-mark">
+                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                </span>
                 <div class="brand-text">
                     <span class="brand-name">NovaSyndicate Studios</span>
                     <span>Web Engineering &amp; Deployment</span>
@@ -29,19 +40,32 @@
             </a>
         </div>
 
-        <nav class="nav" id="nav" aria-label="Primary Navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
-            <a href="contact.html">Contact</a>
-            <a href="#brief-builder" class="nav-cta">Start Project</a>
-        </nav>
+        <div class="header-right">
+            <nav class="nav" id="nav" aria-label="Primary Navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="#brief-builder" class="nav-cta">Start Project</a>
+            </nav>
 
-        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="theme-toggle-label" id="themeLabel">Light</span>
+            </button>
+
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </div>
 </header>
 
@@ -49,14 +73,11 @@
     <!-- CONTACT HERO -->
     <section class="contact-hero">
         <div class="container contact-hero-content fade">
-            <span class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                Start A Conversation
-            </span>
-            <h1>Let&rsquo;s Build Something Serious.</h1>
+            <span class="section-label">[ Start A Conversation ]</span>
+            <h1>Let&rsquo;s Build Something <em class="serif-italic">Serious</em>.</h1>
             <p>
-                Whether you&rsquo;re launching a new brand, shipping a web app, or upgrading an outdated site,
-                we&rsquo;re ready to craft a high-performance digital platform tailored to your goals.
+                Whether you&rsquo;re launching a company website, shipping a custom web app, or upgrading
+                your storefront, we&rsquo;re ready to build something your customers trust immediately.
             </p>
             <span class="contact-tagline">Professional &middot; Fast &middot; Reliable</span>
         </div>
@@ -66,10 +87,10 @@
     <section class="contact-section">
         <div class="container">
             <div class="section-header center fade">
-                <span class="section-label">Channels</span>
-                <h2 class="section-title">Direct Contact</h2>
+                <span class="section-label">[ Direct Channels ]</span>
+                <h2 class="section-title">Reach the Studio Directly</h2>
                 <p class="section-sub">
-                    Reach out through any platform below or compose a quick project brief. We respond within 24 hours.
+                    Choose any channel below or compose a structured brief. Direct studio response within 24 hours.
                 </p>
             </div>
 
@@ -88,12 +109,12 @@
 
                 <div class="contact-card fade">
                     <div>
-                        <span class="contact-card-label">Fast Chat</span>
+                        <span class="contact-card-label">Fast Consultation</span>
                         <h3>WhatsApp</h3>
                         <p>+91 9322342957</p>
                     </div>
                     <div class="contact-card-actions">
-                        <a href="https://wa.me/919322342957" target="_blank" rel="noopener" class="contact-action">Quick consultation &rarr;</a>
+                        <a href="https://wa.me/919322342957" target="_blank" rel="noopener" class="contact-action">Start chat &rarr;</a>
                         <button type="button" class="btn-ghost" data-copy="+91 9322342957">Copy Number</button>
                     </div>
                 </div>
@@ -111,7 +132,7 @@
 
                 <div class="contact-card fade">
                     <div>
-                        <span class="contact-card-label">Instant Bot</span>
+                        <span class="contact-card-label">Bot Channel</span>
                         <h3>Telegram Support Bot</h3>
                         <p>@NovaSyndicateBot</p>
                     </div>
@@ -122,12 +143,12 @@
 
                 <div class="contact-card static fade">
                     <div>
-                        <span class="contact-card-label">Availability</span>
-                        <h3>Location</h3>
+                        <span class="contact-card-label">Studio Hours</span>
+                        <h3>Location &amp; Timezone</h3>
                         <p>India &mdash; Serving Remote Clients Worldwide</p>
                     </div>
                     <div class="contact-card-actions">
-                        <span class="contact-action">Response SLA: Under 24 Hours</span>
+                        <span class="contact-action">Local Time: IST <span id="studioClock">--:--</span></span>
                     </div>
                 </div>
             </div>
@@ -135,9 +156,9 @@
             <!-- INTERACTIVE PROJECT BRIEF COMPOSER -->
             <div class="brief-box fade" id="brief-builder">
                 <div class="brief-header">
-                    <span class="section-label">Quick Brief Composer</span>
+                    <span class="section-label">[ Quick Brief Composer ]</span>
                     <h3>Prepare Your Project Brief</h3>
-                    <p>Fill out the essentials below and launch directly into Email or WhatsApp &mdash; no waiting on forms.</p>
+                    <p>Fill out the essentials below and launch straight into Email or WhatsApp &mdash; no waiting on slow forms.</p>
                 </div>
 
                 <div class="brief-context-banner" id="briefContext" role="status" aria-live="polite"></div>
@@ -145,8 +166,8 @@
                 <form id="briefForm" novalidate>
                     <div class="brief-form-grid">
                         <div class="form-field">
-                            <label for="briefName">Your Name / Brand</label>
-                            <input type="text" id="briefName" name="name" placeholder="e.g., Rohan Sharma / Acme Studio" required>
+                            <label for="briefName">Your Name / Company</label>
+                            <input type="text" id="briefName" name="name" placeholder="e.g., Rohan Sharma / Apex Labs" required>
                         </div>
 
                         <div class="form-field">
@@ -176,8 +197,8 @@
                         </div>
 
                         <div class="form-field full">
-                            <label for="briefNotes">Project Goals &amp; Key Features</label>
-                            <textarea id="briefNotes" name="notes" rows="4" placeholder="Briefly describe what you're building, target audience, and any specific integrations or pages needed..." required></textarea>
+                            <label for="briefNotes">Project Goals &amp; Key Requirements</label>
+                            <textarea id="briefNotes" name="notes" rows="4" placeholder="Briefly describe your business, target customers, and what pages or features you need..." required></textarea>
                         </div>
                     </div>
 
@@ -197,10 +218,10 @@
     <section class="cta">
         <div class="container">
             <div class="cta-panel fade">
-                <span class="eyebrow">Direct Studio Line</span>
+                <span class="section-label">[ Direct Studio Line ]</span>
                 <h2>Ready to Upgrade Your Online Presence?</h2>
                 <p>
-                    Let&rsquo;s discuss your vision and turn it into a fast, high-trust digital asset.
+                    Let&rsquo;s discuss your goals and turn them into a fast, trustworthy digital asset.
                 </p>
                 <div class="btn-group center">
                     <a href="mailto:novasyndicate.studio@gmail.com" class="btn-primary">
@@ -220,19 +241,22 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a href="index.html" class="brand-link">
-                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    <span class="brand-mark">
+                        <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    </span>
                     <div class="brand-text">
                         <span class="brand-name">NovaSyndicate Studios</span>
                         <span>Web Engineering &amp; Deployment</span>
                     </div>
                 </a>
                 <p>
-                    Crafted with precision for modern brands. Focused web engineering, UI/UX, and reliable deployment.
+                    An independent digital engineering studio building custom websites, storefronts, and
+                    full-stack web platforms for ambitious brands.
                 </p>
             </div>
 
             <div class="footer-col">
-                <h4>Navigation</h4>
+                <h4>Company</h4>
                 <ul class="footer-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>

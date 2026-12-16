@@ -1,18 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services &mdash; NovaSyndicate Studios</title>
-    <meta name="description" content="Explore custom website development, full-stack web apps, storefronts, redesigns, and end-to-end deployment services by NovaSyndicate Studios.">
-    <meta name="keywords" content="website development services, full-stack apps, business websites, landing pages, website redesign, NovaSyndicate Studios">
+    <meta name="description" content="Explore custom website engineering, full-stack web apps, storefronts, redesigns, and production deployment services by NovaSyndicate Studios.">
+    <meta name="keywords" content="website development services, full-stack web apps, business websites, landing pages, website redesign, NovaSyndicate Studios">
     <meta property="og:title" content="Services &mdash; NovaSyndicate Studios">
     <meta property="og:description" content="High-performance, responsive, and conversion-focused digital platforms built with precision.">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("ns_theme");
+                var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", saved || preferred);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,7 +30,9 @@
     <div class="container nav-container">
         <div class="brand">
             <a href="index.html" class="brand-link">
-                <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                <span class="brand-mark">
+                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                </span>
                 <div class="brand-text">
                     <span class="brand-name">NovaSyndicate Studios</span>
                     <span>Web Engineering &amp; Deployment</span>
@@ -29,19 +40,32 @@
             </a>
         </div>
 
-        <nav class="nav" id="nav" aria-label="Primary Navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
-            <a href="contact.html">Contact</a>
-            <a href="contact.html" class="nav-cta">Start Project</a>
-        </nav>
+        <div class="header-right">
+            <nav class="nav" id="nav" aria-label="Primary Navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="nav-cta">Start Project</a>
+            </nav>
 
-        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="theme-toggle-label" id="themeLabel">Light</span>
+            </button>
+
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </div>
 </header>
 
@@ -49,14 +73,11 @@
     <!-- HERO -->
     <section class="services-hero">
         <div class="container page-hero-content fade">
-            <span class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                Studio Capabilities
-            </span>
-            <h1>Professional Website &amp; Platform Services</h1>
+            <span class="section-label">[ Capabilities &amp; Deliverables ]</span>
+            <h1>Web Engineering &amp; <em class="serif-italic">Platform</em> Services</h1>
             <p>
-                High-performance, responsive, and conversion-focused digital platforms engineered
-                from first concept through secure cloud deployment.
+                Custom-built websites, local commerce storefronts, and full-stack applications engineered
+                from first wireframe through secure production launch.
             </p>
         </div>
     </section>
@@ -68,10 +89,10 @@
             <article class="service-card fade">
                 <span class="service-tag">Authority</span>
                 <h3>Business Websites</h3>
-                <p>Credible multi-page websites built to position your company as the obvious choice in your market.</p>
+                <p>Credible multi-page websites built to position your company as the clear leader in your market.</p>
                 <ul class="service-features">
-                    <li>Custom dark or light design system</li>
-                    <li>Clear messaging &amp; conversion hierarchy</li>
+                    <li>Custom dark/light design system</li>
+                    <li>Clear messaging &amp; conversion flow</li>
                     <li>On-page SEO &amp; Open Graph setup</li>
                 </ul>
                 <a href="contact.html?service=Business%20Website" class="case-link">Inquire about Business Site &rarr;</a>
@@ -82,8 +103,8 @@
                 <h3>Full-Stack Web Apps</h3>
                 <p>Interactive web applications, portals, and business dashboards engineered around real workflows.</p>
                 <ul class="service-features">
-                    <li>Structured frontend &amp; backend architecture</li>
-                    <li>Clean data &amp; role-based workflows</li>
+                    <li>Frontend &amp; backend API architecture</li>
+                    <li>Database schema &amp; auth workflows</li>
                     <li>Responsive dashboard &amp; portal UI</li>
                 </ul>
                 <a href="contact.html?service=Full-Stack%20Web%20App" class="case-link">Discuss Web App Scope &rarr;</a>
@@ -92,11 +113,11 @@
             <article class="service-card fade">
                 <span class="service-tag">Local Growth</span>
                 <h3>Restaurant &amp; Local Business</h3>
-                <p>Mobile-first digital storefronts designed to help local brands get discovered and capture inquiries.</p>
+                <p>Mobile-first digital storefronts designed to help local brands get discovered and capture orders.</p>
                 <ul class="service-features">
                     <li>Fast catalog, menu &amp; location showcase</li>
-                    <li>Direct WhatsApp &amp; call triggers</li>
-                    <li>Local search structure &amp; fast load</li>
+                    <li>Direct WhatsApp &amp; call handoff</li>
+                    <li>Local SEO structure &amp; instant load</li>
                 </ul>
                 <a href="contact.html?service=Local%20Business%20Website" class="case-link">Launch Local Presence &rarr;</a>
             </article>
@@ -104,11 +125,11 @@
             <article class="service-card fade">
                 <span class="service-tag">Personal Brand</span>
                 <h3>Portfolio Websites</h3>
-                <p>Showcase your work, case studies, and expertise with polish that attracts high-value opportunities.</p>
+                <p>Showcase your work, case studies, and expertise with polish that attracts serious inquiries.</p>
                 <ul class="service-features">
                     <li>Case study &amp; project highlight grids</li>
-                    <li>Editorial typography &amp; motion polish</li>
-                    <li>Direct client inquiry workflows</li>
+                    <li>Editorial typography &amp; smooth motion</li>
+                    <li>Direct client brief composer</li>
                 </ul>
                 <a href="contact.html?service=Portfolio%20Website" class="case-link">Build Your Portfolio &rarr;</a>
             </article>
@@ -120,7 +141,7 @@
                 <ul class="service-features">
                     <li>High-clarity hero &amp; proof blocks</li>
                     <li>Sub-second static edge performance</li>
-                    <li>Streamlined CTA &amp; lead handoff</li>
+                    <li>Streamlined CTA &amp; inquiry handoff</li>
                 </ul>
                 <a href="contact.html?service=Landing%20Page" class="case-link">Start a Landing Page &rarr;</a>
             </article>
@@ -140,24 +161,44 @@
         </div>
     </section>
 
-    <!-- TRUST STRIP -->
-    <section class="trust-strip fade" aria-label="Included in Every Build">
-        <div class="container trust-strip-inner">
-            <div class="trust-item">100% Custom Responsive Code</div>
-            <div class="trust-item">Clean Semantic HTML5</div>
-            <div class="trust-item">SEO &amp; Sitemap Ready</div>
-            <div class="trust-item">Managed Production Launch</div>
+    <!-- KINETIC MARQUEE -->
+    <div class="ghost-marquee" aria-label="Included Technical Standards">
+        <div class="marquee-track">
+            <div class="marquee-group">
+                <span class="marquee-item">100% Custom Code</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Dark &amp; Light Parity</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Semantic HTML5</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">DNS &amp; SSL Ready</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Full Ownership</span>
+                <span class="marquee-sep">/</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+                <span class="marquee-item">100% Custom Code</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Dark &amp; Light Parity</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Semantic HTML5</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">DNS &amp; SSL Ready</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Full Ownership</span>
+                <span class="marquee-sep">/</span>
+            </div>
         </div>
-    </section>
+    </div>
 
     <!-- CTA -->
     <section class="cta">
         <div class="container">
             <div class="cta-panel fade">
-                <span class="eyebrow">Start Building</span>
+                <span class="section-label">[ Start Building ]</span>
                 <h2>Ready to Launch Your Website?</h2>
                 <p>
-                    Tell us what you&rsquo;re building and we&rsquo;ll reply within 24 hours with clear next steps.
+                    Tell us what you&rsquo;re building and we&rsquo;ll reply within 24 hours with a clear scope and timeline.
                 </p>
                 <div class="btn-group center">
                     <a href="contact.html" class="btn-primary">Start Your Project &rarr;</a>
@@ -173,20 +214,22 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a href="index.html" class="brand-link">
-                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    <span class="brand-mark">
+                        <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    </span>
                     <div class="brand-text">
                         <span class="brand-name">NovaSyndicate Studios</span>
                         <span>Web Engineering &amp; Deployment</span>
                     </div>
                 </a>
                 <p>
-                    A focused creative tech studio crafting fast, reliable websites and full-stack digital
-                    platforms for modern businesses.
+                    An independent digital engineering studio building custom websites, storefronts, and
+                    full-stack web platforms for ambitious brands.
                 </p>
             </div>
 
             <div class="footer-col">
-                <h4>Navigation</h4>
+                <h4>Company</h4>
                 <ul class="footer-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>

@@ -1,20 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaSyndicate Studios &mdash; Web Engineering &amp; Digital Deployment</title>
+    <title>NovaSyndicate Studios &mdash; Digital Engineering &amp; Web Deployment</title>
     <meta name="google-site-verification" content="2LYD8xKgO2v0XMEz4jMUsKjuzw1YkO-37NXwAWM7YCw">
-    <meta name="description" content="NovaSyndicate Studios designs, engineers, and deploys high-performance websites and full-stack web platforms for ambitious brands and growing businesses.">
-    <meta name="keywords" content="web development, full-stack web apps, UI UX design, portfolio websites, business websites, deployment, NovaSyndicate Studios">
-    <meta property="og:title" content="NovaSyndicate Studios &mdash; Web Engineering &amp; Digital Deployment">
-    <meta property="og:description" content="High-performance websites, full-stack systems, and conversion-focused digital platforms built with precision.">
+    <meta name="description" content="NovaSyndicate Studios is a digital engineering studio crafting custom websites, full-stack web platforms, and local commerce storefronts built for trust and speed.">
+    <meta name="keywords" content="NovaSyndicate Studios, web development agency, full-stack web applications, UI engineering, business websites, Vercel deployment">
+    <meta property="og:title" content="NovaSyndicate Studios &mdash; Digital Engineering &amp; Web Deployment">
+    <meta property="og:description" content="Custom websites, full-stack systems, and storefronts engineered from scratch for real business credibility.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://novasyndicate-studios.vercel.app/">
     <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("ns_theme");
+                var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", saved || preferred);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,7 +32,9 @@
     <div class="container nav-container">
         <div class="brand">
             <a href="index.html" class="brand-link">
-                <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                <span class="brand-mark">
+                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                </span>
                 <div class="brand-text">
                     <span class="brand-name">NovaSyndicate Studios</span>
                     <span>Web Engineering &amp; Deployment</span>
@@ -31,291 +42,694 @@
             </a>
         </div>
 
-        <nav class="nav" id="nav" aria-label="Primary Navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
-            <a href="contact.html">Contact</a>
-            <a href="contact.html" class="nav-cta">Start Project</a>
-        </nav>
+        <div class="header-right">
+            <nav class="nav" id="nav" aria-label="Primary Navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="nav-cta">Start Project</a>
+            </nav>
 
-        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="theme-toggle-label" id="themeLabel">Light</span>
+            </button>
+
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </div>
 </header>
 
 <main>
-    <!-- HERO -->
+    <!-- AGENCY HERO -->
     <section class="hero">
         <div class="container hero-layout">
             <div class="hero-content fade">
-                <span class="eyebrow">
-                    <span class="eyebrow-dot" aria-hidden="true"></span>
-                    Digital Engineering &amp; Launch Studio
-                </span>
-                <h1>Your Website Is Your Digital Reputation.</h1>
-                <p>
-                    We design, engineer, and deploy high-trust websites and full-stack web platforms
-                    that sharpen brand authority, load instantaneously, and turn attention into action.
+                <div class="studio-meta-bar">
+                    <span class="studio-meta-item">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Taking Client Builds
+                    </span>
+                    <span class="studio-meta-item">INDIA &middot; GLOBAL REMOTE</span>
+                    <span class="studio-meta-item">IST <span id="studioClock">--:--</span></span>
+                </div>
+
+                <h1>
+                    We engineer <em class="serif-italic">high-trust</em> websites &amp;
+                    <span class="ghost-word accent-fill" data-ghost-fill>scalable</span> web systems.
+                </h1>
+
+                <p class="hero-lead">
+                    NovaSyndicate Studios partners with startups, founders, and local businesses to replace
+                    generic templates with fast, custom-built digital platforms that convert visitors into clients.
                 </p>
+
                 <div class="btn-group">
-                    <a href="contact.html" class="btn-primary">Start Your Project &rarr;</a>
-                    <a href="#work" class="btn-secondary">Explore Case Studies</a>
+                    <a href="contact.html" class="btn-primary">Start a Project &rarr;</a>
+                    <a href="#work" class="btn-secondary">Explore Selected Work</a>
+                </div>
+
+                <div class="hero-proof-row">
+                    <div class="hero-proof-item">
+                        <strong>Custom Code</strong>
+                        <span>Zero bloated page-builders</span>
+                    </div>
+                    <div class="hero-proof-item">
+                        <strong>Full-Stack</strong>
+                        <span>Sites, portals &amp; storefronts</span>
+                    </div>
+                    <div class="hero-proof-item">
+                        <strong>&lt; 24 Hours</strong>
+                        <span>Direct studio turnaround</span>
+                    </div>
                 </div>
             </div>
 
-            <aside class="hero-panel fade" aria-label="Studio Engineering Benchmarks">
-                <div class="hero-panel-head">
-                    <span class="hero-panel-title">Studio Benchmarks</span>
-                    <span class="status-pill">
-                        <span class="eyebrow-dot" aria-hidden="true"></span>
-                        Taking Projects
-                    </span>
+            <aside class="hero-showcase fade" aria-label="Recent Studio Shipments">
+                <div class="showcase-bar">
+                    <div class="showcase-dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="showcase-url">studio / shipped-work</span>
                 </div>
-                <div class="hero-metrics-grid">
-                    <div class="metric-box">
-                        <span class="metric-value">100/100</span>
-                        <span class="metric-label">Performance &amp; Core Web Vitals focus</span>
+                <div class="showcase-body">
+                    <span class="showcase-label">Selected Production Builds</span>
+                    <div class="showcase-rows">
+                        <a href="#work" class="showcase-row">
+                            <div>
+                                <div class="showcase-row-title">MentorIND</div>
+                                <div class="showcase-row-sub">Mentorship &amp; career guidance platform</div>
+                            </div>
+                            <span class="showcase-row-tag">Full-Stack</span>
+                        </a>
+                        <a href="#work" class="showcase-row">
+                            <div>
+                                <div class="showcase-row-title">Ventoryx</div>
+                                <div class="showcase-row-sub">Inventory &amp; operational tracking app</div>
+                            </div>
+                            <span class="showcase-row-tag">Web App</span>
+                        </a>
+                        <a href="#work" class="showcase-row">
+                            <div>
+                                <div class="showcase-row-title">Sai Supermart</div>
+                                <div class="showcase-row-sub">Local retail storefront &amp; direct ordering</div>
+                            </div>
+                            <span class="showcase-row-tag">Storefront</span>
+                        </a>
                     </div>
-                    <div class="metric-box">
-                        <span class="metric-value">100%</span>
-                        <span class="metric-label">Custom responsive code, zero bloat</span>
+                    <div class="showcase-footer">
+                        <span>UI/UX &rarr; Code &rarr; Custom Domain Launch</span>
+                        <a href="services.html">Full Scope &rarr;</a>
                     </div>
-                    <div class="metric-box">
-                        <span class="metric-value">End-to-End</span>
-                        <span class="metric-label">UI/UX, build, domain &amp; launch</span>
-                    </div>
-                    <div class="metric-box">
-                        <span class="metric-value">&lt; 24h</span>
-                        <span class="metric-label">Direct studio consultation turnaround</span>
-                    </div>
-                </div>
-                <div class="hero-panel-foot">
-                    <span>Ready for web apps, storefronts &amp; company sites.</span>
-                    <a href="services.html">View Scope &rarr;</a>
                 </div>
             </aside>
         </div>
     </section>
 
-    <!-- TRUST STRIP -->
-    <section class="trust-strip fade" aria-label="Studio Standards">
-        <div class="container trust-strip-inner">
-            <div class="trust-item">Trusted by Growing Brands</div>
-            <div class="trust-item">Performance Score: 100</div>
-            <div class="trust-item">Mobile-First &amp; Responsive</div>
-            <div class="trust-item">Secure Cloud Deployment</div>
+    <!-- KINETIC GHOST MARQUEE -->
+    <div class="ghost-marquee" aria-label="Core Studio Disciplines">
+        <div class="marquee-track">
+            <div class="marquee-group">
+                <span class="marquee-item">Full-Stack Platforms</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Company Websites</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">UI Design Systems</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Local Storefronts</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Cloud Deployment</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Performance SEO</span>
+                <span class="marquee-sep">/</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+                <span class="marquee-item">Full-Stack Platforms</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Company Websites</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">UI Design Systems</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Local Storefronts</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Cloud Deployment</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Performance SEO</span>
+                <span class="marquee-sep">/</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- GHOST-TO-TEXT SCROLL MANIFESTO -->
+    <section class="manifesto-section" id="manifesto">
+        <div class="container manifesto-grid">
+            <div class="manifesto-aside">
+                [ 01 / Why Craft Matters ]
+            </div>
+            <p class="ghost-statement" data-ghost-reveal>
+                Your customers decide whether to trust your company in under three seconds. We combine <span class="highlight">deliberate visual hierarchy</span>, clean full-stack engineering, and instant cloud delivery so your digital presence carries <span class="highlight">real authority</span> from the first scroll.
+            </p>
         </div>
     </section>
 
     <!-- FEATURED WORK / CASE STUDIES -->
     <section class="section" id="work">
         <div class="container">
-            <div class="section-header fade">
-                <span class="section-label">Featured Work</span>
-                <h2 class="section-title">Selected Platforms &amp; Digital Builds</h2>
-                <p class="section-sub">
-                    Real-world full-stack applications, business operations tools, and local commerce
-                    experiences engineered for clarity, reliability, and speed.
-                </p>
+            <div class="section-header-split fade">
+                <div>
+                    <span class="section-label">[ 02 / Featured Work ]</span>
+                    <h2 class="section-title">Selected Platforms &amp; <em class="serif-italic">Client Builds</em></h2>
+                    <p class="section-sub">
+                        Custom-engineered software, interactive dashboards, and retail storefronts built
+                        for practical speed and everyday usability.
+                    </p>
+                </div>
+                <a href="contact.html" class="btn-secondary">Discuss Your Build &rarr;</a>
             </div>
 
             <div class="case-grid">
+                <!-- Case 1: MentorIND -->
                 <article class="case-card fade">
-                    <div class="case-visual case-visual--mint">
+                    <div class="case-mockup-frame" aria-hidden="true">
+                        <div class="ui-window">
+                            <div class="ui-window-bar">
+                                <span class="ui-dots"><i></i><i></i><i></i></span>
+                                <span>mentorind / portal</span>
+                            </div>
+                            <div class="ui-canvas">
+                                <div class="ui-header-line">
+                                    <span>Find a Career Mentor</span>
+                                    <span class="ui-pill">Live Sessions</span>
+                                </div>
+                                <div class="ui-mini-grid">
+                                    <div class="ui-mini-card">
+                                        <strong>1:1 Guidance</strong>
+                                        <span>Tech &amp; Product Tracks</span>
+                                    </div>
+                                    <div class="ui-mini-card">
+                                        <strong>Smart Match</strong>
+                                        <span>Filtered by Domain</span>
+                                    </div>
+                                </div>
+                                <div class="ui-table-row">
+                                    <span>Session Booking &amp; Inquiry Flow</span>
+                                    <span class="ui-badge-ok">ACTIVE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="case-body">
                         <div class="case-top-row">
                             <span class="case-badge">Full-Stack Platform</span>
                             <span class="case-domain">EdTech &amp; Mentorship</span>
                         </div>
                         <h3>MentorIND</h3>
-                    </div>
-                    <div class="case-body">
                         <p>
-                            Engineered a structured mentorship and career-guidance web platform connecting
-                            learners with mentors through clear discovery flows, responsive layouts, and
-                            streamlined booking and inquiry architecture.
+                            Engineered a structured mentorship and guidance platform enabling students and
+                            professionals to browse domains, evaluate mentors, and request sessions with zero friction.
                         </p>
-                        <ul class="tag-list" aria-label="Deliverables">
-                            <li>UI/UX System</li>
+                        <ul class="tag-list">
+                            <li>UI Architecture</li>
                             <li>Full-Stack Build</li>
-                            <li>Responsive Web</li>
-                            <li>Deployment</li>
+                            <li>Booking Flow</li>
+                            <li>Cloud Deploy</li>
                         </ul>
-                        <a href="contact.html?project=MentorIND" class="case-link">
-                            Build a similar platform &rarr;
-                        </a>
+                        <div class="case-actions">
+                            <button type="button" class="case-link" data-case="mentorind">Inspect Breakdown &rarr;</button>
+                            <a href="contact.html?project=MentorIND" class="case-link-muted">Build similar</a>
+                        </div>
                     </div>
                 </article>
 
+                <!-- Case 2: Ventoryx -->
                 <article class="case-card fade">
-                    <div class="case-visual case-visual--indigo">
+                    <div class="case-mockup-frame" aria-hidden="true">
+                        <div class="ui-window">
+                            <div class="ui-window-bar">
+                                <span class="ui-dots"><i></i><i></i><i></i></span>
+                                <span>ventoryx / inventory</span>
+                            </div>
+                            <div class="ui-canvas">
+                                <div class="ui-header-line">
+                                    <span>Stock &amp; SKU Ledger</span>
+                                    <span class="ui-pill">Sync OK</span>
+                                </div>
+                                <div class="ui-table-row">
+                                    <span>SKU-104 &middot; Warehouse A</span>
+                                    <span class="ui-badge-ok">IN STOCK</span>
+                                </div>
+                                <div class="ui-table-row">
+                                    <span>SKU-219 &middot; Reorder Queue</span>
+                                    <span class="ui-badge-warn">LOW LEVEL</span>
+                                </div>
+                                <div class="ui-table-row">
+                                    <span>SKU-308 &middot; Dispatch Log</span>
+                                    <span class="ui-badge-ok">VERIFIED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="case-body">
                         <div class="case-top-row">
                             <span class="case-badge">Operations Web App</span>
-                            <span class="case-domain">Inventory &amp; SaaS</span>
+                            <span class="case-domain">Inventory SaaS</span>
                         </div>
                         <h3>Ventoryx</h3>
-                    </div>
-                    <div class="case-body">
                         <p>
-                            Architected an inventory and operations web system designed for real-time clarity,
-                            structured stock workflows, and a fast dark-mode interface tailored for daily
-                            operational teams.
+                            Built an inventory and operations web system focused on high-clarity stock tracking,
+                            structured tabular workflows, and responsive performance for daily business operators.
                         </p>
-                        <ul class="tag-list" aria-label="Deliverables">
-                            <li>System Architecture</li>
+                        <ul class="tag-list">
+                            <li>System Design</li>
                             <li>Dashboard UI</li>
-                            <li>Workflow Logic</li>
-                            <li>Speed Tuned</li>
+                            <li>Data Workflows</li>
+                            <li>Fast Queries</li>
                         </ul>
-                        <a href="contact.html?project=Ventoryx" class="case-link">
-                            Discuss a web application &rarr;
-                        </a>
+                        <div class="case-actions">
+                            <button type="button" class="case-link" data-case="ventoryx">Inspect Breakdown &rarr;</button>
+                            <a href="contact.html?project=Ventoryx" class="case-link-muted">Build similar</a>
+                        </div>
                     </div>
                 </article>
 
+                <!-- Case 3: Sai Supermart -->
                 <article class="case-card fade">
-                    <div class="case-visual case-visual--gold">
+                    <div class="case-mockup-frame" aria-hidden="true">
+                        <div class="ui-window">
+                            <div class="ui-window-bar">
+                                <span class="ui-dots"><i></i><i></i><i></i></span>
+                                <span>sai-supermart / store</span>
+                            </div>
+                            <div class="ui-canvas">
+                                <div class="ui-header-line">
+                                    <span>Daily Essentials Catalog</span>
+                                    <span class="ui-pill">Local Express</span>
+                                </div>
+                                <div class="ui-mini-grid">
+                                    <div class="ui-mini-card">
+                                        <strong>Groceries</strong>
+                                        <span>Staples &amp; Fresh</span>
+                                    </div>
+                                    <div class="ui-mini-card">
+                                        <strong>Home Care</strong>
+                                        <span>Quick Lookup</span>
+                                    </div>
+                                </div>
+                                <div class="ui-table-row">
+                                    <span>One-Tap WhatsApp Order Handoff</span>
+                                    <span class="ui-badge-ok">READY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="case-body">
                         <div class="case-top-row">
-                            <span class="case-badge">Digital Storefront</span>
-                            <span class="case-domain">Local Retail</span>
+                            <span class="case-badge">Retail Storefront</span>
+                            <span class="case-domain">Local Commerce</span>
                         </div>
                         <h3>Sai Supermart</h3>
-                    </div>
-                    <div class="case-body">
                         <p>
-                            Built a fast, mobile-first retail storefront and local digital presence enabling
-                            customers to browse offerings effortlessly, verify store trust, and reach the
-                            team in seconds.
+                            Created a mobile-first retail storefront helping a neighborhood supermarket showcase
+                            categories, improve local search visibility, and capture customer orders directly.
                         </p>
-                        <ul class="tag-list" aria-label="Deliverables">
+                        <ul class="tag-list">
                             <li>Storefront UI</li>
-                            <li>Local SEO</li>
                             <li>Mobile UX</li>
-                            <li>Instant Inquiry</li>
+                            <li>WhatsApp Flow</li>
+                            <li>Local SEO</li>
                         </ul>
-                        <a href="contact.html?project=Sai%20Supermart" class="case-link">
-                            Launch a local storefront &rarr;
-                        </a>
+                        <div class="case-actions">
+                            <button type="button" class="case-link" data-case="saisupermart">Inspect Breakdown &rarr;</button>
+                            <a href="contact.html?project=Sai%20Supermart" class="case-link-muted">Build similar</a>
+                        </div>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- PROBLEM SECTION -->
-    <section class="section dark">
+    <!-- MULTIPLE ENGINEERING SKILL CARDS -->
+    <section class="section dark" id="skills">
         <div class="container">
-            <div class="section-header fade">
-                <span class="section-label">The Friction</span>
-                <h2 class="section-title">Is Your Website Holding You Back?</h2>
-                <p class="section-sub">
-                    First impressions happen in milliseconds. When a site feels dated or slow, credibility
-                    drops before your offer is ever read.
-                </p>
+            <div class="section-header-split fade">
+                <div>
+                    <span class="section-label">[ 03 / Technical Capabilities ]</span>
+                    <h2 class="section-title">Engineering Skills &amp; <span class="ghost-word" data-ghost-fill>Stack</span></h2>
+                    <p class="section-sub">
+                        Every discipline needed to take a product from blank wireframe to scalable production &mdash;
+                        filter by area to inspect our core competencies.
+                    </p>
+                </div>
+
+                <div class="filter-tabs" role="tablist" aria-label="Filter capabilities">
+                    <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (8)</button>
+                    <button type="button" class="filter-tab" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+                    <button type="button" class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+                    <button type="button" class="filter-tab" data-filter="commerce" role="tab" aria-selected="false">Commerce</button>
+                    <button type="button" class="filter-tab" data-filter="cloud" role="tab" aria-selected="false">Cloud &amp; SEO</button>
+                </div>
             </div>
 
-            <div class="grid grid-3">
-                <div class="card fade">
-                    <span class="card-index">01</span>
-                    <h3>Outdated Design</h3>
-                    <p>If your digital presence looks generic or neglected, prospective clients question your standards immediately.</p>
-                </div>
+            <div class="skills-grid" id="skillsGrid">
+                <article class="skill-card fade" data-category="frontend">
+                    <div class="skill-card-head">
+                        <span class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+                        </span>
+                        <span class="skill-cat">Frontend</span>
+                    </div>
+                    <h3>UI Systems &amp; Design Tokens</h3>
+                    <p>Editorial spacing, dark/light theme parity, typography systems, and responsive layouts without visual clutter.</p>
+                    <ul class="skill-pills">
+                        <li>CSS Variables</li>
+                        <li>Responsive Grid</li>
+                        <li>Design QA</li>
+                    </ul>
+                </article>
 
-                <div class="card fade">
-                    <span class="card-index">02</span>
-                    <h3>Slow Performance</h3>
-                    <p>Bloated templates and sluggish mobile pages silently kill engagement, search visibility, and conversions.</p>
-                </div>
+                <article class="skill-card fade" data-category="frontend">
+                    <div class="skill-card-head">
+                        <span class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </span>
+                        <span class="skill-cat">Frontend</span>
+                    </div>
+                    <h3>Modern Web Engineering</h3>
+                    <p>Clean semantic HTML5, ES6+ JavaScript, React/Next.js interfaces, and crisp interaction choreography.</p>
+                    <ul class="skill-pills">
+                        <li>React / Next.js</li>
+                        <li>TypeScript</li>
+                        <li>Vanilla JS</li>
+                    </ul>
+                </article>
 
-                <div class="card fade">
-                    <span class="card-index">03</span>
-                    <h3>No Clear Structure</h3>
-                    <p>Disorganized messaging without clear navigation or calls to action leaves visitors unsure of the next step.</p>
-                </div>
+                <article class="skill-card fade" data-category="fullstack">
+                    <div class="skill-card-head">
+                        <span class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="7" rx="2"/><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 7.5h.01M6 16.5h.01"/></svg>
+                        </span>
+                        <span class="skill-cat">Full-Stack</span>
+                    </div>
+                    <h3>APIs, Auth &amp; Business Logic</h3>
+                    <p>Custom backend endpoints, role-based dashboards, form handling, and secure session workflows.</p>
+                    <ul class="skill-pills">
+                        <li>Node.js</li>
+                        <li>REST APIs</li>
+                        <li>Auth Flows</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card fade" data-category="fullstack">
+                    <div class="skill-card-head">
+                        <span class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                        </span>
+                        <span class="skill-cat">Full-Stack</span>
+                    </div>
+                    <h3>Databases &amp; State Modeling</h3>
+                    <p>Normalized schemas for inventory, bookings, catalogs, and customer records built to stay fast as data grows.</p>
+                    <ul class="skill-pills">
+                        <li>PostgreSQL</li>
+                        <li>MongoDB</li>
+                        <li>CRUD Ops</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card fade" data-category="commerce">
+                    <div class="skill-card-head">
+                        <span class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        </span>
+                        <span class="skill-cat">Commerce</span>
+                    </div>
+                    <h3>Retail &amp; Local Storefronts</h3>
+                    <p>Product discovery grids, mobile catalog browsing, and instant WhatsApp or checkout inquiry pipelines.</p>
+                    <ul class="skill-pills">
+                        <li>Storefront UI</li>
+                        <li>WhatsApp Flow</li>
+                        <li>Catalog UX</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card fade" data-category="commerce">
+                    <div class="skill-card-head">
+                        <span class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </span>
+                        <span class="skill-cat">Commerce</span>
+                    </div>
+                    <h3>Conversion Landing Architecture</h3>
+                    <p>Focused sales pages structured around buyer objections, clear proof blocks, and high-intent CTAs.</p>
+                    <ul class="skill-pills">
+                        <li>Copy Structure</li>
+                        <li>Lead Funnels</li>
+                        <li>A/B Ready</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card fade" data-category="cloud">
+                    <div class="skill-card-head">
+                        <span class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        </span>
+                        <span class="skill-cat">Cloud &amp; SEO</span>
+                    </div>
+                    <h3>Performance &amp; Web Vitals</h3>
+                    <p>Lean asset payloads, zero layout shift, crisp webfont loading, and mobile speed tuning.</p>
+                    <ul class="skill-pills">
+                        <li>Lighthouse 95+</li>
+                        <li>Zero Bloat</li>
+                        <li>Accessibility</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card fade" data-category="cloud">
+                    <div class="skill-card-head">
+                        <span class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        </span>
+                        <span class="skill-cat">Cloud &amp; SEO</span>
+                    </div>
+                    <h3>Deployment, DNS &amp; Technical SEO</h3>
+                    <p>Production hosting on Vercel/edge CDNs, custom domain DNS &amp; SSL setup, sitemaps, and Search Console.</p>
+                    <ul class="skill-pills">
+                        <li>Vercel Edge</li>
+                        <li>DNS &amp; HTTPS</li>
+                        <li>Open Graph</li>
+                    </ul>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- SERVICES -->
+    <!-- WHY COMPANIES CHOOSE US (COMPARISON) -->
     <section class="section">
         <div class="container">
             <div class="section-header fade">
-                <span class="section-label">Capabilities</span>
-                <h2 class="section-title">What We Build</h2>
+                <span class="section-label">[ 04 / The Difference ]</span>
+                <h2 class="section-title">Why Businesses Leave <em class="serif-italic">Generic Templates</em> Behind</h2>
                 <p class="section-sub">
-                    Focused digital products engineered from scratch for authority, speed, and long-term maintainability.
+                    Most cheap websites create hidden friction. Here is how our engineering standard compares.
                 </p>
             </div>
 
-            <div class="grid grid-4">
-                <div class="card fade">
-                    <span class="card-index">01</span>
-                    <h3>Business Websites</h3>
-                    <p>Tailored corporate and studio websites engineered to communicate authority and win client trust.</p>
+            <div class="compare-grid">
+                <div class="compare-card fade">
+                    <span class="compare-label">Typical Template / Freelancer</span>
+                    <h3>Generic Look, Fragile Code</h3>
+                    <ul class="compare-list">
+                        <li><span class="compare-mark no">&times;</span><span>Recycled layouts that look identical to dozens of competitors.</span></li>
+                        <li><span class="compare-mark no">&times;</span><span>Bloated plugins and sluggish load speeds on mobile data.</span></li>
+                        <li><span class="compare-mark no">&times;</span><span>Broken spacing, missing SEO tags, and unstyled legal/sub-pages.</span></li>
+                        <li><span class="compare-mark no">&times;</span><span>Client left figuring out DNS, SSL, and deployment alone.</span></li>
+                    </ul>
                 </div>
 
-                <div class="card fade">
-                    <span class="card-index">02</span>
-                    <h3>Full-Stack Platforms</h3>
-                    <p>Custom interactive web applications, portals, and workflow systems built around your exact operations.</p>
-                </div>
-
-                <div class="card fade">
-                    <span class="card-index">03</span>
-                    <h3>Local &amp; Retail Sites</h3>
-                    <p>High-converting storefronts and hospitality sites designed for mobile discovery and local growth.</p>
-                </div>
-
-                <div class="card fade">
-                    <span class="card-index">04</span>
-                    <h3>Deployment &amp; Hosting</h3>
-                    <p>End-to-end DNS, SSL, edge deployment, and production optimization handled cleanly from day one.</p>
+                <div class="compare-card featured fade">
+                    <span class="compare-label">NovaSyndicate Engineering</span>
+                    <h3>Built Like a Modern Tech Company</h3>
+                    <ul class="compare-list">
+                        <li><span class="compare-mark yes">&#10003;</span><span>Bespoke editorial layout, custom typography, and dual Dark/Light modes.</span></li>
+                        <li><span class="compare-mark yes">&#10003;</span><span>Lean, hand-crafted frontend and full-stack code built for speed.</span></li>
+                        <li><span class="compare-mark yes">&#10003;</span><span>Consistent design system across every page, mobile drawer, and CTA flow.</span></li>
+                        <li><span class="compare-mark yes">&#10003;</span><span>End-to-end Vercel hosting, domain DNS, SSL, sitemap, and full code handoff.</span></li>
+                    </ul>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="section-action-row fade">
-                <a href="services.html" class="btn-secondary">Explore All Services &rarr;</a>
+    <!-- ENGAGEMENT MODELS -->
+    <section class="section dark">
+        <div class="container">
+            <div class="section-header center fade">
+                <span class="section-label">[ 05 / Engagement Scopes ]</span>
+                <h2 class="section-title">Built Around Your Stage of Growth</h2>
+                <p class="section-sub">
+                    Clear scope tracks with realistic timelines so you know exactly what ships before we write a line of code.
+                </p>
+            </div>
+
+            <div class="scope-grid">
+                <article class="scope-card fade">
+                    <div class="scope-top">
+                        <span class="scope-tier">Track 01 &middot; Launch</span>
+                        <span class="scope-time">1&ndash;2 Weeks</span>
+                    </div>
+                    <h3>Landing &amp; Brand Presence</h3>
+                    <p>Ideal for creators, local businesses, and campaign launches needing immediate credibility.</p>
+                    <ul class="scope-list">
+                        <li>Custom responsive hero &amp; proof layout</li>
+                        <li>WhatsApp / Email instant lead routing</li>
+                        <li>SEO meta, favicon &amp; Open Graph setup</li>
+                        <li>Live domain &amp; SSL launch on Vercel</li>
+                    </ul>
+                    <a href="contact.html?service=Landing%20Page" class="btn-secondary">Select Launch Track &rarr;</a>
+                </article>
+
+                <article class="scope-card highlighted fade">
+                    <div class="scope-top">
+                        <span class="scope-tier">Track 02 &middot; Flagship</span>
+                        <span class="scope-time">2&ndash;3 Weeks</span>
+                    </div>
+                    <h3>Multi-Page Company Site</h3>
+                    <p>Our most requested build for growing companies wanting complete agency-grade positioning.</p>
+                    <ul class="scope-list">
+                        <li>4&ndash;6 aligned pages + case study showcases</li>
+                        <li>Dark/Light theme &amp; motion choreography</li>
+                        <li>Interactive project inquiry composer</li>
+                        <li>Sitemap, Search Console &amp; performance audit</li>
+                    </ul>
+                    <a href="contact.html?service=Business%20Website" class="btn-primary">Start Flagship Build &rarr;</a>
+                </article>
+
+                <article class="scope-card fade">
+                    <div class="scope-top">
+                        <span class="scope-tier">Track 03 &middot; Custom App</span>
+                        <span class="scope-time">3&ndash;6 Weeks</span>
+                    </div>
+                    <h3>Full-Stack Web Platform</h3>
+                    <p>Tailored software systems like booking portals, SaaS dashboards, or inventory workflows.</p>
+                    <ul class="scope-list">
+                        <li>Custom frontend &amp; backend architecture</li>
+                        <li>Database schema, auth &amp; admin tools</li>
+                        <li>Modular APIs &amp; scalable hosting setup</li>
+                        <li>Source repository handoff &amp; walkthrough</li>
+                    </ul>
+                    <a href="contact.html?service=Full-Stack%20Web%20App" class="btn-secondary">Scope Custom App &rarr;</a>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- PROCESS SECTION -->
-    <section class="section dark">
+    <section class="section">
         <div class="container">
             <div class="section-header fade">
-                <span class="section-label">Methodology</span>
-                <h2 class="section-title">Our Process</h2>
+                <span class="section-label">[ 06 / How We Ship ]</span>
+                <h2 class="section-title">A Four-Step Studio Workflow</h2>
                 <p class="section-sub">
-                    A disciplined four-phase workflow that takes your project from strategy to a rock-solid production launch.
+                    Transparent milestones from initial strategy call to production deployment.
                 </p>
             </div>
 
             <div class="grid grid-4">
                 <div class="card fade">
                     <span class="card-index">01</span>
-                    <h3>Planning</h3>
-                    <p>Mapping business objectives, target audience flows, information hierarchy, and technical requirements.</p>
+                    <h3>Discovery &amp; Scope</h3>
+                    <p>Align on business goals, target buyers, required pages or features, and realistic delivery milestones.</p>
                 </div>
 
                 <div class="card fade">
                     <span class="card-index">02</span>
-                    <h3>Design</h3>
-                    <p>Crafting a crisp obsidian-grade visual system with intentional typography and conversion clarity.</p>
+                    <h3>Design Architecture</h3>
+                    <p>Establish typography, layout hierarchy, interactive states, and mobile responsiveness before build-out.</p>
                 </div>
 
                 <div class="card fade">
                     <span class="card-index">03</span>
-                    <h3>Development</h3>
-                    <p>Writing clean, responsive, dependency-light code tuned for speed, accessibility, and scalability.</p>
+                    <h3>Engineering &amp; QA</h3>
+                    <p>Write clean, fast, accessible frontend and full-stack code tested across desktop and mobile viewports.</p>
                 </div>
 
                 <div class="card fade">
                     <span class="card-index">04</span>
-                    <h3>Launch</h3>
-                    <p>Cross-device QA, domain setup, HTTPS deployment, SEO verification, and post-launch readiness.</p>
+                    <h3>Deployment &amp; Handoff</h3>
+                    <p>Connect your custom domain, verify HTTPS and SEO tags, launch live, and hand over full repository ownership.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="section dark" id="faq">
+        <div class="container">
+            <div class="section-header center fade">
+                <span class="section-label">[ 07 / Questions ]</span>
+                <h2 class="section-title">Before You Reach Out</h2>
+                <p class="section-sub">
+                    Clear answers to what founders and business owners ask most before starting a project.
+                </p>
+            </div>
+
+            <div class="faq-list fade">
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <span>How long does it take to launch a website or web app?</span>
+                        <span class="faq-plus" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p>Focused landing pages and local storefronts typically ship in 1 to 2 weeks. Multi-page company websites take 2 to 3 weeks, while custom full-stack web platforms run 3 to 6 weeks depending on feature depth and content readiness.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <span>Do we get full ownership of the code and domain?</span>
+                        <span class="faq-plus" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p>Yes. Upon final delivery and payment, 100% of the source code repository, deployed assets, and domain ownership belong directly to you &mdash; no proprietary lock-in or mandatory monthly builder fees.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <span>Can you redesign our existing slow site without breaking SEO?</span>
+                        <span class="faq-plus" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p>Yes. We audit existing page routes, clean up duplicate or missing meta tags, keep URL parity or set up proper redirects, update sitemaps, and migrate cleanly to edge hosting.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" aria-expanded="false">
+                        <span>How do we start a project and communicate during the build?</span>
+                        <span class="faq-plus" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p>Send a brief via Email or WhatsApp from the Contact page. We respond within 24 hours with a clear scope outline, timeline, and live preview links throughout development so you can review progress on real URLs.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -325,14 +739,14 @@
     <section class="cta">
         <div class="container">
             <div class="cta-panel fade">
-                <span class="eyebrow">Ready When You Are</span>
-                <h2>Ready to Upgrade Your Online Presence?</h2>
+                <span class="section-label">[ Ready to Ship ]</span>
+                <h2>Let&rsquo;s Build a Website Clients <em class="serif-italic">Actually Trust</em>.</h2>
                 <p>
-                    Let&rsquo;s turn your ideas into a fast, modern digital asset that earns trust from the very first scroll.
+                    Tell us what your business needs next. You&rsquo;ll hear back directly from the studio within 24 hours.
                 </p>
                 <div class="btn-group center">
-                    <a href="contact.html" class="btn-primary">Let&rsquo;s Talk &rarr;</a>
-                    <a href="services.html" class="btn-secondary">Review Services</a>
+                    <a href="contact.html" class="btn-primary">Start Your Project &rarr;</a>
+                    <a href="https://wa.me/919322342957" target="_blank" rel="noopener" class="btn-secondary">Message on WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -344,20 +758,22 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a href="index.html" class="brand-link">
-                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    <span class="brand-mark">
+                        <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    </span>
                     <div class="brand-text">
                         <span class="brand-name">NovaSyndicate Studios</span>
                         <span>Web Engineering &amp; Deployment</span>
                     </div>
                 </a>
                 <p>
-                    A focused creative tech studio crafting fast, reliable websites and full-stack digital
-                    platforms for modern businesses.
+                    An independent digital engineering studio building custom websites, storefronts, and
+                    full-stack web platforms for ambitious brands.
                 </p>
             </div>
 
             <div class="footer-col">
-                <h4>Navigation</h4>
+                <h4>Company</h4>
                 <ul class="footer-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
@@ -386,6 +802,39 @@
         </div>
     </div>
 </footer>
+
+<!-- CASE STUDY MODAL -->
+<div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <div>
+                <span class="section-label" id="modalCategory">Case Study</span>
+                <h2 id="modalTitle" style="font-size: 28px;">Project</h2>
+            </div>
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close case study breakdown">&times;</button>
+        </div>
+
+        <div class="modal-section">
+            <h4>The Challenge</h4>
+            <p id="modalChallenge"></p>
+        </div>
+
+        <div class="modal-section">
+            <h4>Engineering Solution</h4>
+            <p id="modalSolution"></p>
+        </div>
+
+        <div class="modal-section">
+            <h4>Deliverables &amp; Stack</h4>
+            <ul class="tag-list" id="modalTags" style="margin-bottom: 0;"></ul>
+        </div>
+
+        <div class="modal-footer">
+            <a href="contact.html" class="btn-primary" id="modalCta">Start a Similar Project &rarr;</a>
+            <button type="button" class="btn-ghost" id="modalCloseBtn">Close</button>
+        </div>
+    </div>
+</div>
 
 <script src="script.js"></script>
 </body>
