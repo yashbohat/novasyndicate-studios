@@ -152,6 +152,34 @@
     </div>
 </header>
 
+<!-- YOUR NAME (KIMI NO NA WA) MUSUBI GROWING SCROLL RIBBON -->
+<div class="musubi-ribbon-layer" id="musubiRibbonWrap" aria-hidden="true">
+    <svg class="musubi-ribbon-svg" viewBox="0 0 180 900" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="musubiGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ff4d6d"/>
+                <stop offset="32%" stop-color="#fbbf24"/>
+                <stop offset="68%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#18e6c8"/>
+            </linearGradient>
+            <filter id="musubiBlur" x="-45%" y="-10%" width="190%" height="120%">
+                <feGaussianBlur stdDeviation="4.2"/>
+            </filter>
+        </defs>
+        <path id="musubiTrailGlow"
+            d="M 146 -10 C 66 110, 170 235, 96 365 C 34 480, 164 595, 92 725 C 46 805, 146 860, 118 915"
+            fill="none" stroke="url(#musubiGrad)" stroke-width="7.5" stroke-linecap="round" opacity="0.52" filter="url(#musubiBlur)"/>
+        <path id="musubiTrailCore"
+            d="M 146 -10 C 66 110, 170 235, 96 365 C 34 480, 164 595, 92 725 C 46 805, 146 860, 118 915"
+            fill="none" stroke="url(#musubiGrad)" stroke-width="2.6" stroke-linecap="round"/>
+        <path id="musubiTrailSub"
+            d="M 124 -10 C 166 120, 50 250, 130 380 C 168 495, 44 610, 122 735 C 154 815, 80 865, 110 915"
+            fill="none" stroke="url(#musubiGrad)" stroke-width="1.2" stroke-dasharray="6 9" stroke-linecap="round" opacity="0.48"/>
+        <circle id="musubiHalo" cx="146" cy="-10" r="15" fill="url(#musubiGrad)" opacity="0.4" filter="url(#musubiBlur)"/>
+        <circle id="musubiKnot" cx="146" cy="-10" r="4.4" fill="#fff7ed" stroke="#ff4d6d" stroke-width="2"/>
+    </svg>
+</div>
+
 <main>
     <!-- AGENCY HERO -->
     <section class="hero">
@@ -198,44 +226,61 @@
                 </div>
             </div>
 
-            <aside class="hero-showcase fade" aria-label="Recent Studio Shipments">
-                <div class="showcase-bar">
-                    <div class="showcase-dots" aria-hidden="true">
-                        <span></span><span></span><span></span>
+            <div class="hero-bento">
+                <a href="#founder" class="hero-founder-tile" aria-label="Meet Yash Bohat, Founder and Director">
+                    <div class="hero-founder-photo">
+                        <img src="assets/founder-yash.jpg" alt="Yash Bohat &mdash; Founder &amp; Director of NovaSyndicate Studios" loading="eager">
+                        <span class="founder-seal-badge small" aria-hidden="true">
+                            <img src="assets/brand-emblem.png" alt="">
+                        </span>
                     </div>
-                    <span class="showcase-url">studio / shipped-work</span>
-                </div>
-                <div class="showcase-body">
-                    <span class="showcase-label">Selected Production Builds</span>
-                    <div class="showcase-rows">
-                        <a href="work/mentorind.html" class="showcase-row">
-                            <div>
-                                <div class="showcase-row-title">MentorIND</div>
-                                <div class="showcase-row-sub">Mentorship &amp; career guidance platform</div>
-                            </div>
-                            <span class="showcase-row-tag">Full-Stack</span>
-                        </a>
-                        <a href="work/ventoryx.html" class="showcase-row">
-                            <div>
-                                <div class="showcase-row-title">Ventoryx</div>
-                                <div class="showcase-row-sub">Inventory &amp; operational tracking app</div>
-                            </div>
-                            <span class="showcase-row-tag">Web App</span>
-                        </a>
-                        <a href="work/sai-supermart.html" class="showcase-row">
-                            <div>
-                                <div class="showcase-row-title">Sai Supermart</div>
-                                <div class="showcase-row-sub">Local retail storefront &amp; direct ordering</div>
-                            </div>
-                            <span class="showcase-row-tag">Storefront</span>
-                        </a>
+                    <div class="hero-founder-meta">
+                        <span class="hero-founder-role">Founder &amp; Director</span>
+                        <strong>Yash Bohat</strong>
+                        <p>Full-Stack Architect &middot; Generative AI &middot; 3D Creative Direction</p>
+                        <span class="hero-founder-link">View Leadership &amp; Metrics &darr;</span>
                     </div>
-                    <div class="showcase-footer">
-                        <span>UI/UX &rarr; Code &rarr; Custom Domain Launch</span>
-                        <a href="services.html">Full Scope &rarr;</a>
+                </a>
+
+                <aside class="hero-showcase" aria-label="Recent Studio Shipments">
+                    <div class="showcase-bar">
+                        <div class="showcase-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="showcase-url">studio / shipped-work</span>
                     </div>
-                </div>
-            </aside>
+                    <div class="showcase-body">
+                        <span class="showcase-label">Selected Production Builds</span>
+                        <div class="showcase-rows">
+                            <a href="work/mentorind.html" class="showcase-row">
+                                <div>
+                                    <div class="showcase-row-title">MentorIND</div>
+                                    <div class="showcase-row-sub">Mentorship &amp; career guidance platform</div>
+                                </div>
+                                <span class="showcase-row-tag">Full-Stack</span>
+                            </a>
+                            <a href="work/ventoryx.html" class="showcase-row">
+                                <div>
+                                    <div class="showcase-row-title">Ventoryx</div>
+                                    <div class="showcase-row-sub">3D Warehouse Twin &amp; Operations App</div>
+                                </div>
+                                <span class="showcase-row-tag">3D + SaaS</span>
+                            </a>
+                            <a href="work/sai-supermart.html" class="showcase-row">
+                                <div>
+                                    <div class="showcase-row-title">Sai Supermart</div>
+                                    <div class="showcase-row-sub">Django &amp; PostgreSQL eCommerce Store</div>
+                                </div>
+                                <span class="showcase-row-tag">Commerce</span>
+                            </a>
+                        </div>
+                        <div class="showcase-footer">
+                            <span>UI/UX &rarr; Code &rarr; Custom Domain Launch</span>
+                            <a href="services.html">Full Scope &rarr;</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
         </div>
     </section>
 

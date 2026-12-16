@@ -508,9 +508,9 @@
         }
     }
 
-    /* ---------------- Reveal Animations ---------------- */
+    /* ---------------- Reveal Animations (Fast, Zero Late-Load) ---------------- */
     function initRevealAnimations() {
-        const targets = document.querySelectorAll(".fade, .service-card");
+        const targets = Array.from(document.querySelectorAll(".fade, .service-card"));
         if (!targets.length) return;
 
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -524,16 +524,29 @@
                 let batchDelay = 0;
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-                    entry.target.style.transitionDelay = `${Math.min(batchDelay, 200)}ms`;
+                    entry.target.style.transitionDelay = `${Math.min(batchDelay, 90)}ms`;
                     entry.target.classList.add("show");
                     obs.unobserve(entry.target);
-                    batchDelay += 45;
+                    batchDelay += 30;
                 });
             },
-            { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+            { threshold: 0.01, rootMargin: "220px 0px 220px 0px" }
         );
 
         targets.forEach((el) => observer.observe(el));
+
+        const sweep = () => {
+            const limit = window.innerHeight + 180;
+            targets.forEach((el) => {
+                if (!el.classList.contains("show") && el.getBoundingClientRect().top < limit) {
+                    el.style.transitionDelay = "0ms";
+                    el.classList.add("show");
+                    observer.unobserve(el);
+                }
+            });
+        };
+        sweep();
+        window.addEventListener("scroll", sweep, { passive: true });
     }
 
     /* ---------------- Work Showcase Posters, Filter & Lightbox ---------------- */
@@ -552,15 +565,30 @@
                         let batchDelay = 0;
                         entries.forEach((entry) => {
                             if (!entry.isIntersecting) return;
-                            entry.target.style.transitionDelay = `${Math.min(batchDelay, 270)}ms`;
+                            entry.target.style.transitionDelay = `${Math.min(batchDelay, 105)}ms`;
                             entry.target.classList.add("is-revealed");
                             obs.unobserve(entry.target);
-                            batchDelay += 85;
+                            batchDelay += 35;
                         });
                     },
-                    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+                    { threshold: 0.01, rootMargin: "260px 0px 260px 0px" }
                 );
                 cards.forEach((card) => observer.observe(card));
+
+                const sweepWork = () => {
+                    const limit = window.innerHeight + 240;
+                    cards.forEach((card) => {
+                        if (!card.classList.contains("is-revealed") && !card.classList.contains("is-hidden")) {
+                            if (card.getBoundingClientRect().top < limit) {
+                                card.style.transitionDelay = "0ms";
+                                card.classList.add("is-revealed");
+                                observer.unobserve(card);
+                            }
+                        }
+                    });
+                };
+                sweepWork();
+                window.addEventListener("scroll", sweepWork, { passive: true });
             }
         }
 
@@ -650,16 +678,16 @@
         }
     }
 
-    /* ---------------- Staggered Multi-Card Skills Scroll Reveal ---------------- */
+    /* ---------------- Fast Staggered Multi-Card Skills Scroll Reveal ---------------- */
     function initSkillsReveal() {
-        const cards = document.querySelectorAll("#skillsGrid .skill-card");
+        const cards = Array.from(document.querySelectorAll("#skillsGrid .skill-card"));
         if (!cards.length) return;
 
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const revealSkillCard = (card, delayMs) => {
             card.style.transitionDelay = `${delayMs}ms`;
             card.querySelectorAll(".skill-pills li").forEach((pill, pillIdx) => {
-                pill.style.transitionDelay = `${Math.min(delayMs + pillIdx * 55, 420)}ms`;
+                pill.style.transitionDelay = `${Math.min(delayMs + pillIdx * 24, 140)}ms`;
             });
             card.classList.add("is-revealed", "show");
         };
@@ -674,20 +702,34 @@
                 let batchDelay = 0;
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-                    revealSkillCard(entry.target, Math.min(batchDelay, 340));
+                    revealSkillCard(entry.target, Math.min(batchDelay, 95));
                     obs.unobserve(entry.target);
-                    batchDelay += 85;
+                    batchDelay += 32;
                 });
             },
-            { threshold: 0.1, rootMargin: "0px 0px -28px 0px" }
+            { threshold: 0.01, rootMargin: "260px 0px 260px 0px" }
         );
 
         cards.forEach((card) => observer.observe(card));
+
+        const sweepSkills = () => {
+            const limit = window.innerHeight + 240;
+            cards.forEach((card) => {
+                if (!card.classList.contains("is-revealed") && !card.classList.contains("is-hidden")) {
+                    if (card.getBoundingClientRect().top < limit) {
+                        revealSkillCard(card, 0);
+                        observer.unobserve(card);
+                    }
+                }
+            });
+        };
+        sweepSkills();
+        window.addEventListener("scroll", sweepSkills, { passive: true });
     }
 
-    /* ---------------- Staggered Technical Arsenal Scroll Reveal ---------------- */
+    /* ---------------- Fast Staggered Technical Arsenal Scroll Reveal ---------------- */
     function initArsenalReveal() {
-        const cards = document.querySelectorAll(".arsenal-card");
+        const cards = Array.from(document.querySelectorAll(".arsenal-card"));
         if (!cards.length) return;
 
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -699,7 +741,7 @@
         const revealCard = (card, cardDelay) => {
             card.style.transitionDelay = `${cardDelay}ms`;
             card.querySelectorAll(".arsenal-chip").forEach((chip, idx) => {
-                chip.style.transitionDelay = `${Math.min(cardDelay + 110 + idx * 42, 520)}ms`;
+                chip.style.transitionDelay = `${Math.min(cardDelay + 35 + idx * 20, 175)}ms`;
             });
             card.classList.add("is-revealed");
         };
@@ -709,15 +751,27 @@
                 let batchDelay = 0;
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-                    revealCard(entry.target, Math.min(batchDelay, 280));
+                    revealCard(entry.target, Math.min(batchDelay, 95));
                     obs.unobserve(entry.target);
-                    batchDelay += 95;
+                    batchDelay += 32;
                 });
             },
-            { threshold: 0.1, rootMargin: "0px 0px -28px 0px" }
+            { threshold: 0.01, rootMargin: "260px 0px 260px 0px" }
         );
 
         cards.forEach((card) => observer.observe(card));
+
+        const sweepArsenal = () => {
+            const limit = window.innerHeight + 240;
+            cards.forEach((card) => {
+                if (!card.classList.contains("is-revealed") && card.getBoundingClientRect().top < limit) {
+                    revealCard(card, 0);
+                    observer.unobserve(card);
+                }
+            });
+        };
+        sweepArsenal();
+        window.addEventListener("scroll", sweepArsenal, { passive: true });
     }
 
     /* ---------------- Navbar & Header Spotlight ---------------- */
@@ -1945,6 +1999,84 @@
         });
     }
 
+    /* ---------------- Your Name (Kimi no Na wa) Musubi Growing Scroll Ribbon ---------------- */
+    function initMusubiRibbon() {
+        const core = document.getElementById("musubiTrailCore");
+        const glow = document.getElementById("musubiTrailGlow");
+        const sub = document.getElementById("musubiTrailSub");
+        const knot = document.getElementById("musubiKnot");
+        const halo = document.getElementById("musubiHalo");
+        if (!core || typeof core.getTotalLength !== "function") return;
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const coreLen = core.getTotalLength();
+        const glowLen = glow ? glow.getTotalLength() : coreLen;
+        const subLen = sub ? sub.getTotalLength() : coreLen;
+
+        core.style.strokeDasharray = `${coreLen}`;
+        if (glow) glow.style.strokeDasharray = `${glowLen}`;
+        if (sub) sub.style.strokeDasharray = `${subLen}`;
+
+        if (prefersReduced) {
+            core.style.strokeDashoffset = "0";
+            if (glow) glow.style.strokeDashoffset = "0";
+            if (sub) sub.style.strokeDashoffset = "0";
+            return;
+        }
+
+        let currentProg = 0.14;
+        let targetProg = 0.14;
+        let rafId = null;
+
+        const getScrollProgress = () => {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const ratio = Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll));
+            return 0.14 + ratio * 0.86;
+        };
+
+        const renderRibbon = (prog) => {
+            core.style.strokeDashoffset = String(coreLen * (1 - prog));
+            if (glow) glow.style.strokeDashoffset = String(glowLen * (1 - prog));
+            if (sub) sub.style.strokeDashoffset = String(subLen * (1 - Math.max(0, prog - 0.04)));
+
+            if (knot || halo) {
+                const pt = core.getPointAtLength(Math.max(0, Math.min(coreLen, coreLen * prog)));
+                if (knot) {
+                    knot.setAttribute("cx", pt.x.toFixed(1));
+                    knot.setAttribute("cy", pt.y.toFixed(1));
+                }
+                if (halo) {
+                    halo.setAttribute("cx", pt.x.toFixed(1));
+                    halo.setAttribute("cy", pt.y.toFixed(1));
+                }
+            }
+        };
+
+        const tick = () => {
+            const diff = targetProg - currentProg;
+            if (Math.abs(diff) < 0.001) {
+                currentProg = targetProg;
+                renderRibbon(currentProg);
+                rafId = null;
+                return;
+            }
+            currentProg += diff * 0.18;
+            renderRibbon(currentProg);
+            rafId = requestAnimationFrame(tick);
+        };
+
+        const onScroll = () => {
+            targetProg = getScrollProgress();
+            if (!rafId) rafId = requestAnimationFrame(tick);
+        };
+
+        targetProg = getScrollProgress();
+        currentProg = targetProg;
+        renderRibbon(currentProg);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+    }
+
     /* ---------------- Initialize Studio Engine ---------------- */
     initStudioIntro();
     initPageLoader();
@@ -1960,6 +2092,7 @@
     initMetricCounters();
     initMagneticButtons();
     initMobileScrollFX();
+    initMusubiRibbon();
     initWorkShowcase();
     initSkillsReveal();
     initArsenalReveal();
