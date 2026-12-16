@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="nsRing" x1="8" y1="48" x2="56" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18e6c8"/>
+      <stop offset="52%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <radialGradient id="nsCore" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="48%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="32" rx="25" ry="9.5" transform="rotate(-26 32 32)" stroke="url(#nsRing)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="10.5" fill="url(#nsCore)"/>
+  <path d="M12.5 41.5C21.5 37.2 39 28.5 51.5 22.5" stroke="url(#nsRing)" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

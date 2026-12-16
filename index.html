@@ -11,7 +11,21 @@
     <meta property="og:description" content="Custom websites, full-stack systems, and storefronts engineered from scratch for real business credibility.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://novasyndicate-studios.vercel.app/">
+    <meta property="og:image" content="https://novasyndicate-studios.vercel.app/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://novasyndicate-studios.vercel.app/assets/og-image.png">
     <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "name": "NovaSyndicate Studios",
+            "url": "https://novasyndicate-studios.vercel.app/",
+            "email": "novasyndicate.studio@gmail.com",
+            "areaServed": "Worldwide",
+            "description": "Independent digital engineering studio building custom websites, storefronts, and full-stack web applications."
+        }
+    </script>
     <script>
         (function () {
             try {
@@ -33,7 +47,7 @@
         <div class="brand">
             <a href="index.html" class="brand-link">
                 <span class="brand-mark">
-                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    <img src="assets/logo-mark.svg" alt="NovaSyndicate Studios Logo">
                 </span>
                 <div class="brand-text">
                     <span class="brand-name">NovaSyndicate Studios</span>
@@ -98,6 +112,7 @@
                 <div class="btn-group">
                     <a href="contact.html" class="btn-primary">Start a Project &rarr;</a>
                     <a href="#work" class="btn-secondary">Explore Selected Work</a>
+                    <a href="#estimator" class="btn-ghost">Estimate Scope</a>
                 </div>
 
                 <div class="hero-proof-row">
@@ -126,21 +141,21 @@
                 <div class="showcase-body">
                     <span class="showcase-label">Selected Production Builds</span>
                     <div class="showcase-rows">
-                        <a href="#work" class="showcase-row">
+                        <a href="work/mentorind.html" class="showcase-row">
                             <div>
                                 <div class="showcase-row-title">MentorIND</div>
                                 <div class="showcase-row-sub">Mentorship &amp; career guidance platform</div>
                             </div>
                             <span class="showcase-row-tag">Full-Stack</span>
                         </a>
-                        <a href="#work" class="showcase-row">
+                        <a href="work/ventoryx.html" class="showcase-row">
                             <div>
                                 <div class="showcase-row-title">Ventoryx</div>
                                 <div class="showcase-row-sub">Inventory &amp; operational tracking app</div>
                             </div>
                             <span class="showcase-row-tag">Web App</span>
                         </a>
-                        <a href="#work" class="showcase-row">
+                        <a href="work/sai-supermart.html" class="showcase-row">
                             <div>
                                 <div class="showcase-row-title">Sai Supermart</div>
                                 <div class="showcase-row-sub">Local retail storefront &amp; direct ordering</div>
@@ -266,8 +281,8 @@
                             <li>Cloud Deploy</li>
                         </ul>
                         <div class="case-actions">
-                            <button type="button" class="case-link" data-case="mentorind">Inspect Breakdown &rarr;</button>
-                            <a href="contact.html?project=MentorIND" class="case-link-muted">Build similar</a>
+                            <a href="work/mentorind.html" class="case-link">Read Case Study &rarr;</a>
+                            <button type="button" class="case-link-muted" data-case="mentorind" style="background:none;border:none;cursor:pointer;">Quick Summary</button>
                         </div>
                     </div>
                 </article>
@@ -317,8 +332,8 @@
                             <li>Fast Queries</li>
                         </ul>
                         <div class="case-actions">
-                            <button type="button" class="case-link" data-case="ventoryx">Inspect Breakdown &rarr;</button>
-                            <a href="contact.html?project=Ventoryx" class="case-link-muted">Build similar</a>
+                            <a href="work/ventoryx.html" class="case-link">Read Case Study &rarr;</a>
+                            <button type="button" class="case-link-muted" data-case="ventoryx" style="background:none;border:none;cursor:pointer;">Quick Summary</button>
                         </div>
                     </div>
                 </article>
@@ -370,8 +385,8 @@
                             <li>Local SEO</li>
                         </ul>
                         <div class="case-actions">
-                            <button type="button" class="case-link" data-case="saisupermart">Inspect Breakdown &rarr;</button>
-                            <a href="contact.html?project=Sai%20Supermart" class="case-link-muted">Build similar</a>
+                            <a href="work/sai-supermart.html" class="case-link">Read Case Study &rarr;</a>
+                            <button type="button" class="case-link-muted" data-case="saisupermart" style="background:none;border:none;cursor:pointer;">Quick Summary</button>
                         </div>
                     </div>
                 </article>
@@ -533,14 +548,14 @@
         </div>
     </section>
 
-    <!-- WHY COMPANIES CHOOSE US (COMPARISON) -->
+    <!-- WHY COMPANIES CHOOSE US + INTERACTIVE BEFORE/AFTER SLIDER -->
     <section class="section">
         <div class="container">
             <div class="section-header fade">
                 <span class="section-label">[ 04 / The Difference ]</span>
                 <h2 class="section-title">Why Businesses Leave <em class="serif-italic">Generic Templates</em> Behind</h2>
                 <p class="section-sub">
-                    Most cheap websites create hidden friction. Here is how our engineering standard compares.
+                    Compare a standard template build against our engineered approach &mdash; drag the slider below to inspect the difference.
                 </p>
             </div>
 
@@ -567,68 +582,148 @@
                     </ul>
                 </div>
             </div>
+
+            <!-- Interactive Before / After Comparison Slider -->
+            <div class="ba-wrapper fade" id="redesignSlider">
+                <div class="ba-topbar">
+                    <div class="ba-title-group">
+                        <h3>Interactive Redesign Comparison</h3>
+                        <p>Drag the handle or use keyboard arrows to compare template friction vs. engineered clarity.</p>
+                    </div>
+                    <div class="ba-controls" role="group" aria-label="Comparison presets">
+                        <button type="button" class="btn-ghost" data-ba-preset="85">Focus Before</button>
+                        <button type="button" class="btn-ghost" data-ba-preset="50">50 / 50</button>
+                        <button type="button" class="btn-ghost" data-ba-preset="15">Focus After</button>
+                    </div>
+                </div>
+
+                <div class="ba-stage" id="baStage">
+                    <div class="ba-layer ba-layer-after">
+                        <div>
+                            <span class="ba-badge after">After &middot; NovaSyndicate Build</span>
+                            <div class="ba-mock-grid">
+                                <div>
+                                    <h4 class="ba-after-head">Clear Hierarchy &amp; Instant Buyer Trust</h4>
+                                    <p style="font-size:14px;color:var(--text-secondary);">Editorial typography, clean dark/light theme parity, sharp CTAs, and verified mobile speed.</p>
+                                </div>
+                                <div class="ba-metrics-strip">
+                                    <div class="ba-metric-pill"><span>Performance &amp; Vitals</span><strong style="color:var(--accent);">99&ndash;100</strong></div>
+                                    <div class="ba-metric-pill"><span>SEO &amp; OG Tags</span><strong style="color:var(--accent);">Verified</strong></div>
+                                    <div class="ba-metric-pill"><span>Mobile Layout Shift</span><strong style="color:var(--accent);">0.00 CLS</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ba-layer ba-layer-before" aria-hidden="true">
+                        <div>
+                            <span class="ba-badge before">Before &middot; Typical Template</span>
+                            <div class="ba-mock-grid">
+                                <div>
+                                    <h4 class="ba-before-head">Welcome To Our Website!! Click Here...</h4>
+                                    <p style="font-size:13px;">Cluttered sections, duplicate meta tags, inconsistent spacing, missing footer links, and unoptimized assets.</p>
+                                </div>
+                                <div class="ba-metrics-strip">
+                                    <div class="ba-metric-pill"><span>Load &amp; Bloat</span><strong>Slow Plugins</strong></div>
+                                    <div class="ba-metric-pill"><span>Meta &amp; Sitemap</span><strong>Missing / Dupes</strong></div>
+                                    <div class="ba-metric-pill"><span>Mobile Drawer</span><strong>Broken Overlap</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ba-divider" aria-hidden="true"></div>
+                    <button type="button" class="ba-handle" id="baHandle" role="slider" aria-label="Before and after comparison handle" aria-valuemin="5" aria-valuemax="95" aria-valuenow="52">&harr;</button>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- ENGAGEMENT MODELS -->
-    <section class="section dark">
+    <!-- INTERACTIVE SCOPE & COST ESTIMATOR -->
+    <section class="section dark" id="estimator">
         <div class="container">
-            <div class="section-header center fade">
-                <span class="section-label">[ 05 / Engagement Scopes ]</span>
-                <h2 class="section-title">Built Around Your Stage of Growth</h2>
-                <p class="section-sub">
-                    Clear scope tracks with realistic timelines so you know exactly what ships before we write a line of code.
-                </p>
+            <div class="section-header-split fade">
+                <div>
+                    <span class="section-label">[ 05 / Transparent Scope ]</span>
+                    <h2 class="section-title">Estimate Your Project <em class="serif-italic">Scope</em></h2>
+                    <p class="section-sub">
+                        Configure your build track and capabilities below to preview indicative pricing and delivery timelines in INR or USD.
+                    </p>
+                </div>
+                <div class="currency-switch" role="group" aria-label="Currency selector">
+                    <button type="button" class="currency-btn active" data-currency="INR">INR &#8377;</button>
+                    <button type="button" class="currency-btn" data-currency="USD">USD $</button>
+                </div>
             </div>
 
-            <div class="scope-grid">
-                <article class="scope-card fade">
-                    <div class="scope-top">
-                        <span class="scope-tier">Track 01 &middot; Launch</span>
-                        <span class="scope-time">1&ndash;2 Weeks</span>
+            <div class="estimator-shell fade" id="scopeEstimator">
+                <div class="estimator-panel">
+                    <span class="estimator-group-label">1. Select Core Build Track</span>
+                    <div class="track-grid" role="radiogroup" aria-label="Core build tracks">
+                        <button type="button" class="track-option" data-track="Landing Page" data-inr="12000" data-usd="180" data-days="7">
+                            <strong>Landing &amp; Brand Site</strong>
+                            <span data-track-price>From &#8377;12,000</span>
+                        </button>
+                        <button type="button" class="track-option active" data-track="Business Website" data-inr="25000" data-usd="360" data-days="14">
+                            <strong>Multi-Page Company Site</strong>
+                            <span data-track-price>From &#8377;25,000</span>
+                        </button>
+                        <button type="button" class="track-option" data-track="Local Business Website" data-inr="18000" data-usd="260" data-days="10">
+                            <strong>Retail &amp; Storefront</strong>
+                            <span data-track-price>From &#8377;18,000</span>
+                        </button>
+                        <button type="button" class="track-option" data-track="Full-Stack Web App" data-inr="45000" data-usd="650" data-days="24">
+                            <strong>Full-Stack Web Platform</strong>
+                            <span data-track-price>From &#8377;45,000</span>
+                        </button>
                     </div>
-                    <h3>Landing &amp; Brand Presence</h3>
-                    <p>Ideal for creators, local businesses, and campaign launches needing immediate credibility.</p>
-                    <ul class="scope-list">
-                        <li>Custom responsive hero &amp; proof layout</li>
-                        <li>WhatsApp / Email instant lead routing</li>
-                        <li>SEO meta, favicon &amp; Open Graph setup</li>
-                        <li>Live domain &amp; SSL launch on Vercel</li>
-                    </ul>
-                    <a href="contact.html?service=Landing%20Page" class="btn-secondary">Select Launch Track &rarr;</a>
-                </article>
 
-                <article class="scope-card highlighted fade">
-                    <div class="scope-top">
-                        <span class="scope-tier">Track 02 &middot; Flagship</span>
-                        <span class="scope-time">2&ndash;3 Weeks</span>
+                    <span class="estimator-group-label">2. Add Capabilities &amp; Integrations</span>
+                    <div class="addon-grid">
+                        <button type="button" class="addon-chip active" data-addon="Dark & Light Theme System" data-inr="3000" data-usd="45" data-days="2" aria-pressed="true">
+                            <span>Dark &amp; Light Theme</span>
+                            <span class="addon-chip-tag" data-addon-price>+&#8377;3,000</span>
+                        </button>
+                        <button type="button" class="addon-chip" data-addon="Database & Auth Dashboard" data-inr="15000" data-usd="220" data-days="7" aria-pressed="false">
+                            <span>Database &amp; Admin Auth</span>
+                            <span class="addon-chip-tag" data-addon-price>+&#8377;15,000</span>
+                        </button>
+                        <button type="button" class="addon-chip active" data-addon="WhatsApp & Email Lead Flow" data-inr="2500" data-usd="35" data-days="1" aria-pressed="true">
+                            <span>WhatsApp Lead Flow</span>
+                            <span class="addon-chip-tag" data-addon-price>+&#8377;2,500</span>
+                        </button>
+                        <button type="button" class="addon-chip" data-addon="Technical SEO & Speed Audit" data-inr="4000" data-usd="60" data-days="2" aria-pressed="false">
+                            <span>SEO &amp; Speed Audit</span>
+                            <span class="addon-chip-tag" data-addon-price>+&#8377;4,000</span>
+                        </button>
+                        <button type="button" class="addon-chip" data-addon="Case Study Deep-Dive Pages" data-inr="5000" data-usd="75" data-days="3" aria-pressed="false">
+                            <span>Case Study Pages</span>
+                            <span class="addon-chip-tag" data-addon-price>+&#8377;5,000</span>
+                        </button>
+                        <button type="button" class="addon-chip" data-addon="Priority Express Sprint" data-inr="7000" data-usd="100" data-days="-4" aria-pressed="false">
+                            <span>Priority Express Sprint</span>
+                            <span class="addon-chip-tag" data-addon-price>+&#8377;7,000</span>
+                        </button>
                     </div>
-                    <h3>Multi-Page Company Site</h3>
-                    <p>Our most requested build for growing companies wanting complete agency-grade positioning.</p>
-                    <ul class="scope-list">
-                        <li>4&ndash;6 aligned pages + case study showcases</li>
-                        <li>Dark/Light theme &amp; motion choreography</li>
-                        <li>Interactive project inquiry composer</li>
-                        <li>Sitemap, Search Console &amp; performance audit</li>
-                    </ul>
-                    <a href="contact.html?service=Business%20Website" class="btn-primary">Start Flagship Build &rarr;</a>
-                </article>
+                </div>
 
-                <article class="scope-card fade">
-                    <div class="scope-top">
-                        <span class="scope-tier">Track 03 &middot; Custom App</span>
-                        <span class="scope-time">3&ndash;6 Weeks</span>
-                    </div>
-                    <h3>Full-Stack Web Platform</h3>
-                    <p>Tailored software systems like booking portals, SaaS dashboards, or inventory workflows.</p>
-                    <ul class="scope-list">
-                        <li>Custom frontend &amp; backend architecture</li>
-                        <li>Database schema, auth &amp; admin tools</li>
-                        <li>Modular APIs &amp; scalable hosting setup</li>
-                        <li>Source repository handoff &amp; walkthrough</li>
+                <aside class="estimator-summary" aria-label="Estimated Project Summary">
+                    <span class="section-label">Estimated Investment</span>
+                    <div class="estimate-range" id="estimatePrice">&#8377;30,500 &ndash; &#8377;36,500</div>
+                    <div class="estimate-timeline" id="estimateTimeline">Estimated Delivery: ~17 days (2&ndash;3 weeks)</div>
+
+                    <ul class="estimate-list" id="estimateIncluded">
+                        <li>Custom responsive layout &amp; source code</li>
+                        <li>Vercel edge hosting, DNS &amp; SSL setup</li>
+                        <li>Dark &amp; Light Theme System</li>
+                        <li>WhatsApp &amp; Email Lead Flow</li>
                     </ul>
-                    <a href="contact.html?service=Full-Stack%20Web%20App" class="btn-secondary">Scope Custom App &rarr;</a>
-                </article>
+
+                    <a href="contact.html" class="btn-primary" id="estimateCta" style="width:100%;">Lock Estimate into Brief &rarr;</a>
+                    <p class="estimate-note">
+                        Indicative studio range. Exact milestone quote is confirmed within 24 hours after reviewing your scope.
+                    </p>
+                </aside>
             </div>
         </div>
     </section>
@@ -727,7 +822,7 @@
                     </button>
                     <div class="faq-panel">
                         <div class="faq-panel-inner">
-                            <p>Send a brief via Email or WhatsApp from the Contact page. We respond within 24 hours with a clear scope outline, timeline, and live preview links throughout development so you can review progress on real URLs.</p>
+                            <p>Send a brief via Gmail, Email, or WhatsApp from the Contact page. We respond within 24 hours with a clear scope outline, timeline, and live preview links throughout development so you can review progress on real URLs.</p>
                         </div>
                     </div>
                 </div>
@@ -759,7 +854,7 @@
             <div class="footer-brand">
                 <a href="index.html" class="brand-link">
                     <span class="brand-mark">
-                        <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                        <img src="assets/logo-mark.svg" alt="NovaSyndicate Studios Logo">
                     </span>
                     <div class="brand-text">
                         <span class="brand-name">NovaSyndicate Studios</span>
@@ -831,6 +926,7 @@
 
         <div class="modal-footer">
             <a href="contact.html" class="btn-primary" id="modalCta">Start a Similar Project &rarr;</a>
+            <a href="work/mentorind.html" class="btn-secondary" id="modalFullCase">Read Full Case Study</a>
             <button type="button" class="btn-ghost" id="modalCloseBtn">Close</button>
         </div>
     </div>

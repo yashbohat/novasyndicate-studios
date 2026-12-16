@@ -1,7 +1,8 @@
 /**
  * NovaSyndicate Studios — Studio Interactive Engine
- * Dual Theme (Dark/Light), Ghost-to-Text Typography, Live IST Clock,
- * Filterable Skills, Case Study Modal, FAQ Accordion, Navigation & Brief Composer.
+ * Dual Theme, Ghost-to-Text Typography, Live IST Clock, Scroll Progress,
+ * Before/After Redesign Slider, INR/USD Scope Estimator, Case Modal,
+ * Filterable Skills, FAQ Accordion, Contact Brief Composer, and Cold Snow 404.
  */
 
 (function () {
@@ -9,7 +10,7 @@
 
     document.documentElement.classList.add("js-enhanced");
 
-    const MOBILE_BREAKPOINT = 860;
+    const MOBILE_BREAKPOINT = 960;
     const STUDIO_EMAIL = "novasyndicate.studio@gmail.com";
     const STUDIO_WHATSAPP = "919322342957";
     const THEME_STORAGE_KEY = "ns_theme";
@@ -125,16 +126,21 @@
         if (!navLinks.length) return;
 
         const segments = window.location.pathname.split("/").filter(Boolean);
+        const isCaseSubpage = segments.includes("work");
         const lastSegment = segments.pop() || "index.html";
         const currentPage = lastSegment.includes(".")
             ? lastSegment.toLowerCase()
             : `${lastSegment.toLowerCase()}.html`;
 
+        if (isCaseSubpage || document.body.classList.contains("snow-page")) {
+            return;
+        }
+
         navLinks.forEach((link) => {
             const href = (link.getAttribute("href") || "").trim();
             if (!href || href.startsWith("#")) return;
 
-            const linkPage = href.split("#")[0].toLowerCase() || "index.html";
+            const linkPage = (href.split("#")[0].split("/").pop() || "index.html").toLowerCase();
             if (!link.classList.contains("nav-cta") && linkPage === currentPage) {
                 link.classList.add("active");
                 link.setAttribute("aria-current", "page");
@@ -153,6 +159,51 @@
 
         updateHeader();
         window.addEventListener("scroll", updateHeader, { passive: true });
+    }
+
+    /* ---------------- Scroll Progress Bar & Back to Top ---------------- */
+    function initScrollProgressAndTop() {
+        if (document.body.classList.contains("snow-page")) return;
+
+        const bar = document.createElement("div");
+        bar.className = "scroll-progress";
+        bar.setAttribute("aria-hidden", "true");
+        document.body.appendChild(bar);
+
+        const topBtn = document.createElement("button");
+        topBtn.type = "button";
+        topBtn.className = "back-to-top";
+        topBtn.setAttribute("aria-label", "Back to top");
+        topBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>';
+        document.body.appendChild(topBtn);
+
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+            bar.style.transform = `scaleX(${ratio})`;
+            topBtn.classList.toggle("visible", window.scrollY > 420);
+        };
+
+        window.addEventListener(
+            "scroll",
+            () => {
+                if (!ticking) {
+                    ticking = true;
+                    window.requestAnimationFrame(update);
+                }
+            },
+            { passive: true }
+        );
+        update();
+
+        topBtn.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+            });
+        });
     }
 
     /* ---------------- Mobile Drawer Toggle & Auto-Close ---------------- */
@@ -232,7 +283,6 @@
         const statements = document.querySelectorAll("[data-ghost-reveal]");
         const fillWords = document.querySelectorAll("[data-ghost-fill]");
 
-        // Tokenize manifesto statements into word-by-word ghost spans
         const tokenizedBlocks = [];
         statements.forEach((block) => {
             const tokens = [];
@@ -299,7 +349,6 @@
             window.addEventListener("resize", onScroll, { passive: true });
         }
 
-        // Ghost stroke-to-fill headline accents on reveal
         if (fillWords.length) {
             if (prefersReduced || !("IntersectionObserver" in window)) {
                 fillWords.forEach((word) => word.classList.add("is-filled"));
@@ -390,6 +439,196 @@
         });
     }
 
+    /* ---------------- Before / After Redesign Slider ---------------- */
+    function initBeforeAfterSlider() {
+        const stage = document.getElementById("baStage");
+        const handle = document.getElementById("baHandle");
+        if (!stage || !handle) return;
+
+        let currentPos = 52;
+        let dragging = false;
+
+        const setPosition = (pct) => {
+            currentPos = Math.max(5, Math.min(95, Math.round(pct)));
+            stage.style.setProperty("--ba-pos", `${currentPos}%`);
+            handle.setAttribute("aria-valuenow", String(currentPos));
+        };
+
+        const updateFromClientX = (clientX) => {
+            const rect = stage.getBoundingClientRect();
+            if (!rect.width) return;
+            const pct = ((clientX - rect.left) / rect.width) * 100;
+            setPosition(pct);
+        };
+
+        handle.addEventListener("pointerdown", (event) => {
+            dragging = true;
+            handle.setPointerCapture?.(event.pointerId);
+            event.preventDefault();
+        });
+
+        stage.addEventListener("pointerdown", (event) => {
+            if (event.target === handle) return;
+            dragging = true;
+            updateFromClientX(event.clientX);
+        });
+
+        window.addEventListener("pointermove", (event) => {
+            if (!dragging) return;
+            updateFromClientX(event.clientX);
+        });
+
+        window.addEventListener("pointerup", () => {
+            dragging = false;
+        });
+
+        handle.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                setPosition(currentPos - 5);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                setPosition(currentPos + 5);
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                setPosition(5);
+            } else if (event.key === "End") {
+                event.preventDefault();
+                setPosition(95);
+            }
+        });
+
+        document.querySelectorAll("[data-ba-preset]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                setPosition(Number(btn.getAttribute("data-ba-preset")) || 50);
+            });
+        });
+    }
+
+    /* ---------------- INR / USD Project Scope Estimator ---------------- */
+    function initScopeEstimator() {
+        const shell = document.getElementById("scopeEstimator");
+        if (!shell) return;
+
+        let currency = "INR";
+        const currencyBtns = document.querySelectorAll(".currency-btn[data-currency]");
+        const trackBtns = shell.querySelectorAll(".track-option[data-track]");
+        const addonBtns = shell.querySelectorAll(".addon-chip[data-addon]");
+
+        const priceEl = document.getElementById("estimatePrice");
+        const timelineEl = document.getElementById("estimateTimeline");
+        const includedEl = document.getElementById("estimateIncluded");
+        const ctaEl = document.getElementById("estimateCta");
+
+        const formatMoney = (val) => {
+            if (currency === "INR") {
+                return `\u20B9${val.toLocaleString("en-IN")}`;
+            }
+            return `$${val.toLocaleString("en-US")}`;
+        };
+
+        const render = () => {
+            // Update track & addon labels for active currency
+            trackBtns.forEach((btn) => {
+                const amount = Number(btn.getAttribute(currency === "INR" ? "data-inr" : "data-usd")) || 0;
+                const priceTag = btn.querySelector("[data-track-price]");
+                if (priceTag) {
+                    priceTag.textContent = `From ${formatMoney(amount)}`;
+                }
+            });
+
+            addonBtns.forEach((btn) => {
+                const amount = Number(btn.getAttribute(currency === "INR" ? "data-inr" : "data-usd")) || 0;
+                const priceTag = btn.querySelector("[data-addon-price]");
+                if (priceTag) {
+                    priceTag.textContent = `+${formatMoney(amount)}`;
+                }
+            });
+
+            const activeTrack = shell.querySelector(".track-option.active") || trackBtns[0];
+            if (!activeTrack) return;
+
+            const trackName = activeTrack.getAttribute("data-track") || "Business Website";
+            const baseAmount = Number(activeTrack.getAttribute(currency === "INR" ? "data-inr" : "data-usd")) || 0;
+            const baseDays = Number(activeTrack.getAttribute("data-days")) || 14;
+
+            let totalAmount = baseAmount;
+            let totalDays = baseDays;
+            const selectedAddons = [];
+
+            addonBtns.forEach((btn) => {
+                if (!btn.classList.contains("active")) return;
+                totalAmount += Number(btn.getAttribute(currency === "INR" ? "data-inr" : "data-usd")) || 0;
+                totalDays += Number(btn.getAttribute("data-days")) || 0;
+                const label = btn.getAttribute("data-addon");
+                if (label) selectedAddons.push(label);
+            });
+
+            totalDays = Math.max(5, totalDays);
+            const upperAmount = Math.round((totalAmount * 1.2) / (currency === "INR" ? 500 : 10)) * (currency === "INR" ? 500 : 10);
+            const rangeText = `${formatMoney(totalAmount)} \u2013 ${formatMoney(upperAmount)}`;
+            const weekRange = totalDays <= 10 ? "1\u20132 weeks" : totalDays <= 21 ? "2\u20133 weeks" : "3\u20135 weeks";
+
+            if (priceEl) {
+                priceEl.textContent = rangeText;
+            }
+            if (timelineEl) {
+                timelineEl.textContent = `Estimated Delivery: ~${totalDays} days (${weekRange})`;
+            }
+            if (includedEl) {
+                includedEl.innerHTML = "";
+                const baseItems = [
+                    "Custom responsive layout & source code",
+                    "Vercel edge hosting, DNS & SSL setup",
+                    ...selectedAddons
+                ];
+                baseItems.forEach((item) => {
+                    const li = document.createElement("li");
+                    li.textContent = item;
+                    includedEl.appendChild(li);
+                });
+            }
+
+            if (ctaEl) {
+                const params = new URLSearchParams({
+                    service: trackName,
+                    estimate: rangeText,
+                    timeline: weekRange
+                });
+                if (selectedAddons.length) {
+                    params.set("addons", selectedAddons.join(", "));
+                }
+                ctaEl.setAttribute("href", `contact.html?${params.toString()}`);
+            }
+        };
+
+        currencyBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                currency = btn.getAttribute("data-currency") === "USD" ? "USD" : "INR";
+                currencyBtns.forEach((b) => b.classList.toggle("active", b === btn));
+                render();
+            });
+        });
+
+        trackBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                trackBtns.forEach((b) => b.classList.toggle("active", b === btn));
+                render();
+            });
+        });
+
+        addonBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const nextState = !btn.classList.contains("active");
+                btn.classList.toggle("active", nextState);
+                btn.setAttribute("aria-pressed", String(nextState));
+                render();
+            });
+        });
+
+        render();
+    }
+
     /* ---------------- Case Study Breakdown Modal ---------------- */
     function initCaseModal() {
         const modal = document.getElementById("caseModal");
@@ -397,28 +636,31 @@
 
         const CASE_DATA = {
             mentorind: {
-                category: "Full-Stack Platform · EdTech",
+                category: "Full-Stack Platform \u00B7 EdTech",
                 title: "MentorIND",
                 challenge: "Students and early-career professionals needed a structured way to discover relevant mentors across specialized tracks and submit session requests without getting lost in messy spreadsheets or generic forms.",
                 solution: "Designed and engineered a focused mentorship portal featuring domain-structured discovery, clear mentor value propositions, responsive mobile navigation, and reliable booking/inquiry flows deployed cleanly to production.",
                 tags: ["UI/UX Architecture", "Full-Stack Web App", "Booking Workflows", "Responsive Design", "Cloud Deployment"],
-                ctaHref: "contact.html?project=MentorIND"
+                ctaHref: "contact.html?project=MentorIND",
+                fullCaseHref: "work/mentorind.html"
             },
             ventoryx: {
-                category: "Operations Web App · Inventory SaaS",
+                category: "Operations Web App \u00B7 Inventory SaaS",
                 title: "Ventoryx",
                 challenge: "Growing retail and warehouse teams often lose time tracking SKU levels, low-stock reorder queues, and dispatch logs across fragmented manual sheets.",
                 solution: "Architected an inventory operations interface prioritizing instant visual scanning, structured stock-level tables, status badges, and fast CRUD workflows engineered for daily operational speed.",
                 tags: ["System Architecture", "Dashboard UI", "SKU Workflows", "Performance Tuning", "Data Modeling"],
-                ctaHref: "contact.html?project=Ventoryx"
+                ctaHref: "contact.html?project=Ventoryx",
+                fullCaseHref: "work/ventoryx.html"
             },
             saisupermart: {
-                category: "Retail Storefront · Local Commerce",
+                category: "Retail Storefront \u00B7 Local Commerce",
                 title: "Sai Supermart",
                 challenge: "Local supermarkets need customers on mobile devices to quickly check daily essential categories, trust store legitimacy, and place orders without downloading a heavy native app.",
                 solution: "Built a clean, fast-loading local retail storefront structured around core grocery categories, clear neighborhood branding, local search metadata, and instant WhatsApp order handoff.",
                 tags: ["Mobile-First Storefront", "Category UX", "WhatsApp Ordering", "Local SEO", "Edge Hosting"],
-                ctaHref: "contact.html?project=Sai%20Supermart"
+                ctaHref: "contact.html?project=Sai%20Supermart",
+                fullCaseHref: "work/sai-supermart.html"
             }
         };
 
@@ -428,6 +670,7 @@
         const solutionEl = document.getElementById("modalSolution");
         const tagsEl = document.getElementById("modalTags");
         const ctaEl = document.getElementById("modalCta");
+        const fullCaseEl = document.getElementById("modalFullCase");
         const closeBtn = document.getElementById("modalClose");
         const closeFooterBtn = document.getElementById("modalCloseBtn");
 
@@ -453,6 +696,7 @@
             if (challengeEl) challengeEl.textContent = data.challenge;
             if (solutionEl) solutionEl.textContent = data.solution;
             if (ctaEl) ctaEl.setAttribute("href", data.ctaHref);
+            if (fullCaseEl) fullCaseEl.setAttribute("href", data.fullCaseHref);
 
             if (tagsEl) {
                 tagsEl.innerHTML = "";
@@ -530,7 +774,7 @@
                         button.textContent = originalText;
                     }, 1800);
                 } catch (_err) {
-                    showToast("Copy unavailable — please copy manually.");
+                    showToast("Copy unavailable \u2014 please copy manually.");
                 }
             });
         });
@@ -549,13 +793,17 @@
         const contextBanner = document.getElementById("briefContext");
         const feedbackEl = document.getElementById("briefFeedback");
 
-        const sendEmailBtn = document.getElementById("sendEmailBrief");
         const sendWhatsappBtn = document.getElementById("sendWhatsappBrief");
+        const sendGmailBtn = document.getElementById("sendGmailBrief");
+        const sendEmailBtn = document.getElementById("sendEmailBrief");
         const copyBriefBtn = document.getElementById("copyBriefBtn");
 
         const params = new URLSearchParams(window.location.search);
         const requestedService = params.get("service");
         const requestedProject = params.get("project");
+        const estimateParam = params.get("estimate");
+        const timelineParam = params.get("timeline");
+        const addonsParam = params.get("addons");
 
         if (requestedService && typeSelect) {
             const match = Array.from(typeSelect.options).find(
@@ -570,7 +818,21 @@
             }
         }
 
-        if (requestedProject) {
+        if (estimateParam) {
+            if (refInput) {
+                refInput.value = `Estimator Range: ${estimateParam}`;
+            }
+            if (timelineSelect && timelineParam) {
+                timelineSelect.value = timelineParam.includes("1") ? "ASAP (1-2 weeks)" : "This Month (2-4 weeks)";
+            }
+            if (notesInput && !notesInput.value && addonsParam) {
+                notesInput.value = `Interested in ${requestedService || "Custom Build"} with: ${addonsParam}.`;
+            }
+            if (contextBanner) {
+                contextBanner.textContent = `Loaded estimator scope: ${requestedService || "Project"} (${estimateParam} \u00B7 ${timelineParam || "Flexible"})`;
+                contextBanner.classList.add("visible");
+            }
+        } else if (requestedProject) {
             if (refInput && !refInput.value) {
                 refInput.value = `Similar to ${requestedProject}`;
             }
@@ -617,33 +879,23 @@
             }
 
             const lines = [
-                "Project Inquiry — NovaSyndicate Studios",
+                "Project Inquiry \u2014 NovaSyndicate Studios",
                 `Client / Company: ${name}`,
                 `Project Type: ${type}`,
                 `Target Timeline: ${timeline}`
             ];
 
             if (reference) {
-                lines.push(`Reference / URL: ${reference}`);
+                lines.push(`Reference / Estimate: ${reference}`);
             }
 
             lines.push("", "Project Goals & Scope:", notes);
 
             return {
-                subject: `[Project Inquiry] ${type} — ${name}`,
+                subject: `[Project Inquiry] ${type} \u2014 ${name}`,
                 body: lines.join("\n")
             };
         }
-
-        sendEmailBtn?.addEventListener("click", () => {
-            const payload = buildBriefPayload();
-            if (!payload) return;
-
-            const mailtoUrl = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
-            setFeedback("Opening your email client with your prepared brief...");
-            showToast("Opening email draft for NovaSyndicate Studios");
-            window.location.href = mailtoUrl;
-        });
 
         sendWhatsappBtn?.addEventListener("click", () => {
             const payload = buildBriefPayload();
@@ -655,6 +907,26 @@
             window.open(waUrl, "_blank", "noopener");
         });
 
+        sendGmailBtn?.addEventListener("click", () => {
+            const payload = buildBriefPayload();
+            if (!payload) return;
+
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(STUDIO_EMAIL)}&su=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+            setFeedback("Opening Gmail web compose with your structured brief...");
+            showToast("Opening Gmail compose window");
+            window.open(gmailUrl, "_blank", "noopener");
+        });
+
+        sendEmailBtn?.addEventListener("click", () => {
+            const payload = buildBriefPayload();
+            if (!payload) return;
+
+            const mailtoUrl = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+            setFeedback("Opening your default mail app...");
+            showToast("Opening email draft for NovaSyndicate Studios");
+            window.location.href = mailtoUrl;
+        });
+
         copyBriefBtn?.addEventListener("click", async () => {
             const payload = buildBriefPayload();
             if (!payload) return;
@@ -664,9 +936,124 @@
                 setFeedback("Project brief copied to your clipboard.");
                 showToast("Project brief copied!");
             } catch (_err) {
-                setFeedback("Clipboard access blocked — please copy manually.", true);
+                setFeedback("Clipboard access blocked \u2014 please copy manually.", true);
             }
         });
+    }
+
+    /* ---------------- Cold Snow 404 Engine ---------------- */
+    function initColdSnowPage() {
+        const routeEl = document.getElementById("missingRoute");
+        if (routeEl) {
+            routeEl.textContent = window.location.pathname || "/404";
+        }
+
+        const canvas = document.getElementById("snowCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let mode = prefersReduced ? "calm" : "drift";
+        let windX = 0.25;
+        let width = 0;
+        let height = 0;
+        let flakes = [];
+        let rafId = null;
+
+        const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        const createFlakes = (count) => {
+            flakes = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 1.2 + Math.random() * 2.8,
+                vy: 0.55 + Math.random() * 1.45,
+                vx: -0.35 + Math.random() * 0.7,
+                alpha: 0.28 + Math.random() * 0.6
+            }));
+        };
+
+        const drawFrame = () => {
+            ctx.clearRect(0, 0, width, height);
+            const isLight = document.documentElement.getAttribute("data-theme") === "light";
+            const speedMul = mode === "blizzard" ? 2.4 : 1;
+            const windMul = mode === "blizzard" ? 2.8 : 1;
+
+            flakes.forEach((f) => {
+                if (mode !== "calm") {
+                    f.y += f.vy * speedMul;
+                    f.x += (f.vx + windX * windMul) * speedMul;
+
+                    if (f.y > height + 8) {
+                        f.y = -8;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 8) f.x = -8;
+                    if (f.x < -8) f.x = width + 8;
+                }
+
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = isLight
+                    ? `rgba(2, 132, 199, ${f.alpha * 0.45})`
+                    : `rgba(224, 242, 254, ${f.alpha})`;
+                ctx.fill();
+            });
+
+            if (mode !== "calm") {
+                rafId = window.requestAnimationFrame(drawFrame);
+            }
+        };
+
+        const setSnowMode = (nextMode) => {
+            mode = nextMode;
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            if (mode === "calm") {
+                ctx.clearRect(0, 0, width, height);
+                return;
+            }
+            const targetCount = mode === "blizzard" ? 135 : 65;
+            createFlakes(targetCount);
+            drawFrame();
+        };
+
+        resize();
+        window.addEventListener("resize", () => {
+            resize();
+            if (mode !== "calm") {
+                createFlakes(mode === "blizzard" ? 135 : 65);
+            }
+        });
+
+        window.addEventListener("pointermove", (event) => {
+            if (!width) return;
+            windX = ((event.clientX / width) - 0.5) * 1.4;
+        });
+
+        document.querySelectorAll("[data-snow-mode]").forEach((chip) => {
+            chip.addEventListener("click", () => {
+                const chosen = chip.getAttribute("data-snow-mode") || "drift";
+                document.querySelectorAll("[data-snow-mode]").forEach((c) => {
+                    c.classList.toggle("active", c === chip);
+                });
+                setSnowMode(chosen);
+            });
+        });
+
+        if (mode !== "calm") {
+            setSnowMode(mode);
+        }
     }
 
     /* ---------------- Initialize Studio Engine ---------------- */
@@ -674,14 +1061,18 @@
     initStudioClock();
     initActiveNav();
     initHeaderScroll();
+    initScrollProgressAndTop();
     initMobileDrawer();
     initSmoothScroll();
     initGhostTypography();
     initRevealAnimations();
     initCardSpotlight();
     initSkillFilter();
+    initBeforeAfterSlider();
+    initScopeEstimator();
     initCaseModal();
     initFaqAccordion();
     initCopyButtons();
     initBriefComposer();
+    initColdSnowPage();
 })();

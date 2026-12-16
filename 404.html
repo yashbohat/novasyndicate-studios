@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 &mdash; Lost in the Drift | NovaSyndicate Studios</title>
+    <meta name="description" content="Page not found &mdash; NovaSyndicate Studios.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("ns_theme");
+                var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", saved || preferred);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="snow-page">
+
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+<header id="header">
+    <div class="container nav-container">
+        <div class="brand">
+            <a href="/index.html" class="brand-link">
+                <span class="brand-mark">
+                    <img src="/assets/logo-mark.svg" alt="NovaSyndicate Studios Logo">
+                </span>
+                <div class="brand-text">
+                    <span class="brand-name">NovaSyndicate Studios</span>
+                    <span>Web Engineering &amp; Deployment</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="header-right">
+            <nav class="nav" id="nav" aria-label="Primary Navigation">
+                <a href="/index.html">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/services.html">Services</a>
+                <a href="/contact.html">Contact</a>
+                <a href="/contact.html" class="nav-cta">Start Project</a>
+            </nav>
+
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="theme-toggle-label" id="themeLabel">Light</span>
+            </button>
+
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="snow-stage">
+    <div class="container">
+        <div class="frost-shell">
+            <div class="snow-404-ghost" aria-hidden="true">404</div>
+
+            <div class="frost-card fade show">
+                <span class="frost-pill">
+                    <span>SIGNAL FROZEN &middot; ROUTE NOT FOUND:</span>
+                    <strong id="missingRoute">/unknown</strong>
+                </span>
+
+                <h1>Looks Like This Route <em class="serif-italic">Froze Over</em>.</h1>
+                <p>
+                    The page you&rsquo;re looking for either moved during our latest deployment or never existed.
+                    Head back to warm ground or jump straight to one of our active studio routes below.
+                </p>
+
+                <div class="btn-group center">
+                    <a href="/index.html" class="btn-primary">Return to Studio Home &rarr;</a>
+                    <a href="/contact.html" class="btn-secondary">Start a Project</a>
+                </div>
+
+                <div class="frost-controls" role="group" aria-label="Snowfall intensity controls">
+                    <button type="button" class="frost-chip active" data-snow-mode="drift">Gentle Drift</button>
+                    <button type="button" class="frost-chip" data-snow-mode="blizzard">Arctic Blizzard</button>
+                    <button type="button" class="frost-chip" data-snow-mode="calm">Clear Frost</button>
+                </div>
+
+                <div class="snow-links-grid">
+                    <a href="/index.html#work" class="snow-route-link">Featured Work &rarr;</a>
+                    <a href="/index.html#estimator" class="snow-route-link">Scope Estimator &rarr;</a>
+                    <a href="/services.html" class="snow-route-link">Services &rarr;</a>
+                    <a href="/about.html" class="snow-route-link">About Studio &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-bottom">
+            <span>&copy; 2026 NovaSyndicate Studios. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="/terms.html">Terms &amp; Conditions</a>
+                <a href="/privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

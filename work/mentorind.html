@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorIND Case Study &mdash; NovaSyndicate Studios</title>
+    <meta name="description" content="Case study: How NovaSyndicate Studios architected and deployed MentorIND, a full-stack mentorship and career guidance platform.">
+    <meta property="og:title" content="MentorIND Case Study &mdash; NovaSyndicate Studios">
+    <meta property="og:description" content="Full-stack mentorship platform built with clear discovery flows, responsive UI, and clean cloud deployment.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://novasyndicate-studios.vercel.app/assets/og-image.png">
+    <link rel="icon" type="image/png" href="../assets/favicon.png?v=3">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("ns_theme");
+                var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", saved || preferred);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header id="header">
+    <div class="container nav-container">
+        <div class="brand">
+            <a href="../index.html" class="brand-link">
+                <span class="brand-mark">
+                    <img src="../assets/logo-mark.svg" alt="NovaSyndicate Studios Logo">
+                </span>
+                <div class="brand-text">
+                    <span class="brand-name">NovaSyndicate Studios</span>
+                    <span>Web Engineering &amp; Deployment</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="header-right">
+            <nav class="nav" id="nav" aria-label="Primary Navigation">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../services.html">Services</a>
+                <a href="../contact.html">Contact</a>
+                <a href="../contact.html?project=MentorIND" class="nav-cta">Start Project</a>
+            </nav>
+
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="theme-toggle-label" id="themeLabel">Light</span>
+            </button>
+
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="case-hero-detail">
+        <div class="container fade">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>/</span>
+                <a href="../index.html#work">Featured Work</a>
+                <span>/</span>
+                <span>MentorIND</span>
+            </div>
+
+            <span class="section-label">[ Case Study 01 &middot; Full-Stack Platform ]</span>
+            <h1 class="section-title" style="max-width:820px;">MentorIND &mdash; <em class="serif-italic">Structured</em> Mentorship &amp; Guidance Platform</h1>
+            <p class="section-sub">
+                Designed and engineered an end-to-end mentorship web platform focused on clear domain discovery,
+                friction-free booking requests, and trustworthy presentation for learners and mentors.
+            </p>
+
+            <div class="case-meta-strip">
+                <div class="case-meta-cell">
+                    <span>Sector</span>
+                    <strong>EdTech &amp; Career Mentorship</strong>
+                </div>
+                <div class="case-meta-cell">
+                    <span>Engagement Track</span>
+                    <strong>Full-Stack Web Platform</strong>
+                </div>
+                <div class="case-meta-cell">
+                    <span>Core Deliverables</span>
+                    <strong>UI System, Portal &amp; Deployment</strong>
+                </div>
+                <div class="case-meta-cell">
+                    <span>Device Focus</span>
+                    <strong>Desktop &amp; Mobile Web</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="case-deep-grid">
+                <div class="card fade">
+                    <span class="card-index">01 / CHALLENGE</span>
+                    <h3>Fragmented Discovery &amp; Manual Coordination</h3>
+                    <p>
+                        Early-career learners often rely on scattered social posts or clunky spreadsheets to find
+                        domain mentors. Without clear mentor profiles, specialization filters, and structured request
+                        flows, high-intent visitors drop off before ever booking a session.
+                    </p>
+                </div>
+
+                <div class="card fade">
+                    <span class="card-index">02 / ARCHITECTURE</span>
+                    <h3>Clarity-First Portal &amp; Conversion Workflows</h3>
+                    <p>
+                        NovaSyndicate Studios architected a clean web interface that segments mentorship tracks by
+                        career domain, establishes immediate credibility through structured mentor cards, and routes
+                        booking inquiries through validated, responsive workflows.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section-header fade" style="margin-top:56px;">
+                <span class="section-label">[ 03 / Core Modules Built ]</span>
+                <h2 class="section-title">What Was Engineered</h2>
+            </div>
+
+            <div class="grid grid-4">
+                <div class="card fade">
+                    <span class="card-index">M1</span>
+                    <h3>Track Discovery</h3>
+                    <p>Clean categorization across engineering, product, and career guidance pathways.</p>
+                </div>
+                <div class="card fade">
+                    <span class="card-index">M2</span>
+                    <h3>Session Booking Flow</h3>
+                    <p>Structured inquiry forms capturing user goals and preferred session domains upfront.</p>
+                </div>
+                <div class="card fade">
+                    <span class="card-index">M3</span>
+                    <h3>Responsive Layout</h3>
+                    <p>Mobile-ready navigation and balanced card grids engineered for low-friction reading.</p>
+                </div>
+                <div class="card fade">
+                    <span class="card-index">M4</span>
+                    <h3>Production Setup</h3>
+                    <p>Clean asset pipeline, SEO metadata, HTTPS routing, and edge hosting deployment.</p>
+                </div>
+            </div>
+
+            <div class="case-pager fade" style="margin-top:52px;">
+                <a href="../index.html#work" class="btn-ghost">&larr; Back to All Work</a>
+                <div class="btn-group">
+                    <a href="../contact.html?project=MentorIND" class="btn-primary">Build a Platform Like MentorIND &rarr;</a>
+                    <a href="ventoryx.html" class="btn-secondary">Next Case: Ventoryx &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="../index.html" class="brand-link">
+                    <span class="brand-mark">
+                        <img src="../assets/logo-mark.svg" alt="NovaSyndicate Studios Logo">
+                    </span>
+                    <div class="brand-text">
+                        <span class="brand-name">NovaSyndicate Studios</span>
+                        <span>Web Engineering &amp; Deployment</span>
+                    </div>
+                </a>
+                <p>
+                    An independent digital engineering studio building custom websites, storefronts, and
+                    full-stack web platforms for ambitious brands.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Direct Channels</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:novasyndicate.studio@gmail.com">novasyndicate.studio@gmail.com</a></li>
+                    <li><a href="https://wa.me/919322342957" target="_blank" rel="noopener">WhatsApp: +91 9322342957</a></li>
+                    <li><a href="https://instagram.com/novasyndicatestudios" target="_blank" rel="noopener">Instagram: @novasyndicatestudios</a></li>
+                    <li><a href="https://t.me/NovaSyndicateBot" target="_blank" rel="noopener">Telegram: @NovaSyndicateBot</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 NovaSyndicate Studios. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="../terms.html">Terms &amp; Conditions</a>
+                <a href="../privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

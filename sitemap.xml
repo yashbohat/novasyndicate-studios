@@ -6,23 +6,35 @@
 </url>
 
 <url>
-  <loc>https://novasyndicate-studios.vercel.app/about.html</loc>
+  <loc>https://novasyndicate-studios.vercel.app/about</loc>
 </url>
 
 <url>
-  <loc>https://novasyndicate-studios.vercel.app/services.html</loc>
+  <loc>https://novasyndicate-studios.vercel.app/services</loc>
 </url>
 
 <url>
-  <loc>https://novasyndicate-studios.vercel.app/contact.html</loc>
+  <loc>https://novasyndicate-studios.vercel.app/contact</loc>
 </url>
 
 <url>
-  <loc>https://novasyndicate-studios.vercel.app/privacy.html</loc>
+  <loc>https://novasyndicate-studios.vercel.app/work/mentorind</loc>
 </url>
 
 <url>
-  <loc>https://novasyndicate-studios.vercel.app/terms.html</loc>
+  <loc>https://novasyndicate-studios.vercel.app/work/ventoryx</loc>
+</url>
+
+<url>
+  <loc>https://novasyndicate-studios.vercel.app/work/sai-supermart</loc>
+</url>
+
+<url>
+  <loc>https://novasyndicate-studios.vercel.app/privacy</loc>
+</url>
+
+<url>
+  <loc>https://novasyndicate-studios.vercel.app/terms</loc>
 </url>
 
 </urlset>
