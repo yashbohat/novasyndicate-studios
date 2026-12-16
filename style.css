@@ -18,7 +18,7 @@ html[data-theme="dark"] {
     --bg-mockup-bar: rgba(19, 24, 40, 0.85);
     --bg-ba-after: #0e1322;
     --bg-dialog: rgba(13, 18, 32, 0.88);
-    --glass-blur: blur(22px) saturate(165%);
+    --glass-blur: blur(12px) saturate(145%);
     --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 
     /* Typography Colors */
@@ -66,7 +66,7 @@ html[data-theme="light"] {
     --bg-mockup-bar: rgba(226, 232, 240, 0.85);
     --bg-ba-after: #ffffff;
     --bg-dialog: rgba(255, 255, 255, 0.88);
-    --glass-blur: blur(22px) saturate(185%);
+    --glass-blur: blur(12px) saturate(155%);
     --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
 
     /* Typography Colors */
@@ -168,13 +168,11 @@ body::before {
 body::after {
     content: "";
     position: fixed;
-    inset: -10% 0;
+    inset: 0;
     background:
         radial-gradient(620px circle at 14% 28%, var(--ambient-glow), transparent 65%),
         radial-gradient(560px circle at 84% 48%, var(--ambient-glow-alt), transparent 65%),
         radial-gradient(540px circle at 48% 84%, var(--ambient-glow-violet), transparent 68%);
-    transform: translate3d(0, var(--orb-shift-y, 0px), 0);
-    transition: transform 0.12s linear;
     pointer-events: none;
     z-index: 0;
 }
@@ -5160,6 +5158,8 @@ html[data-theme="light"] .frost-card p {
 .arsenal-card .skill-meter {
     margin-top: 20px;
 }
+
+.arsenal-count {
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 600;
@@ -5169,12 +5169,6 @@ html[data-theme="light"] .frost-card p {
     border: 1px solid var(--border-hairline);
     color: var(--accent);
     white-space: nowrap;
-}
-
-.arsenal-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
 }
 
 .arsenal-subgroup-label {
@@ -5453,69 +5447,103 @@ html[data-theme="light"] .frost-card p {
     }
 }
 
-/* ================= SCROLL-DRIVEN MOBILE CHOREOGRAPHY & FOCUS SPOTLIGHT ================= */
+/* ================= SMOOTH YOUR NAME (KIMI NO NA WA) CARD HOVER THEME ================= */
 
-.card.is-scroll-active,
-.case-card.is-scroll-active,
-.skill-card.is-scroll-active,
-.arsenal-card.is-scroll-active,
-.compare-card.is-scroll-active,
-.scope-card.is-scroll-active,
-.info-card.is-scroll-active {
-    transform: translateY(-5px) scale(1.015);
-    border-color: var(--accent-border);
-    box-shadow: var(--glass-rim), 0 18px 42px rgba(24, 230, 200, 0.14), var(--shadow-hover);
+.card,
+.case-card,
+.skill-card,
+.arsenal-card,
+.compare-card,
+.scope-card,
+.hero-founder-tile,
+.service-card {
+    position: relative;
 }
 
-.card.is-scroll-active::before,
-.skill-card.is-scroll-active::before,
-.arsenal-card.is-scroll-active::before {
-    opacity: 0.9;
+/* Luminous Twilight Comet Spotlight (cursor radial glow: sapphire -> violet -> rose dusk) */
+.card::before,
+.case-card::before,
+.skill-card::before,
+.arsenal-card::before,
+.compare-card::before,
+.scope-card::before,
+.hero-founder-tile::before,
+.service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 20%),
+        rgba(56, 189, 248, 0.14),
+        rgba(168, 85, 247, 0.09) 42%,
+        rgba(255, 77, 109, 0.05) 68%,
+        transparent 80%
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+    z-index: 1;
 }
 
-.skill-card.is-scroll-active .skill-icon,
-.arsenal-card.is-scroll-active .arsenal-icon {
-    transform: rotate(-8deg) scale(1.08);
-    background: var(--accent);
-    color: var(--accent-ink);
+/* Top Twilight Silk Comet Streak on Card Hover */
+.card::after,
+.case-card::after,
+.skill-card::after,
+.arsenal-card::after,
+.compare-card::after,
+.scope-card::after,
+.hero-founder-tile::after,
+.service-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #38bdf8 22%, #a855f7 52%, #ff4d6d 78%, #fbbf24 92%, transparent 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    pointer-events: none;
+    z-index: 3;
 }
 
-.case-card.is-scroll-active .case-poster-img {
-    transform: scale(1.045);
-    object-position: center center;
-}
-
-.case-card.is-scroll-active .case-poster-overlay {
+.card:hover::before,
+.case-card:hover::before,
+.skill-card:hover::before,
+.arsenal-card:hover::before,
+.compare-card:hover::before,
+.scope-card:hover::before,
+.hero-founder-tile:hover::before,
+.service-card:hover::before {
     opacity: 1;
 }
 
-.case-card.is-scroll-active .case-mockup-frame::after {
-    transform: translateX(110%);
+.card:hover::after,
+.case-card:hover::after,
+.skill-card:hover::after,
+.arsenal-card:hover::after,
+.compare-card:hover::after,
+.scope-card:hover::after,
+.hero-founder-tile:hover::after,
+.service-card:hover::after {
+    transform: scaleX(1);
+    opacity: 1;
 }
 
-.case-card.is-scroll-active .ui-dots i:nth-child(1) { background: #ef4444; }
-.case-card.is-scroll-active .ui-dots i:nth-child(2) { background: #f59e0b; }
-.case-card.is-scroll-active .ui-dots i:nth-child(3) { background: #22c55e; }
-
-.is-tapped {
-    transform: scale(0.975) !important;
-    border-color: var(--accent) !important;
-    transition: transform 0.14s ease !important;
-}
-
-@supports (animation-timeline: view()) {
-    @keyframes sectionBreathIn {
-        from { transform: scale(0.975); }
-        to { transform: scale(1); }
-    }
-
-    .cta-panel,
-    .manifesto-section,
-    .founder-spotlight {
-        animation: sectionBreathIn linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 24%;
-    }
+.card:hover,
+.case-card:hover,
+.skill-card:hover,
+.arsenal-card:hover,
+.compare-card:hover,
+.scope-card:hover,
+.hero-founder-tile:hover,
+.service-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(168, 85, 247, 0.42);
+    box-shadow: var(--glass-rim), 0 14px 34px rgba(56, 189, 248, 0.10), 0 8px 24px rgba(168, 85, 247, 0.12), var(--shadow-hover);
 }
 
 @media (max-width: 960px) {
@@ -5545,25 +5573,15 @@ html[data-theme="light"] .frost-card p {
         height: 340px;
     }
 
-    /* Fast, crisp alternating wing-sweep reveals on mobile (GPU-only, zero blur lag) */
-    .js-enhanced .case-card:nth-child(odd),
-    .js-enhanced .skill-card:nth-child(odd),
-    .js-enhanced .arsenal-card:nth-child(odd),
-    .js-enhanced .card:nth-child(odd),
-    .js-enhanced .compare-card:nth-child(odd),
-    .js-enhanced .scope-card:nth-child(odd) {
+    /* Clean lightweight vertical entrance on mobile (butter-smooth 60fps) */
+    .js-enhanced .case-card,
+    .js-enhanced .skill-card,
+    .js-enhanced .arsenal-card,
+    .js-enhanced .card,
+    .js-enhanced .compare-card,
+    .js-enhanced .scope-card {
         opacity: 0;
-        transform: translate3d(-14px, 14px, 0) scale(0.975);
-    }
-
-    .js-enhanced .case-card:nth-child(even),
-    .js-enhanced .skill-card:nth-child(even),
-    .js-enhanced .arsenal-card:nth-child(even),
-    .js-enhanced .card:nth-child(even),
-    .js-enhanced .compare-card:nth-child(even),
-    .js-enhanced .scope-card:nth-child(even) {
-        opacity: 0;
-        transform: translate3d(14px, 14px, 0) scale(0.975);
+        transform: translate3d(0, 12px, 0);
     }
 
     .js-enhanced .case-card.is-revealed,
@@ -5574,26 +5592,7 @@ html[data-theme="light"] .frost-card p {
     .js-enhanced .compare-card.show,
     .js-enhanced .scope-card.show {
         opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .js-enhanced .card.is-scroll-active,
-    .js-enhanced .case-card.is-revealed.is-scroll-active,
-    .js-enhanced .skill-card.is-revealed.is-scroll-active,
-    .js-enhanced .skill-card.show.is-scroll-active,
-    .js-enhanced .arsenal-card.is-revealed.is-scroll-active,
-    .js-enhanced .compare-card.show.is-scroll-active,
-    .js-enhanced .scope-card.show.is-scroll-active,
-    .js-enhanced .info-card.is-scroll-active {
-        transform: translate3d(0, -5px, 0) scale(1.015);
-        border-color: var(--accent-border);
-        box-shadow: var(--glass-rim), 0 18px 42px rgba(24, 230, 200, 0.16), var(--shadow-hover);
-    }
-
-    .founder-spotlight.is-scroll-active .founder-crest-wrap {
-        transform: translateY(-4px) scale(1.02);
-        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translate3d(0, 0, 0);
     }
 }
 

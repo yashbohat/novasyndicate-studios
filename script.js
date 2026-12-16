@@ -823,7 +823,7 @@
         if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        document.querySelectorAll(".card, .skill-card, .arsenal-card, .service-card, .contact-card:not(.static)").forEach((card) => {
+        document.querySelectorAll(".card, .case-card, .skill-card, .arsenal-card, .compare-card, .scope-card, .hero-founder-tile, .service-card, .contact-card:not(.static)").forEach((card) => {
             card.addEventListener("pointermove", (event) => {
                 const rect = card.getBoundingClientRect();
                 card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
@@ -2089,20 +2089,20 @@
         let dpr = 1;
         let rafId = null;
 
-        const stars = Array.from({ length: 68 }, () => ({
+        const stars = Array.from({ length: 34 }, () => ({
             x: Math.random(),
             y: Math.random() * 0.78,
-            r: 0.6 + Math.random() * 1.35,
+            r: 0.6 + Math.random() * 1.25,
             phase: Math.random() * Math.PI * 2,
-            speed: 0.8 + Math.random() * 1.6,
+            speed: 0.8 + Math.random() * 1.4,
             warm: Math.random() > 0.72
         }));
 
-        const embers = Array.from({ length: 42 }, (_, i) => ({
-            t: i / 42,
-            offset: (Math.random() - 0.5) * 24,
+        const embers = Array.from({ length: 18 }, (_, i) => ({
+            t: i / 18,
+            offset: (Math.random() - 0.5) * 20,
             drift: 0.018 + Math.random() * 0.03,
-            r: 0.8 + Math.random() * 1.8,
+            r: 0.8 + Math.random() * 1.6,
             hue: Math.random()
         }));
 
@@ -2110,7 +2110,7 @@
         let nextShootAt = 2400;
 
         const resize = () => {
-            dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+            dpr = Math.min(window.devicePixelRatio || 1, 1.25);
             w = window.innerWidth;
             h = window.innerHeight;
             canvas.width = Math.floor(w * dpr);
@@ -2432,7 +2432,6 @@
     initRevealAnimations();
     initMetricCounters();
     initMagneticButtons();
-    initMobileScrollFX();
     initMusubiRibbon();
     initTiamatComet();
     initHeroShowcaseTabs();
@@ -2441,7 +2440,6 @@
     initArsenalReveal();
     initCardSpotlight();
     initNavbarSpotlight();
-    initPerspectiveTilt();
     initDeliveryRoadmap();
     initCommandPalette();
     initSkillFilter();
