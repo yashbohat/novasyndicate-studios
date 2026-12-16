@@ -402,6 +402,50 @@
         targets.forEach((el) => observer.observe(el));
     }
 
+    /* ---------------- Navbar & Header Spotlight ---------------- */
+    function initNavbarSpotlight() {
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const header = document.getElementById("header");
+        const nav = document.getElementById("nav");
+
+        if (header) {
+            header.addEventListener("pointermove", (event) => {
+                const rect = header.getBoundingClientRect();
+                header.style.setProperty("--nav-mouse-x", `${event.clientX - rect.left}px`);
+                header.style.setProperty("--nav-mouse-y", `${event.clientY - rect.top}px`);
+                header.style.setProperty("--nav-spot-opacity", "1");
+            });
+
+            header.addEventListener("pointerleave", () => {
+                header.style.setProperty("--nav-spot-opacity", "0");
+            });
+        }
+
+        if (nav) {
+            nav.addEventListener("pointermove", (event) => {
+                if (window.innerWidth <= MOBILE_BREAKPOINT) return;
+                const rect = nav.getBoundingClientRect();
+                nav.style.setProperty("--nav-links-x", `${event.clientX - rect.left}px`);
+                nav.style.setProperty("--nav-links-y", `${event.clientY - rect.top}px`);
+                nav.style.setProperty("--nav-links-opacity", "1");
+            });
+
+            nav.addEventListener("pointerleave", () => {
+                nav.style.setProperty("--nav-links-opacity", "0");
+            });
+
+            nav.querySelectorAll("a:not(.nav-cta)").forEach((link) => {
+                link.addEventListener("pointermove", (event) => {
+                    const rect = link.getBoundingClientRect();
+                    link.style.setProperty("--link-x", `${event.clientX - rect.left}px`);
+                    link.style.setProperty("--link-y", `${event.clientY - rect.top}px`);
+                });
+            });
+        }
+    }
+
     /* ---------------- Card Spotlight Depth ---------------- */
     function initCardSpotlight() {
         if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -1088,6 +1132,7 @@
     initGhostTypography();
     initRevealAnimations();
     initCardSpotlight();
+    initNavbarSpotlight();
     initSkillFilter();
     initBeforeAfterSlider();
     initScopeEstimator();
