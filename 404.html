@@ -48,15 +48,26 @@
                 <a href="/contact.html" class="nav-cta">Start Project</a>
             </nav>
 
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
-                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"></circle>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                </svg>
-                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-                <span class="theme-toggle-label" id="themeLabel">Light</span>
+            <button type="button" class="theme-toggle sky-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false" title="Toggle Day / Night Mode">
+                <span class="sky-scene" aria-hidden="true">
+                    <span class="sky-stars">
+                        <span class="sky-star s1"></span>
+                        <span class="sky-star s2"></span>
+                        <span class="sky-star s3"></span>
+                        <span class="sky-star s4"></span>
+                        <span class="sky-star s5"></span>
+                    </span>
+                    <span class="sky-clouds">
+                        <span class="sky-cloud c1"></span>
+                        <span class="sky-cloud c2"></span>
+                    </span>
+                </span>
+                <span class="sky-thumb" aria-hidden="true">
+                    <span class="sky-crater cr1"></span>
+                    <span class="sky-crater cr2"></span>
+                    <span class="sky-crater cr3"></span>
+                </span>
+                <span class="sr-only" id="themeLabel">Light</span>
             </button>
 
             <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">

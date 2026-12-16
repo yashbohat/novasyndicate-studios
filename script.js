@@ -79,16 +79,22 @@
         const currentTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
         syncThemeUI(currentTheme);
 
+        let switchTimer = null;
         toggleBtn.addEventListener("click", () => {
             const active = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
             const nextTheme = active === "light" ? "dark" : "light";
+            document.documentElement.classList.add("theme-switching");
+            if (switchTimer) clearTimeout(switchTimer);
+            switchTimer = setTimeout(() => {
+                document.documentElement.classList.remove("theme-switching");
+            }, 440);
             syncThemeUI(nextTheme);
             try {
                 localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
             } catch (_err) {
                 /* ignore storage restriction */
             }
-            showToast(nextTheme === "light" ? "Switched to Light Mode" : "Switched to Dark Mode");
+            showToast(nextTheme === "light" ? "Day Mode active" : "Night Mode active");
         });
     }
 
@@ -642,7 +648,9 @@
                 solution: "Designed and engineered a focused mentorship portal featuring domain-structured discovery, clear mentor value propositions, responsive mobile navigation, and reliable booking/inquiry flows deployed cleanly to production.",
                 tags: ["UI/UX Architecture", "Full-Stack Web App", "Booking Workflows", "Responsive Design", "Cloud Deployment"],
                 ctaHref: "contact.html?project=MentorIND",
-                fullCaseHref: "work/mentorind.html"
+                fullCaseHref: "work/mentorind.html",
+                liveUrl: "https://mentorind.com/",
+                liveLabel: "Visit mentorind.com \u2197"
             },
             ventoryx: {
                 category: "Operations Web App \u00B7 Inventory SaaS",
@@ -651,7 +659,9 @@
                 solution: "Architected an inventory operations interface prioritizing instant visual scanning, structured stock-level tables, status badges, and fast CRUD workflows engineered for daily operational speed.",
                 tags: ["System Architecture", "Dashboard UI", "SKU Workflows", "Performance Tuning", "Data Modeling"],
                 ctaHref: "contact.html?project=Ventoryx",
-                fullCaseHref: "work/ventoryx.html"
+                fullCaseHref: "work/ventoryx.html",
+                liveUrl: "https://ventoryx-sales-inventory-vhyp.arcada.app/login",
+                liveLabel: "Open Ventoryx App \u2197"
             },
             saisupermart: {
                 category: "Retail Storefront \u00B7 Local Commerce",
@@ -660,7 +670,8 @@
                 solution: "Built a clean, fast-loading local retail storefront structured around core grocery categories, clear neighborhood branding, local search metadata, and instant WhatsApp order handoff.",
                 tags: ["Mobile-First Storefront", "Category UX", "WhatsApp Ordering", "Local SEO", "Edge Hosting"],
                 ctaHref: "contact.html?project=Sai%20Supermart",
-                fullCaseHref: "work/sai-supermart.html"
+                fullCaseHref: "work/sai-supermart.html",
+                liveUrl: null
             }
         };
 
@@ -670,6 +681,7 @@
         const solutionEl = document.getElementById("modalSolution");
         const tagsEl = document.getElementById("modalTags");
         const ctaEl = document.getElementById("modalCta");
+        const liveEl = document.getElementById("modalLiveUrl");
         const fullCaseEl = document.getElementById("modalFullCase");
         const closeBtn = document.getElementById("modalClose");
         const closeFooterBtn = document.getElementById("modalCloseBtn");
@@ -697,6 +709,15 @@
             if (solutionEl) solutionEl.textContent = data.solution;
             if (ctaEl) ctaEl.setAttribute("href", data.ctaHref);
             if (fullCaseEl) fullCaseEl.setAttribute("href", data.fullCaseHref);
+            if (liveEl) {
+                if (data.liveUrl) {
+                    liveEl.style.display = "inline-flex";
+                    liveEl.setAttribute("href", data.liveUrl);
+                    liveEl.textContent = data.liveLabel || "Visit Live \u2197";
+                } else {
+                    liveEl.style.display = "none";
+                }
+            }
 
             if (tagsEl) {
                 tagsEl.innerHTML = "";

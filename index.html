@@ -65,15 +65,26 @@
                 <a href="contact.html" class="nav-cta">Start Project</a>
             </nav>
 
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
-                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"></circle>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                </svg>
-                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-                <span class="theme-toggle-label" id="themeLabel">Light</span>
+            <button type="button" class="theme-toggle sky-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false" title="Toggle Day / Night Mode">
+                <span class="sky-scene" aria-hidden="true">
+                    <span class="sky-stars">
+                        <span class="sky-star s1"></span>
+                        <span class="sky-star s2"></span>
+                        <span class="sky-star s3"></span>
+                        <span class="sky-star s4"></span>
+                        <span class="sky-star s5"></span>
+                    </span>
+                    <span class="sky-clouds">
+                        <span class="sky-cloud c1"></span>
+                        <span class="sky-cloud c2"></span>
+                    </span>
+                </span>
+                <span class="sky-thumb" aria-hidden="true">
+                    <span class="sky-crater cr1"></span>
+                    <span class="sky-crater cr2"></span>
+                    <span class="sky-crater cr3"></span>
+                </span>
+                <span class="sr-only" id="themeLabel">Light</span>
             </button>
 
             <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
@@ -240,7 +251,7 @@
                         <div class="ui-window">
                             <div class="ui-window-bar">
                                 <span class="ui-dots"><i></i><i></i><i></i></span>
-                                <span>mentorind / portal</span>
+                                <span>mentorind.com</span>
                             </div>
                             <div class="ui-canvas">
                                 <div class="ui-header-line">
@@ -281,8 +292,9 @@
                             <li>Cloud Deploy</li>
                         </ul>
                         <div class="case-actions">
-                            <a href="work/mentorind.html" class="case-link">Read Case Study &rarr;</a>
-                            <button type="button" class="case-link-muted" data-case="mentorind" style="background:none;border:none;cursor:pointer;">Quick Summary</button>
+                            <a href="work/mentorind.html" class="case-link">Case Study &rarr;</a>
+                            <a href="https://mentorind.com/" target="_blank" rel="noopener" class="case-live-link">Live Site &#8599;</a>
+                            <button type="button" class="case-link-muted" data-case="mentorind" style="background:none;border:none;cursor:pointer;">Summary</button>
                         </div>
                     </div>
                 </article>
@@ -293,7 +305,7 @@
                         <div class="ui-window">
                             <div class="ui-window-bar">
                                 <span class="ui-dots"><i></i><i></i><i></i></span>
-                                <span>ventoryx / inventory</span>
+                                <span>ventoryx.arcada.app</span>
                             </div>
                             <div class="ui-canvas">
                                 <div class="ui-header-line">
@@ -332,8 +344,9 @@
                             <li>Fast Queries</li>
                         </ul>
                         <div class="case-actions">
-                            <a href="work/ventoryx.html" class="case-link">Read Case Study &rarr;</a>
-                            <button type="button" class="case-link-muted" data-case="ventoryx" style="background:none;border:none;cursor:pointer;">Quick Summary</button>
+                            <a href="work/ventoryx.html" class="case-link">Case Study &rarr;</a>
+                            <a href="https://ventoryx-sales-inventory-vhyp.arcada.app/login" target="_blank" rel="noopener" class="case-live-link">Live App &#8599;</a>
+                            <button type="button" class="case-link-muted" data-case="ventoryx" style="background:none;border:none;cursor:pointer;">Summary</button>
                         </div>
                     </div>
                 </article>
@@ -925,8 +938,9 @@
         </div>
 
         <div class="modal-footer">
-            <a href="contact.html" class="btn-primary" id="modalCta">Start a Similar Project &rarr;</a>
-            <a href="work/mentorind.html" class="btn-secondary" id="modalFullCase">Read Full Case Study</a>
+            <a href="contact.html" class="btn-primary" id="modalCta">Start Similar &rarr;</a>
+            <a href="https://mentorind.com/" target="_blank" rel="noopener" class="btn-secondary" id="modalLiveUrl">Visit Live &#8599;</a>
+            <a href="work/mentorind.html" class="btn-ghost" id="modalFullCase">Case Study</a>
             <button type="button" class="btn-ghost" id="modalCloseBtn">Close</button>
         </div>
     </div>
