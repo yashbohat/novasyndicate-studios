@@ -2413,6 +2413,174 @@
         startCycle();
     }
 
+    /* ---------------- The Notebook (2004) Botanical Petals & Leaves ---------------- */
+    function initNotebookBotanicals() {
+        if (!document.body.classList.contains("notebook-page")) return;
+
+        const canvas = document.getElementById("notebookPetalsCanvas");
+        if (!canvas || !canvas.getContext) return;
+
+        const breezeBtn = document.getElementById("notebookBreezeBtn");
+        const breezeLabel = document.getElementById("notebookBreezeLabel");
+
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) return;
+
+        const ctx = canvas.getContext("2d");
+        let w = 0;
+        let h = 0;
+        let dpr = 1;
+        let petalRainMode = false;
+        let animId = 0;
+        let particles = [];
+
+        const isMobile = () => window.innerWidth <= 760;
+
+        const targetCount = () => {
+            if (isMobile()) return petalRainMode ? 32 : 18;
+            return petalRainMode ? 52 : 28;
+        };
+
+        const createParticle = (spawnTop) => {
+            const roll = Math.random();
+            const kind = roll < 0.44 ? "petal" : (roll < 0.72 ? "camellia" : "leaf");
+            const size = kind === "leaf" ? (7 + Math.random() * 6) : (5 + Math.random() * 5.5);
+            return {
+                kind,
+                x: Math.random() * (w || window.innerWidth),
+                y: spawnTop ? (-20 - Math.random() * 140) : Math.random() * (h || window.innerHeight),
+                vx: (Math.random() - 0.3) * 0.45 + 0.16,
+                vy: 0.42 + Math.random() * 0.58,
+                size,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.018,
+                swayAmp: 0.28 + Math.random() * 0.48,
+                swayFreq: 0.008 + Math.random() * 0.012,
+                phase: Math.random() * Math.PI * 2,
+                alpha: 0.36 + Math.random() * 0.34,
+                hueIdx: Math.floor(Math.random() * 3)
+            };
+        };
+
+        const syncCount = () => {
+            const needed = targetCount();
+            while (particles.length < needed) particles.push(createParticle(true));
+            if (particles.length > needed) particles.length = needed;
+        };
+
+        const resize = () => {
+            dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            canvas.style.width = `${w}px`;
+            canvas.style.height = `${h}px`;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            syncCount();
+        };
+
+        const drawShape = (p, isLight) => {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = isLight ? Math.min(0.75, p.alpha * 1.05) : p.alpha;
+
+            if (p.kind === "leaf") {
+                const leafPalette = isLight
+                    ? ["#3c6a4a", "#4f7e5c", "#6a9165"]
+                    : ["#7caf8c", "#95c2a2", "#b3cfb0"];
+                ctx.fillStyle = leafPalette[p.hueIdx];
+                ctx.beginPath();
+                ctx.moveTo(0, -p.size);
+                ctx.bezierCurveTo(p.size * 0.58, -p.size * 0.32, p.size * 0.52, p.size * 0.48, 0, p.size);
+                ctx.bezierCurveTo(-p.size * 0.52, p.size * 0.48, -p.size * 0.58, -p.size * 0.32, 0, -p.size);
+                ctx.fill();
+
+                ctx.strokeStyle = isLight ? "rgba(255,250,240,0.38)" : "rgba(18,32,24,0.35)";
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(0, -p.size * 0.8);
+                ctx.lineTo(0, p.size * 0.8);
+                ctx.stroke();
+            } else if (p.kind === "camellia") {
+                const creamPalette = isLight
+                    ? ["#e8d7be", "#eddcc8", "#dfc8ab"]
+                    : ["#fdf4e6", "#f7e7cf", "#f2dcbe"];
+                ctx.fillStyle = creamPalette[p.hueIdx];
+                ctx.beginPath();
+                ctx.moveTo(0, -p.size * 0.9);
+                ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.7, p.size * 0.85, p.size * 0.5, 0, p.size * 0.85);
+                ctx.bezierCurveTo(-p.size * 0.85, p.size * 0.5, -p.size * 0.9, -p.size * 0.7, 0, -p.size * 0.9);
+                ctx.fill();
+            } else {
+                const rosePalette = isLight
+                    ? ["#c7677e", "#d47c8e", "#b55269"]
+                    : ["#f2b5c4", "#e799ac", "#f6ccd6"];
+                ctx.fillStyle = rosePalette[p.hueIdx];
+                ctx.beginPath();
+                ctx.moveTo(0, -p.size * 0.85);
+                ctx.bezierCurveTo(p.size * 0.82, -p.size * 0.55, p.size * 0.65, p.size * 0.72, 0, p.size * 0.88);
+                ctx.bezierCurveTo(-p.size * 0.65, p.size * 0.72, -p.size * 0.82, -p.size * 0.55, 0, -p.size * 0.85);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        };
+
+        let tick = 0;
+        const render = () => {
+            if (document.hidden) {
+                animId = 0;
+                return;
+            }
+            tick += 1;
+            ctx.clearRect(0, 0, w, h);
+
+            const isLight = document.documentElement.getAttribute("data-theme") === "light";
+            const speedBoost = petalRainMode ? 1.48 : 1;
+
+            for (let i = 0; i < particles.length; i += 1) {
+                const p = particles[i];
+                const wind = Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp;
+                p.x += (p.vx * speedBoost) + wind;
+                p.y += p.vy * speedBoost;
+                p.rot += p.vrot * speedBoost;
+
+                if (p.y > h + 24 || p.x < -40 || p.x > w + 40) {
+                    particles[i] = createParticle(true);
+                    particles[i].x = Math.random() * w;
+                }
+                drawShape(p, isLight);
+            }
+
+            animId = window.requestAnimationFrame(render);
+        };
+
+        if (breezeBtn) {
+            breezeBtn.addEventListener("click", () => {
+                petalRainMode = !petalRainMode;
+                breezeBtn.setAttribute("aria-pressed", String(petalRainMode));
+                if (breezeLabel) {
+                    breezeLabel.textContent = petalRainMode ? "Cypress Breeze: Lush" : "Lake Breeze: Gentle";
+                }
+                syncCount();
+            });
+        }
+
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && !animId) {
+                animId = window.requestAnimationFrame(render);
+            }
+        });
+
+        window.addEventListener("resize", resize, { passive: true });
+
+        resize();
+        particles = Array.from({ length: targetCount() }, () => createParticle(false));
+        animId = window.requestAnimationFrame(render);
+    }
+
     /* ---------------- Initialize Studio Engine ---------------- */
     initStudioIntro();
     initPageLoader();
@@ -2445,4 +2613,5 @@
     initCopyButtons();
     initBriefComposer();
     initColdSnowPage();
+    initNotebookBotanicals();
 })();

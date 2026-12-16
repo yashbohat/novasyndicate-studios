@@ -1,35 +1,42 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services &mdash; NovaSyndicate Studios</title>
-    <meta name="description" content="Explore custom website engineering, full-stack web apps, storefronts, redesigns, and production deployment services by NovaSyndicate Studios.">
-    <meta name="keywords" content="website development services, full-stack web apps, business websites, landing pages, website redesign, NovaSyndicate Studios">
+    <meta name="description" content="Explore NovaSyndicate Studios services: custom business websites, full-stack web applications, local retail storefronts, conversion landing pages, and portfolio systems.">
+    <link rel="canonical" href="https://novasyndicate-studios.vercel.app/services.html">
+
     <meta property="og:title" content="Services &mdash; NovaSyndicate Studios">
-    <meta property="og:description" content="High-performance, responsive, and conversion-focused digital platforms built with precision.">
+    <meta property="og:description" content="Custom websites, local retail storefronts, and full-stack web applications engineered for performance and measurable client trust.">
+    <meta property="og:url" content="https://novasyndicate-studios.vercel.app/services.html">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://novasyndicate-studios.vercel.app/assets/og-image.png">
+    <meta property="og:image" content="https://novasyndicate-studios.vercel.app/assets/notebook-bg.webp">
+
     <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png?v=4">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=4">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4">
-    <meta name="author" content="Yash Bohat - Founder &amp; Director, NovaSyndicate Studios">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
+    <link rel="preload" as="image" href="assets/notebook-bg.webp">
+
     <script>
         (function () {
             try {
-                var saved = localStorage.getItem("ns_theme");
-                var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-                document.documentElement.setAttribute("data-theme", saved || preferred);
+                if (localStorage.getItem("nova-theme") === "light") {
+                    document.documentElement.setAttribute("data-theme", "light");
+                }
             } catch (e) {}
+            document.documentElement.classList.add("js-enhanced");
         })();
     </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="notebook-page">
 
+<!-- PAGE PRELOADER -->
 <div class="page-loader" id="pageLoader" role="status" aria-label="Loading NovaSyndicate Studios">
     <div class="loader-dots" aria-hidden="true">
         <span class="loader-dot-wrap"><span class="loader-dot"></span><span class="loader-shadow"></span></span>
@@ -38,6 +45,9 @@
     </div>
     <span class="loader-brand">NovaSyndicate Studios</span>
 </div>
+
+<!-- BOTANICAL LAKE PETALS & LEAVES OVERLAY -->
+<canvas class="notebook-petals-canvas" id="notebookPetalsCanvas" aria-hidden="true"></canvas>
 
 <header id="header">
     <div class="container nav-container">
@@ -57,7 +67,7 @@
             <nav class="nav" id="nav" aria-label="Primary Navigation">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="services.html">Services</a>
+                <a href="services.html" class="active">Services</a>
                 <a href="contact.html">Contact</a>
                 <a href="contact.html" class="nav-cta">Start Project</a>
             </nav>
@@ -94,139 +104,310 @@
 </header>
 
 <main>
-    <!-- HERO -->
-    <section class="services-hero">
-        <div class="container page-hero-content fade">
-            <span class="section-label">[ Capabilities &amp; Deliverables ]</span>
-            <h1>Web Engineering &amp; <em class="serif-italic">Platform</em> Services</h1>
-            <p>
-                Custom-built websites, local commerce storefronts, and full-stack applications engineered
-                from first wireframe through secure production launch.
+    <!-- NOTEBOOK BOTANICAL HERO -->
+    <section class="services-hero notebook-hero">
+        <div class="notebook-hero-backdrop" aria-hidden="true">
+            <img src="assets/notebook-bg.webp" alt="" width="1440" height="810" loading="eager" decoding="async" class="notebook-hero-img">
+            <div class="notebook-hero-veil"></div>
+        </div>
+
+        <!-- Delicate weeping willow & rose sprig silhouettes -->
+        <svg class="notebook-vine notebook-vine-left" viewBox="0 0 220 260" fill="none" aria-hidden="true">
+            <path d="M12 10 C42 62, 58 132, 34 228" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M36 52 C74 44, 108 66, 134 102" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M56 54 C64 78, 52 96, 36 106 C38 82, 46 66, 56 54 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/>
+            <path d="M88 60 C98 84, 86 106, 70 116 C72 90, 78 74, 88 60 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/>
+            <path d="M46 116 C64 134, 58 164, 42 178 C36 154, 38 134, 46 116 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
+            <path d="M124 94 C140 82, 160 92, 154 112 C164 128, 148 144, 132 136 C116 144, 102 128, 112 112 C106 94, 114 82, 124 94 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1"/>
+            <circle cx="133" cy="115" r="5" fill="currentColor" fill-opacity="0.45"/>
+        </svg>
+
+        <svg class="notebook-vine notebook-vine-right" viewBox="0 0 220 260" fill="none" aria-hidden="true">
+            <path d="M208 12 C178 66, 162 138, 186 232" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M184 56 C142 50, 108 72, 84 110" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M164 58 C154 82, 166 102, 182 112 C180 86, 174 70, 164 58 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/>
+            <path d="M128 66 C116 90, 128 112, 144 122 C142 96, 138 78, 128 66 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/>
+            <path d="M174 124 C156 142, 162 170, 178 184 C184 160, 182 140, 174 124 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
+            <path d="M88 102 C104 90, 120 100, 114 118 C124 134, 108 150, 92 142 C76 150, 62 134, 72 118 C66 100, 74 90, 88 102 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1"/>
+            <circle cx="93" cy="122" r="5" fill="currentColor" fill-opacity="0.45"/>
+        </svg>
+
+        <div class="container page-hero-content notebook-hero-card fade">
+            <div class="notebook-edition-bar">
+                <span class="section-label notebook-pill">[ Chapters of Craft &bull; Cypress Creek Edition ]</span>
+            </div>
+            <p class="notebook-script-kicker">Every product begins like a letter worth keeping&hellip;</p>
+            <h1>Web Engineering Written to <em class="serif-italic">Endure</em></h1>
+            <p class="notebook-hero-desc">
+                From calm, story-led business sites to full-stack platforms and neighborhood storefronts &mdash;
+                we handcraft every interface, route, and database query with patience and intention.
+            </p>
+
+            <div class="notebook-hero-actions">
+                <a href="contact.html" class="btn-primary magnetic">Begin Your Chapter &rarr;</a>
+                <button type="button" class="btn-secondary notebook-breeze-btn" id="notebookBreezeBtn" aria-pressed="false">
+                    <span class="breeze-dot" aria-hidden="true"></span>
+                    <span id="notebookBreezeLabel">Lake Breeze: Gentle</span>
+                </button>
+            </div>
+
+            <div class="notebook-flora-divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <svg viewBox="0 0 64 24" width="64" height="24" fill="none">
+                    <path d="M4 12 C14 6, 22 6, 28 12 C22 18, 14 18, 4 12 Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1"/>
+                    <path d="M60 12 C50 6, 42 6, 36 12 C42 18, 50 18, 60 12 Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="32" cy="12" r="4.2" fill="currentColor" fill-opacity="0.72"/>
+                    <circle cx="32" cy="6.5" r="2.2" fill="currentColor" fill-opacity="0.45"/>
+                    <circle cx="32" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.45"/>
+                </svg>
+                <span class="divider-line"></span>
+            </div>
+
+            <p class="notebook-epigraph">
+                &ldquo;Built cleanly, deployed reliably, and shaped around the people who use it every day.&rdquo;
             </p>
         </div>
     </section>
 
-    <!-- SERVICES GRID -->
-    <section class="services-section">
-        <div class="container services-grid">
+    <!-- SIX STUDIO FOLIOS -->
+    <section class="services-section notebook-folios" id="studio-folios">
+        <div class="container">
+            <div class="section-header fade notebook-section-head">
+                <span class="section-label notebook-pill">[ Pressed Studio Folios ]</span>
+                <h2>Crafted Deliverables &amp; <em class="serif-italic">Capabilities</em></h2>
+                <p>Select any chapter below to explore architecture, deliverables, and direct scope inquiry.</p>
+            </div>
 
-            <article class="service-card fade">
-                <span class="service-tag">Authority</span>
-                <h3>Business Websites</h3>
-                <p>Credible multi-page websites built to position your company as the clear leader in your market.</p>
-                <ul class="service-features">
-                    <li>Custom dark/light design system</li>
-                    <li>Clear messaging &amp; conversion flow</li>
-                    <li>On-page SEO &amp; Open Graph setup</li>
-                </ul>
-                <a href="contact.html?service=Business%20Website" class="case-link">Inquire about Business Site &rarr;</a>
-            </article>
+            <div class="services-grid notebook-grid">
+                <article class="service-card notebook-folio fade">
+                    <svg class="folio-botanical-corner" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                        <path d="M78 8 C62 24, 52 44, 46 72" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M62 28 C44 26, 30 34, 22 48" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                        <path d="M52 30 C48 44, 58 56, 68 58 C68 44, 62 34, 52 30 Z" fill="currentColor" fill-opacity="0.20" stroke="currentColor" stroke-width="0.9"/>
+                        <path d="M36 32 C28 42, 34 54, 42 56 C44 44, 42 36, 36 32 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.9"/>
+                        <circle cx="72" cy="18" r="5" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9"/>
+                    </svg>
+                    <div class="folio-top-row">
+                        <span class="folio-chapter">Chapter I</span>
+                        <span class="service-tag">Websites</span>
+                    </div>
+                    <h3>Business Websites</h3>
+                    <p>High-authority brand and company sites crafted to elevate positioning and turn visitor interest into qualified consultations.</p>
+                    <ul class="service-features">
+                        <li>Custom typography &amp; responsive layouts</li>
+                        <li>Technical SEO &amp; sub-second assets</li>
+                        <li>Analytics, sitemap &amp; SSL setup</li>
+                    </ul>
+                    <div class="folio-foot">
+                        <span class="folio-timeline">10&ndash;14 Days</span>
+                        <a href="contact.html?service=Business+Website" class="case-link">Request Quote &rarr;</a>
+                    </div>
+                </article>
 
-            <article class="service-card fade">
-                <span class="service-tag">Engineering</span>
-                <h3>Full-Stack Web Apps</h3>
-                <p>Interactive web applications, portals, and business dashboards engineered around real workflows.</p>
-                <ul class="service-features">
-                    <li>Frontend &amp; backend API architecture</li>
-                    <li>Database schema &amp; auth workflows</li>
-                    <li>Responsive dashboard &amp; portal UI</li>
-                </ul>
-                <a href="contact.html?service=Full-Stack%20Web%20App" class="case-link">Discuss Web App Scope &rarr;</a>
-            </article>
+                <article class="service-card notebook-folio fade">
+                    <svg class="folio-botanical-corner" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                        <path d="M78 10 C56 26, 46 48, 42 74" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M58 24 C38 22, 24 30, 16 44" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                        <circle cx="68" cy="22" r="6" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9"/>
+                        <circle cx="54" cy="36" r="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9"/>
+                        <path d="M34 26 C26 36, 30 48, 38 50 C42 40, 40 32, 34 26 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.9"/>
+                    </svg>
+                    <div class="folio-top-row">
+                        <span class="folio-chapter">Chapter II</span>
+                        <span class="service-tag">Full-Stack</span>
+                    </div>
+                    <h3>Full-Stack Web Apps</h3>
+                    <p>End-to-end digital products featuring role-based auth, PostgreSQL/MySQL schemas, REST APIs, and resilient admin dashboards.</p>
+                    <ul class="service-features">
+                        <li>Django / DRF or React + TypeScript</li>
+                        <li>Secure auth, payments &amp; role access</li>
+                        <li>Clean modular architecture &amp; docs</li>
+                    </ul>
+                    <div class="folio-foot">
+                        <span class="folio-timeline">3&ndash;5 Weeks</span>
+                        <a href="contact.html?service=Full-Stack+Web+App" class="case-link">Request Quote &rarr;</a>
+                    </div>
+                </article>
 
-            <article class="service-card fade">
-                <span class="service-tag">Local Growth</span>
-                <h3>Restaurant &amp; Local Business</h3>
-                <p>Mobile-first digital storefronts designed to help local brands get discovered and capture orders.</p>
-                <ul class="service-features">
-                    <li>Fast catalog, menu &amp; location showcase</li>
-                    <li>Direct WhatsApp &amp; call handoff</li>
-                    <li>Local SEO structure &amp; instant load</li>
-                </ul>
-                <a href="contact.html?service=Local%20Business%20Website" class="case-link">Launch Local Presence &rarr;</a>
-            </article>
+                <article class="service-card notebook-folio fade">
+                    <svg class="folio-botanical-corner" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                        <path d="M76 8 C64 28, 50 50, 38 72" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M62 24 C46 28, 32 40, 24 54" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                        <path d="M48 34 C44 48, 52 58, 62 60 C64 46, 58 38, 48 34 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9"/>
+                        <circle cx="70" cy="20" r="5.2" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="0.9"/>
+                    </svg>
+                    <div class="folio-top-row">
+                        <span class="folio-chapter">Chapter III</span>
+                        <span class="service-tag">Local &amp; Retail</span>
+                    </div>
+                    <h3>Restaurant &amp; Local Business</h3>
+                    <p>Digital menus, booking flows, local retail storefronts, and instant WhatsApp ordering tailored for neighborhood establishments.</p>
+                    <ul class="service-features">
+                        <li>Mobile-first catalog &amp; menu UX</li>
+                        <li>Google Maps &amp; reservation integration</li>
+                        <li>Zero-bloat editing &amp; fast checkouts</li>
+                    </ul>
+                    <div class="folio-foot">
+                        <span class="folio-timeline">7&ndash;12 Days</span>
+                        <a href="contact.html?service=Local+Business+Site" class="case-link">Request Quote &rarr;</a>
+                    </div>
+                </article>
 
-            <article class="service-card fade">
-                <span class="service-tag">Personal Brand</span>
-                <h3>Portfolio Websites</h3>
-                <p>Showcase your work, case studies, and expertise with polish that attracts serious inquiries.</p>
-                <ul class="service-features">
-                    <li>Case study &amp; project highlight grids</li>
-                    <li>Editorial typography &amp; smooth motion</li>
-                    <li>Direct client brief composer</li>
-                </ul>
-                <a href="contact.html?service=Portfolio%20Website" class="case-link">Build Your Portfolio &rarr;</a>
-            </article>
+                <article class="service-card notebook-folio fade">
+                    <svg class="folio-botanical-corner" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                        <path d="M76 12 C58 22, 46 42, 44 70" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M58 26 C40 24, 26 34, 18 46" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                        <path d="M36 28 C30 38, 36 50, 44 52 C46 40, 42 32, 36 28 Z" fill="currentColor" fill-opacity="0.20" stroke="currentColor" stroke-width="0.9"/>
+                        <circle cx="68" cy="22" r="5.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="0.9"/>
+                    </svg>
+                    <div class="folio-top-row">
+                        <span class="folio-chapter">Chapter IV</span>
+                        <span class="service-tag">Personal Brand</span>
+                    </div>
+                    <h3>Portfolio Websites</h3>
+                    <p>Editorial showcases for founders, directors, engineers, and consultants who want their shipped work presented at studio caliber.</p>
+                    <ul class="service-features">
+                        <li>Interactive case study architecture</li>
+                        <li>Custom domain &amp; bio storytelling</li>
+                        <li>Effortless content maintainability</li>
+                    </ul>
+                    <div class="folio-foot">
+                        <span class="folio-timeline">5&ndash;10 Days</span>
+                        <a href="contact.html?service=Portfolio+Website" class="case-link">Request Quote &rarr;</a>
+                    </div>
+                </article>
 
-            <article class="service-card fade">
-                <span class="service-tag">Conversion</span>
-                <h3>Landing Pages</h3>
-                <p>Focused campaign and product launch pages engineered specifically to convert traffic into leads.</p>
-                <ul class="service-features">
-                    <li>High-clarity hero &amp; proof blocks</li>
-                    <li>Sub-second static edge performance</li>
-                    <li>Streamlined CTA &amp; inquiry handoff</li>
-                </ul>
-                <a href="contact.html?service=Landing%20Page" class="case-link">Start a Landing Page &rarr;</a>
-            </article>
+                <article class="service-card notebook-folio fade">
+                    <svg class="folio-botanical-corner" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                        <path d="M76 10 C60 28, 48 48, 42 74" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M56 26 C40 28, 28 38, 20 50" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                        <circle cx="68" cy="20" r="5" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="0.9"/>
+                        <path d="M46 36 C44 48, 52 58, 60 60 C62 48, 56 40, 46 36 Z" fill="currentColor" fill-opacity="0.20" stroke="currentColor" stroke-width="0.9"/>
+                    </svg>
+                    <div class="folio-top-row">
+                        <span class="folio-chapter">Chapter V</span>
+                        <span class="service-tag">Conversion</span>
+                    </div>
+                    <h3>Landing Pages</h3>
+                    <p>Focused campaign and product launch pages engineered around clear positioning, proof points, and frictionless inquiry capture.</p>
+                    <ul class="service-features">
+                        <li>Clear above-the-fold hierarchy</li>
+                        <li>Sub-second load performance</li>
+                        <li>Validated lead-capture forms</li>
+                    </ul>
+                    <div class="folio-foot">
+                        <span class="folio-timeline">4&ndash;7 Days</span>
+                        <a href="contact.html?service=Landing+Page" class="case-link">Request Quote &rarr;</a>
+                    </div>
+                </article>
 
-            <article class="service-card fade">
-                <span class="service-tag">Upgrade &amp; Ops</span>
-                <h3>Redesign &amp; Deployment</h3>
-                <p>Modernize an outdated site into a cohesive system, complete with domain, SSL, and hosting setup.</p>
-                <ul class="service-features">
-                    <li>UI/UX overhaul &amp; code cleanup</li>
-                    <li>Domain DNS, HTTPS &amp; Vercel launch</li>
-                    <li>Sitemap &amp; Search Console readiness</li>
-                </ul>
-                <a href="contact.html?service=Redesign%20%26%20Deployment" class="case-link">Upgrade Existing Site &rarr;</a>
-            </article>
-
+                <article class="service-card notebook-folio fade">
+                    <svg class="folio-botanical-corner" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                        <path d="M76 8 C58 24, 48 46, 44 72" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M60 26 C42 26, 28 36, 20 48" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                        <circle cx="70" cy="18" r="5.2" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9"/>
+                        <path d="M38 30 C32 42, 38 52, 46 54 C48 42, 44 34, 38 30 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.9"/>
+                    </svg>
+                    <div class="folio-top-row">
+                        <span class="folio-chapter">Chapter VI</span>
+                        <span class="service-tag">Modernization</span>
+                    </div>
+                    <h3>Redesign &amp; Deployment</h3>
+                    <p>Transform outdated, fragile websites into cohesive platforms with proper DNS, SSL hardening, caching, and zero-downtime migration.</p>
+                    <ul class="service-features">
+                        <li>UI/UX overhaul &amp; mobile parity</li>
+                        <li>Cloudflare / Vercel edge routing</li>
+                        <li>Post-launch inspection &amp; handoff</li>
+                    </ul>
+                    <div class="folio-foot">
+                        <span class="folio-timeline">1&ndash;2 Weeks</span>
+                        <a href="contact.html?service=Website+Redesign" class="case-link">Request Quote &rarr;</a>
+                    </div>
+                </article>
+            </div>
         </div>
     </section>
 
-    <!-- KINETIC MARQUEE -->
-    <div class="ghost-marquee" aria-label="Included Technical Standards">
+    <!-- BOTANICAL STUDIO MARQUEE -->
+    <div class="ghost-marquee notebook-marquee" aria-hidden="true">
         <div class="marquee-track">
             <div class="marquee-group">
-                <span class="marquee-item">100% Custom Code</span>
-                <span class="marquee-sep">/</span>
-                <span class="marquee-item">Dark &amp; Light Parity</span>
-                <span class="marquee-sep">/</span>
-                <span class="marquee-item">Semantic HTML5</span>
-                <span class="marquee-sep">/</span>
-                <span class="marquee-item">DNS &amp; SSL Ready</span>
-                <span class="marquee-sep">/</span>
-                <span class="marquee-item">Full Ownership</span>
-                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Full-Stack Engineering</span><span class="marquee-sep">&#10047;</span>
+                <span class="marquee-item">Bespoke UI Craft</span><span class="marquee-sep">&#10047;</span>
+                <span class="marquee-item">Cypress Creek Precision</span><span class="marquee-sep">&#10047;</span>
+                <span class="marquee-item">Cloudflare &amp; Vercel Launch</span><span class="marquee-sep">&#10047;</span>
+                <span class="marquee-item">Direct Founder Delivery</span><span class="marquee-sep">&#10047;</span>
             </div>
-            <div class="marquee-group" aria-hidden="true">
-                <span class="marquee-item">100% Custom Code</span>
-                <span class="marquee-sep">/</span>
-                <span class="marquee-item">Dark &amp; Light Parity</span>
-                <span class="marquee-sep">/</span>
-                <span class="marquee-item">Semantic HTML5</span>
-                <span class="marquee-sep">/</span>
-                <span class="marquee-item">DNS &amp; SSL Ready</span>
-                <span class="marquee-sep">/</span>
-                <span class="marquee-item">Full Ownership</span>
-                <span class="marquee-sep">/</span>
+            <div class="marquee-group">
+                <span class="marquee-item">Full-Stack Engineering</span><span class="marquee-sep">&#10047;</span>
+                <span class="marquee-item">Bespoke UI Craft</span><span class="marquee-sep">&#10047;</span>
+                <span class="marquee-item">Cypress Creek Precision</span><span class="marquee-sep">&#10047;</span>
+                <span class="marquee-item">Cloudflare &amp; Vercel Launch</span><span class="marquee-sep">&#10047;</span>
+                <span class="marquee-item">Direct Founder Delivery</span><span class="marquee-sep">&#10047;</span>
             </div>
         </div>
     </div>
 
-    <!-- CTA -->
-    <section class="cta">
+    <!-- THE NOTEBOOK STUDIO LETTER -->
+    <section class="notebook-letter-section">
         <div class="container">
-            <div class="cta-panel fade">
-                <span class="section-label">[ Start Building ]</span>
+            <article class="notebook-letter-card fade">
+                <!-- Pressed floral corner accents -->
+                <svg class="letter-flora letter-flora-tl" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                    <path d="M12 82 C18 52, 34 28, 72 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M28 50 C44 52, 58 44, 68 32" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M36 44 C48 40, 58 30, 56 20 C44 22, 36 32, 36 44 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9"/>
+                    <circle cx="24" cy="24" r="7" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="24" cy="24" r="2.6" fill="currentColor" fill-opacity="0.65"/>
+                </svg>
+                <svg class="letter-flora letter-flora-br" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                    <path d="M84 14 C78 44, 62 68, 24 82" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M68 46 C52 44, 38 52, 28 64" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M60 52 C48 56, 38 66, 40 76 C52 74, 60 64, 60 52 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9"/>
+                    <circle cx="72" cy="72" r="7" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="72" cy="72" r="2.6" fill="currentColor" fill-opacity="0.65"/>
+                </svg>
+
+                <div class="letter-header">
+                    <span class="letter-postmark">Seabrook &bull; Studio Note</span>
+                    <span class="letter-archive">Folio Ledger &mdash; Direct Accountability</span>
+                </div>
+
+                <h2 class="letter-salutation">Dear Founder &amp; Partner,</h2>
+
+                <div class="letter-body">
+                    <p>
+                        Great software shouldn&rsquo;t feel like it was assembled on an overnight factory belt. Like a home restored board by board beside the water, the websites that earn real trust are the ones where someone cared about every joint, margin, and line of code.
+                    </p>
+                    <p>
+                        At <strong>NovaSyndicate Studios</strong>, you never get handed off to an anonymous ticket queue. Whether we are architecting a full-stack learning platform, a local storefront, or a crisp launch page, I work alongside you from the first rough note until your custom domain resolves cleanly worldwide.
+                    </p>
+                </div>
+
+                <div class="letter-signature-row">
+                    <div class="letter-signoff">
+                        <span class="letter-closing">With craftsmanship,</span>
+                        <span class="letter-signature">Yash Bohat</span>
+                        <span class="letter-role">Founder &amp; Director &mdash; NovaSyndicate Studios</span>
+                    </div>
+                    <div class="letter-wax-seal" aria-hidden="true">
+                        <img src="assets/brand-emblem.png" alt="">
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CTA PANEL -->
+    <section class="cta notebook-cta fade">
+        <div class="container">
+            <div class="cta-panel notebook-cta-panel">
+                <span class="section-label notebook-pill">[ Turn the Next Page ]</span>
                 <h2>Ready to Launch Your Website?</h2>
-                <p>
-                    Use our scope estimator or send your requirements directly &mdash; we reply within 24 hours.
-                </p>
-                <div class="btn-group center">
-                    <a href="index.html#estimator" class="btn-primary">Calculate Estimate &rarr;</a>
-                    <a href="contact.html" class="btn-secondary">Start Your Project</a>
+                <p>Tell us what you are building and get a clear architecture plan, timeline, and fixed scope quote within 24 hours.</p>
+                <div class="cta-actions">
+                    <a href="contact.html" class="btn-primary magnetic">Start a Project &rarr;</a>
+                    <a href="index.html#work" class="btn-secondary">Explore Live Work</a>
                 </div>
             </div>
         </div>
