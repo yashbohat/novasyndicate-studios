@@ -536,6 +536,155 @@
         targets.forEach((el) => observer.observe(el));
     }
 
+    /* ---------------- Work Showcase Posters, Filter & Lightbox ---------------- */
+    function initWorkShowcase() {
+        const grid = document.getElementById("workGrid");
+        const tabs = document.querySelectorAll(".filter-tab[data-work-filter]");
+        const cards = grid ? Array.from(grid.querySelectorAll(".case-card")) : [];
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (cards.length) {
+            if (prefersReduced || !("IntersectionObserver" in window)) {
+                cards.forEach((card) => card.classList.add("is-revealed"));
+            } else {
+                const observer = new IntersectionObserver(
+                    (entries, obs) => {
+                        let batchDelay = 0;
+                        entries.forEach((entry) => {
+                            if (!entry.isIntersecting) return;
+                            entry.target.style.transitionDelay = `${Math.min(batchDelay, 270)}ms`;
+                            entry.target.classList.add("is-revealed");
+                            obs.unobserve(entry.target);
+                            batchDelay += 85;
+                        });
+                    },
+                    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+                );
+                cards.forEach((card) => observer.observe(card));
+            }
+        }
+
+        if (tabs.length && cards.length) {
+            const firstFeatured = cards[0];
+            tabs.forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    const filter = tab.getAttribute("data-work-filter") || "all";
+                    tabs.forEach((t) => {
+                        const active = t === tab;
+                        t.classList.toggle("active", active);
+                        t.setAttribute("aria-selected", String(active));
+                    });
+
+                    if (firstFeatured) {
+                        firstFeatured.classList.toggle("is-featured", filter === "all");
+                    }
+
+                    let delay = 0;
+                    cards.forEach((card) => {
+                        const cats = (card.getAttribute("data-work-cat") || "").split(/\s+/);
+                        const matches = filter === "all" || cats.includes(filter);
+                        card.classList.toggle("is-hidden", !matches);
+                        if (matches) {
+                            card.style.transitionDelay = `${Math.min(delay, 240)}ms`;
+                            card.classList.add("is-revealed");
+                            delay += 60;
+                        }
+                    });
+                });
+            });
+        }
+
+        // Poster Lightbox Preview Modal
+        const posterModal = document.getElementById("posterModal");
+        const posterImg = document.getElementById("posterModalImg");
+        const posterTitle = document.getElementById("posterModalTitle");
+        const posterLink = document.getElementById("posterModalLink");
+        const closeTop = document.getElementById("posterModalClose");
+        const closeBottom = document.getElementById("posterModalCloseBtn");
+
+        if (posterModal && posterImg) {
+            let lastTrigger = null;
+            const closePosterModal = () => {
+                posterModal.classList.remove("open");
+                posterModal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+                lastTrigger?.focus();
+                lastTrigger = null;
+            };
+
+            document.querySelectorAll("[data-poster-src]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    lastTrigger = btn;
+                    const src = btn.getAttribute("data-poster-src") || "";
+                    const title = btn.getAttribute("data-poster-title") || "Project Preview";
+                    const url = btn.getAttribute("data-poster-url") || "";
+                    posterImg.setAttribute("src", src);
+                    posterImg.setAttribute("alt", title);
+                    if (posterTitle) posterTitle.textContent = title;
+                    if (posterLink) {
+                        if (url) {
+                            posterLink.style.display = "inline-flex";
+                            posterLink.setAttribute("href", url);
+                            posterLink.textContent = url.includes("github.com") ? "Open GitHub Repo \u2197" : "Visit Live Platform \u2197";
+                        } else {
+                            posterLink.style.display = "none";
+                        }
+                    }
+                    posterModal.classList.add("open");
+                    posterModal.setAttribute("aria-hidden", "false");
+                    document.body.style.overflow = "hidden";
+                    closeTop?.focus();
+                });
+            });
+
+            closeTop?.addEventListener("click", closePosterModal);
+            closeBottom?.addEventListener("click", closePosterModal);
+            posterModal.addEventListener("click", (event) => {
+                if (event.target === posterModal) closePosterModal();
+            });
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && posterModal.classList.contains("open")) {
+                    closePosterModal();
+                }
+            });
+        }
+    }
+
+    /* ---------------- Staggered Multi-Card Skills Scroll Reveal ---------------- */
+    function initSkillsReveal() {
+        const cards = document.querySelectorAll("#skillsGrid .skill-card");
+        if (!cards.length) return;
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const revealSkillCard = (card, delayMs) => {
+            card.style.transitionDelay = `${delayMs}ms`;
+            card.querySelectorAll(".skill-pills li").forEach((pill, pillIdx) => {
+                pill.style.transitionDelay = `${Math.min(delayMs + pillIdx * 55, 420)}ms`;
+            });
+            card.classList.add("is-revealed", "show");
+        };
+
+        if (prefersReduced || !("IntersectionObserver" in window)) {
+            cards.forEach((card) => revealSkillCard(card, 0));
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                let batchDelay = 0;
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    revealSkillCard(entry.target, Math.min(batchDelay, 340));
+                    obs.unobserve(entry.target);
+                    batchDelay += 85;
+                });
+            },
+            { threshold: 0.1, rootMargin: "0px 0px -28px 0px" }
+        );
+
+        cards.forEach((card) => observer.observe(card));
+    }
+
     /* ---------------- Staggered Technical Arsenal Scroll Reveal ---------------- */
     function initArsenalReveal() {
         const cards = document.querySelectorAll(".arsenal-card");
@@ -547,22 +696,25 @@
             return;
         }
 
-        const revealCard = (card) => {
+        const revealCard = (card, cardDelay) => {
+            card.style.transitionDelay = `${cardDelay}ms`;
             card.querySelectorAll(".arsenal-chip").forEach((chip, idx) => {
-                chip.style.transitionDelay = `${Math.min(idx * 40, 360)}ms`;
+                chip.style.transitionDelay = `${Math.min(cardDelay + 110 + idx * 42, 520)}ms`;
             });
             card.classList.add("is-revealed");
         };
 
         const observer = new IntersectionObserver(
             (entries, obs) => {
+                let batchDelay = 0;
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-                    revealCard(entry.target);
+                    revealCard(entry.target, Math.min(batchDelay, 280));
                     obs.unobserve(entry.target);
+                    batchDelay += 95;
                 });
             },
-            { threshold: 0.14, rootMargin: "0px 0px -32px 0px" }
+            { threshold: 0.1, rootMargin: "0px 0px -28px 0px" }
         );
 
         cards.forEach((card) => observer.observe(card));
@@ -668,7 +820,8 @@
                     const matches = filter === "all" || category === filter;
                     card.classList.toggle("is-hidden", !matches);
                     if (matches) {
-                        card.classList.add("show");
+                        card.style.transitionDelay = "0ms";
+                        card.classList.add("is-revealed", "show");
                     }
                 });
             });
@@ -874,34 +1027,79 @@
             mentorind: {
                 category: "Full-Stack Platform \u00B7 EdTech",
                 title: "MentorIND",
-                challenge: "Students and early-career professionals needed a structured way to discover relevant mentors across specialized tracks and submit session requests without getting lost in messy spreadsheets or generic forms.",
-                solution: "Designed and engineered a focused mentorship portal featuring domain-structured discovery, clear mentor value propositions, responsive mobile navigation, and reliable booking/inquiry flows deployed cleanly to production.",
-                tags: ["UI/UX Architecture", "Full-Stack Web App", "Booking Workflows", "Responsive Design", "Cloud Deployment"],
+                challenge: "Students and early-career professionals needed a structured way to discover relevant mentors across specialized tracks, verify accounts reliably, and join courses without scattered manual coordination.",
+                solution: "Engineered a full-stack educational platform using Python, Django REST Framework, React (Vite), PostgreSQL, and MSG91 OTP verification \u2014 powering admissions, referrals, wallet tracking, and mentor discovery in production.",
+                tags: ["Python / Django", "DRF & React", "PostgreSQL", "MSG91 OTP", "Production Deploy"],
                 ctaHref: "contact.html?project=MentorIND",
                 fullCaseHref: "work/mentorind.html",
                 liveUrl: "https://mentorind.com/",
                 liveLabel: "Visit mentorind.com \u2197"
             },
             ventoryx: {
-                category: "Operations Web App \u00B7 Inventory SaaS",
+                category: "Live Operations App \u00B7 Inventory SaaS",
                 title: "Ventoryx",
-                challenge: "Growing retail and warehouse teams often lose time tracking SKU levels, low-stock reorder queues, and dispatch logs across fragmented manual sheets.",
-                solution: "Architected an inventory operations interface prioritizing instant visual scanning, structured stock-level tables, status badges, and fast CRUD workflows engineered for daily operational speed.",
-                tags: ["System Architecture", "Dashboard UI", "SKU Workflows", "Performance Tuning", "Data Modeling"],
+                challenge: "Retail and warehouse operators often lose visibility over store inventory, fast billing receipts, and SKU restocking thresholds when working with fragmented spreadsheets.",
+                solution: "Built an immersive operations control room pairing an interactive 3D warehouse twin with live stock telemetry, fast POS checkout receipts, role-based store accounts, and sales analytics.",
+                tags: ["3D Warehouse Twin", "POS & Receipts", "Inventory Telemetry", "Role Auth", "Live App"],
                 ctaHref: "contact.html?project=Ventoryx",
                 fullCaseHref: "work/ventoryx.html",
                 liveUrl: "https://ventoryx-sales-inventory-vhyp.arcada.app/login",
                 liveLabel: "Open Ventoryx App \u2197"
             },
+            saasmetrics: {
+                category: "Multi-Tenant SaaS \u00B7 Revenue OS",
+                title: "SaaSMetrics Revenue OS",
+                challenge: "SaaS founders need real-time visibility into MRR/ARR growth, metered API quota overages, failed webhook events, and tenant invoices inside one unified ledger.",
+                solution: "Architected a multi-tenant subscription analytics platform with interactive ARR forecasting simulator, usage overage billing, webhook replay telemetry, printable PDF invoices, and CSV exports.",
+                tags: ["React + Vite", "Django REST", "MRR/ARR Engine", "Webhook Sim", "PDF & CSV"],
+                ctaHref: "contact.html?project=SaaSMetrics",
+                fullCaseHref: null,
+                liveUrl: "https://github.com/yashbohat/arrowstack-subscription-analytics-saas",
+                liveLabel: "View on GitHub \u2197"
+            },
+            opsdesk: {
+                category: "Enterprise Portal \u00B7 Service Desk",
+                title: "OpsDesk Service Portal",
+                challenge: "Internal IT, HR, and Facilities teams struggle with unprioritized email tickets, missed SLAs, and zero audit visibility across departments.",
+                solution: "Developed an internal employee ticketing portal featuring department auto-routing, live 1-second priority SLA countdown timers, breach alerts, role-based access control, and full audit trails.",
+                tags: ["React + DRF", "Live SLA Timer", "Auto-Routing", "RBAC Auth", "Audit Ledger"],
+                ctaHref: "contact.html?project=OpsDesk",
+                fullCaseHref: null,
+                liveUrl: "https://github.com/yashbohat/arrowstack-employee-service-desk",
+                liveLabel: "View on GitHub \u2197"
+            },
+            b2borders: {
+                category: "B2B Commerce \u00B7 Order Engine",
+                title: "Apex B2B Order Management",
+                challenge: "Wholesale procurement suffers from race-condition overselling, ignored minimum order quantities (MOQ), and manual GST invoice calculation errors.",
+                solution: "Engineered a multi-role B2B wholesale ordering platform using Django REST Framework, React (Vite), PostgreSQL, and Docker \u2014 enforcing atomic stock locking, MOQ checks, and automated 18% GST billing.",
+                tags: ["Django REST", "PostgreSQL", "Docker", "Atomic Locks", "18% GST Invoices"],
+                ctaHref: "contact.html?project=Apex%20B2B",
+                fullCaseHref: null,
+                liveUrl: "https://github.com/yashbohat/arrowstack-b2b-order-management",
+                liveLabel: "View on GitHub \u2197"
+            },
             saisupermart: {
-                category: "Retail Storefront \u00B7 Local Commerce",
+                category: "Full-Stack E-Commerce \u00B7 Retail",
                 title: "Sai Supermart",
-                challenge: "Local supermarkets need customers on mobile devices to quickly check daily essential categories, trust store legitimacy, and place orders without downloading a heavy native app.",
-                solution: "Built a clean, fast-loading local retail storefront structured around core grocery categories, clear neighborhood branding, local search metadata, and instant WhatsApp order handoff.",
-                tags: ["Mobile-First Storefront", "Category UX", "WhatsApp Ordering", "Local SEO", "Edge Hosting"],
+                challenge: "Local supermarket shoppers needed a responsive online storefront to browse groceries cleanly, save wishlists, and track cash-on-delivery orders directly.",
+                solution: "Built a full-stack e-commerce web application powered by Python, Django, and PostgreSQL featuring product search, curated category shelves, wishlist management, persistent cart, and order tracking.",
+                tags: ["Python / Django", "PostgreSQL", "Cart & Wishlist", "Order Flow", "Responsive UI"],
                 ctaHref: "contact.html?project=Sai%20Supermart",
                 fullCaseHref: "work/sai-supermart.html",
-                liveUrl: null
+                liveUrl: "https://github.com/yashbohat/sai-supermart",
+                liveLabel: "View on GitHub \u2197"
+            },
+            royalstay: {
+                category: "Hospitality Software \u00B7 Java Spring",
+                title: "RoyalStay Hotel System",
+                challenge: "Hotels need automated guest authentication, real-time date availability search, staff room administration, and downloadable booking receipts without manual desk ledgers.",
+                solution: "Built an end-to-end hotel reservation platform powered by Java 17, Spring Boot 3, Spring Security, Spring Data JPA, and Thymeleaf \u2014 featuring date-filtered suite discovery, profile bookings, admin tools, and PDF receipts.",
+                tags: ["Java 17", "Spring Boot 3", "Spring Security", "Thymeleaf", "PDF Receipts"],
+                ctaHref: "contact.html?project=RoyalStay%20Hotel",
+                fullCaseHref: null,
+                liveUrl: "https://github.com/yashbohat/Hotel_Management_System",
+                liveLabel: "View on GitHub \u2197"
             }
         };
 
@@ -938,7 +1136,14 @@
             if (challengeEl) challengeEl.textContent = data.challenge;
             if (solutionEl) solutionEl.textContent = data.solution;
             if (ctaEl) ctaEl.setAttribute("href", data.ctaHref);
-            if (fullCaseEl) fullCaseEl.setAttribute("href", data.fullCaseHref);
+            if (fullCaseEl) {
+                if (data.fullCaseHref) {
+                    fullCaseEl.style.display = "inline-flex";
+                    fullCaseEl.setAttribute("href", data.fullCaseHref);
+                } else {
+                    fullCaseEl.style.display = "none";
+                }
+            }
             if (liveEl) {
                 if (data.liveUrl) {
                     liveEl.style.display = "inline-flex";
@@ -1448,7 +1653,11 @@
             { title: "Visit Live: mentorind.com", hint: "External \u2197", run: () => { window.open("https://mentorind.com/", "_blank", "noopener"); } },
             { title: "Case Study: Ventoryx", hint: "Operations App", run: () => { window.location.href = `${prefix}work/ventoryx.html`; } },
             { title: "Visit Live: Ventoryx App", hint: "External \u2197", run: () => { window.open("https://ventoryx-sales-inventory-vhyp.arcada.app/login", "_blank", "noopener"); } },
-            { title: "Case Study: Sai Supermart", hint: "Storefront", run: () => { window.location.href = `${prefix}work/sai-supermart.html`; } },
+            { title: "Case Study: Sai Supermart", hint: "Django Store", run: () => { window.location.href = `${prefix}work/sai-supermart.html`; } },
+            { title: "GitHub: SaaSMetrics Revenue OS", hint: "Multi-Tenant", run: () => { window.open("https://github.com/yashbohat/arrowstack-subscription-analytics-saas", "_blank", "noopener"); } },
+            { title: "GitHub: OpsDesk Service Portal", hint: "SLA Desk", run: () => { window.open("https://github.com/yashbohat/arrowstack-employee-service-desk", "_blank", "noopener"); } },
+            { title: "GitHub: Apex B2B Order Management", hint: "DRF + React", run: () => { window.open("https://github.com/yashbohat/arrowstack-b2b-order-management", "_blank", "noopener"); } },
+            { title: "GitHub: RoyalStay Hotel System", hint: "Spring Boot", run: () => { window.open("https://github.com/yashbohat/Hotel_Management_System", "_blank", "noopener"); } },
             { title: "Services & Capabilities", hint: "Page", run: () => { window.location.href = `${prefix}services.html`; } },
             { title: "About NovaSyndicate Studios", hint: "Page", run: () => { window.location.href = `${prefix}about.html`; } },
             { title: "Start a Project / Brief Builder", hint: "Contact", run: () => { window.location.href = `${prefix}contact.html#brief-builder`; } },
@@ -1584,6 +1793,8 @@
     initSmoothScroll();
     initGhostTypography();
     initRevealAnimations();
+    initWorkShowcase();
+    initSkillsReveal();
     initArsenalReveal();
     initCardSpotlight();
     initNavbarSpotlight();
