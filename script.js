@@ -1851,6 +1851,100 @@
         });
     }
 
+    /* ---------------- Mobile & Scroll-Driven Choreography ---------------- */
+    function initMobileScrollFX() {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) return;
+
+        const root = document.documentElement;
+        const focusTargets = Array.from(
+            document.querySelectorAll(".case-card, .skill-card, .arsenal-card, .card, .compare-card, .scope-card, .info-card, .founder-spotlight")
+        );
+
+        let ticking = false;
+        const updateScrollDynamics = () => {
+            ticking = false;
+            const sy = window.scrollY || 0;
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const ratio = sy / maxScroll;
+            // Subtle ambient mesh parallax depth behind glass cards
+            root.style.setProperty("--orb-shift-y", `${(-ratio * 95).toFixed(1)}px`);
+
+            const isCompactOrTouch =
+                window.innerWidth <= MOBILE_BREAKPOINT ||
+                window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+            if (!focusTargets.length) return;
+
+            const sweetSpot = window.innerHeight * 0.46;
+            let bestCard = null;
+            let bestDist = Infinity;
+
+            focusTargets.forEach((el) => {
+                if (el.classList.contains("is-hidden")) {
+                    el.classList.remove("is-scroll-active");
+                    return;
+                }
+                const rect = el.getBoundingClientRect();
+                // Continuous subtle vertical pan inside project poster screenshots as you scroll past
+                if (el.classList.contains("case-card") && rect.bottom > 0 && rect.top < window.innerHeight) {
+                    const visProgress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+                    el.style.setProperty("--poster-pan", `${(visProgress * 32).toFixed(1)}%`);
+                }
+
+                if (!isCompactOrTouch) {
+                    el.classList.remove("is-scroll-active");
+                    return;
+                }
+
+                if (rect.bottom < 70 || rect.top > window.innerHeight - 60) {
+                    el.classList.remove("is-scroll-active");
+                    return;
+                }
+
+                const center = rect.top + rect.height * 0.45;
+                const dist = Math.abs(center - sweetSpot);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestCard = el;
+                }
+            });
+
+            if (isCompactOrTouch) {
+                focusTargets.forEach((el) => {
+                    el.classList.toggle("is-scroll-active", el === bestCard);
+                });
+            }
+        };
+
+        const onScrollOrResize = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateScrollDynamics);
+            }
+        };
+
+        window.addEventListener("scroll", onScrollOrResize, { passive: true });
+        window.addEventListener("resize", onScrollOrResize, { passive: true });
+        updateScrollDynamics();
+
+        // Tactile finger-tap radial feedback on mobile cards and buttons
+        document.querySelectorAll(".case-card, .skill-card, .arsenal-card, .card, .btn-primary, .btn-secondary").forEach((el) => {
+            el.addEventListener(
+                "pointerdown",
+                (event) => {
+                    if (event.pointerType !== "touch") return;
+                    const rect = el.getBoundingClientRect();
+                    el.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+                    el.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+                    el.classList.add("is-tapped");
+                    setTimeout(() => el.classList.remove("is-tapped"), 220);
+                },
+                { passive: true }
+            );
+        });
+    }
+
     /* ---------------- Initialize Studio Engine ---------------- */
     initStudioIntro();
     initPageLoader();
@@ -1865,6 +1959,7 @@
     initRevealAnimations();
     initMetricCounters();
     initMagneticButtons();
+    initMobileScrollFX();
     initWorkShowcase();
     initSkillsReveal();
     initArsenalReveal();
