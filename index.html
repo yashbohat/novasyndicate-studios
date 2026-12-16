@@ -37,39 +37,50 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="studio-intro" id="studioIntro" role="status" aria-label="Welcome to NovaSyndicate Studios">
     <button type="button" class="intro-skip" id="skipIntro">Skip Intro &rarr;</button>
+    <div class="intro-boom-flash" aria-hidden="true"></div>
+
     <div class="intro-stage">
-        <div class="intro-logo-wrap">
-            <span class="intro-cosmic-ring" aria-hidden="true"></span>
-            <img src="assets/studio-logo.jpg" alt="NovaSyndicate Studios Official Logo" class="intro-logo-img">
-        </div>
-
-        <div class="intro-greeting-cycle" id="introGreetingCycle" aria-hidden="true">Namaste &middot; Welcome</div>
-
-        <div class="intro-hello-mask">
-            <div class="intro-hello-word">Hello<span class="intro-hello-accent">.</span></div>
-        </div>
-
-        <div class="intro-sub-mask">
-            <p class="intro-sub-text">Engineering <strong>high-trust websites</strong> &amp; scalable digital systems.</p>
-        </div>
-
-        <div class="intro-bottom-row">
-            <div class="loader-dots" aria-hidden="true">
-                <span class="loader-dot-wrap"><span class="loader-dot"></span><span class="loader-shadow"></span></span>
-                <span class="loader-dot-wrap"><span class="loader-dot"></span><span class="loader-shadow"></span></span>
-                <span class="loader-dot-wrap"><span class="loader-dot"></span><span class="loader-shadow"></span></span>
-            </div>
-            <div class="intro-progress-track" aria-hidden="true">
-                <div class="intro-progress-fill"></div>
+        <!-- Act 1: Cinematic Official Logo -->
+        <div class="intro-act intro-act-logo is-active" id="introActLogo">
+            <div class="intro-logo-wrap">
+                <span class="intro-cosmic-ring-outer" aria-hidden="true"></span>
+                <span class="intro-cosmic-ring" aria-hidden="true"></span>
+                <img src="assets/studio-logo.jpg" alt="NovaSyndicate Studios Official Logo" class="intro-logo-img">
             </div>
         </div>
+
+        <!-- Act 2: Slow English Cursive "Hello." -->
+        <div class="intro-act intro-act-hello" id="introActHello">
+            <div class="intro-cursive-wrap">
+                <div class="intro-cursive-hello">Hello.</div>
+                <span class="intro-cursive-sub">Welcome to NovaSyndicate Studios</span>
+            </div>
+        </div>
+
+        <!-- Act 3: Accelerating Kinetic Feature Showcase -->
+        <div class="intro-act intro-act-features" id="introActFeatures">
+            <span class="intro-feature-kicker">What We Engineer</span>
+            <div class="intro-feature-word" id="introFeatureWord">Company Websites</div>
+        </div>
+    </div>
+
+    <div class="intro-hud">
+        <div class="loader-dots" aria-hidden="true">
+            <span class="loader-dot-wrap"><span class="loader-dot"></span><span class="loader-shadow"></span></span>
+            <span class="loader-dot-wrap"><span class="loader-dot"></span><span class="loader-shadow"></span></span>
+            <span class="loader-dot-wrap"><span class="loader-dot"></span><span class="loader-shadow"></span></span>
+        </div>
+        <div class="intro-progress-track" aria-hidden="true">
+            <div class="intro-progress-fill"></div>
+        </div>
+        <span class="intro-phase-label" id="introPhaseLabel">[ 01 / STUDIO BRAND ]</span>
     </div>
 </div>
 

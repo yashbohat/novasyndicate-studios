@@ -279,12 +279,12 @@ body.intro-active {
 body.intro-active header,
 body.intro-active main {
     opacity: 0;
-    transform: translateY(18px) scale(0.988);
+    transform: scale(0.955) translateY(24px);
 }
 
 header,
 main {
-    transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .studio-intro {
@@ -292,16 +292,18 @@ main {
     inset: 0;
     z-index: 10000;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 24px;
     background: #000208;
     background-image:
-        radial-gradient(circle at 50% 34%, rgba(0, 195, 255, 0.08), transparent 44%),
-        radial-gradient(circle at 58% 38%, rgba(139, 92, 246, 0.07), transparent 50%);
+        radial-gradient(circle at 50% 48%, rgba(0, 195, 255, 0.11), transparent 48%),
+        radial-gradient(circle at 58% 42%, rgba(139, 92, 246, 0.08), transparent 54%);
     color: #f4f5f7;
-    transition: transform 0.82s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.82s ease;
-    will-change: transform;
+    overflow: hidden;
+    transition: transform 0.72s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.55s ease, visibility 0.72s ease;
+    will-change: transform, opacity;
 }
 
 .studio-intro::before {
@@ -318,7 +320,8 @@ main {
 }
 
 .studio-intro.is-leaving {
-    transform: translateY(-102%);
+    transform: translateY(-102%) scale(1.03);
+    opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
@@ -327,11 +330,11 @@ main {
     position: absolute;
     top: 24px;
     right: clamp(18px, 4vw, 36px);
-    z-index: 3;
+    z-index: 5;
     padding: 8px 15px;
     border-radius: var(--radius-pill);
-    background: rgba(16, 20, 34, 0.8);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(16, 20, 34, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.24);
     color: #94a3b8;
     font-family: var(--font-mono);
     font-size: 11.5px;
@@ -349,33 +352,70 @@ main {
 .intro-stage {
     position: relative;
     z-index: 2;
-    max-width: 780px;
+    max-width: 900px;
     width: 100%;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.intro-logo-wrap {
-    position: relative;
-    width: clamp(190px, 34vw, 265px);
-    margin-bottom: 6px;
+    min-height: 360px;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Sequenced 4-Act Layers */
+.intro-act {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     opacity: 0;
-    transform: scale(0.86);
-    animation: introLogoIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+    pointer-events: none;
+    transform: scale(0.94);
+    transition: opacity 0.42s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-act.is-active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.intro-act.is-exit {
+    opacity: 0;
+    transform: scale(1.06) translateY(-12px);
+}
+
+/* Act 1: Cinematic Logo Reveal */
+.intro-logo-wrap {
+    position: relative;
+    width: clamp(230px, 44vw, 330px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.intro-act-logo.is-active .intro-logo-wrap {
+    animation: introLogoCinematic 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .intro-cosmic-ring {
     position: absolute;
-    width: 108%;
-    height: 108%;
+    width: 112%;
+    height: 112%;
     border-radius: 50%;
-    border: 1px dashed rgba(56, 189, 248, 0.2);
-    animation: introSpin 16s linear infinite;
+    border: 1px dashed rgba(56, 189, 248, 0.25);
+    animation: introSpin 14s linear infinite;
+    pointer-events: none;
+}
+
+.intro-cosmic-ring-outer {
+    position: absolute;
+    width: 132%;
+    height: 132%;
+    border-radius: 50%;
+    border: 1px solid rgba(139, 92, 246, 0.14);
+    animation: introSpin 20s linear infinite reverse;
     pointer-events: none;
 }
 
@@ -389,10 +429,20 @@ main {
     -webkit-mask-image: radial-gradient(closest-side, #000 58%, rgba(0, 0, 0, 0.5) 78%, transparent 98%);
 }
 
-@keyframes introLogoIn {
-    to {
+@keyframes introLogoCinematic {
+    0% {
+        opacity: 0;
+        transform: scale(0.72);
+        filter: blur(8px) brightness(0.6);
+    }
+    55% {
         opacity: 1;
-        transform: scale(1);
+        filter: blur(0) brightness(1.12);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.03);
+        filter: blur(0) brightness(1);
     }
 }
 
@@ -402,75 +452,158 @@ main {
     }
 }
 
-.intro-hello-mask {
-    overflow: hidden;
-    padding: 0 10px 6px;
+/* Act 2: Slow English Cursive "Hello." */
+.intro-cursive-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
-.intro-hello-word {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 3px;
+.intro-cursive-hello {
+    font-family: 'Great Vibes', 'Instrument Serif', cursive;
+    font-size: clamp(78px, 17vw, 168px);
+    font-weight: 400;
+    line-height: 1.05;
+    padding: 0 22px;
+    background: linear-gradient(120deg, #ffffff 10%, #bae6fd 52%, #18e6c8 85%, #f5b951 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    clip-path: inset(0 100% 0 0);
+}
+
+.intro-act-hello.is-active .intro-cursive-hello {
+    animation: cursivePenWrite 1.15s cubic-bezier(0.25, 0.1, 0.25, 1) 0.08s forwards;
+}
+
+.intro-cursive-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.intro-act-hello.is-active .intro-cursive-sub {
+    animation: introFadeUp 0.6s var(--ease-out) 0.55s forwards;
+}
+
+@keyframes cursivePenWrite {
+    0% {
+        clip-path: inset(0 100% 0 0);
+        transform: translateY(6px);
+    }
+    100% {
+        clip-path: inset(0 0% 0 0);
+        transform: translateY(0);
+    }
+}
+
+/* Act 3: Accelerating Kinetic Feature Showcase */
+.intro-feature-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 14px;
+}
+
+.intro-feature-word {
     font-family: var(--font-display);
-    font-size: clamp(46px, 8.5vw, 88px);
+    font-size: clamp(38px, 8.5vw, 94px);
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.05;
     letter-spacing: -0.04em;
     color: #f4f5f7;
-    transform: translateY(115%);
-    animation: introWordRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards;
+    padding: 0 12px;
 }
 
-.intro-hello-accent {
+.intro-feature-word.accent-teal {
+    color: #18e6c8;
+}
+
+.intro-feature-word.accent-serif {
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 400;
-    background: linear-gradient(120deg, #18e6c8 0%, #38bdf8 52%, #f5b951 100%);
+    font-size: clamp(46px, 9.5vw, 108px);
+    color: #38bdf8;
+}
+
+.intro-feature-word.accent-gold {
+    background: linear-gradient(110deg, #fde68a 0%, #f59e0b 55%, #18e6c8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-.intro-greeting-cycle {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #38bdf8;
-    margin-bottom: 6px;
-    min-height: 16px;
+.intro-feature-word.is-pop {
+    animation: featureFlashPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes featureFlashPop {
+    0% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Act 4: BOOM Shockwave Flash */
+.intro-boom-flash {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(24, 230, 200, 0.55) 0%, rgba(56, 189, 248, 0.25) 45%, transparent 72%);
+    transform: translate(-50%, -50%) scale(0);
     opacity: 0;
-    animation: introFadeUp 0.5s var(--ease-out) 0.18s forwards;
+    pointer-events: none;
+    z-index: 4;
 }
 
-.intro-sub-mask {
-    overflow: hidden;
-    margin-top: 6px;
-    margin-bottom: 22px;
+.studio-intro.is-boom .intro-boom-flash {
+    animation: introBoomPulse 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.intro-sub-text {
-    font-family: var(--font-sans);
-    font-size: clamp(14px, 1.8vw, 17px);
-    font-weight: 500;
-    color: #94a3b8;
-    transform: translateY(115%);
-    animation: introWordRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+@keyframes introBoomPulse {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.4);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(14);
+    }
 }
 
-.intro-sub-text strong {
-    color: #f4f5f7;
-    font-weight: 600;
-}
-
-.intro-bottom-row {
+/* Intro Bottom HUD (3 Dots + Progress + Act Label) */
+.intro-hud {
+    position: relative;
+    z-index: 3;
+    margin-top: 26px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-    width: min(260px, 76vw);
-    opacity: 0;
-    animation: introFadeUp 0.5s var(--ease-out) 0.48s forwards;
+    gap: 12px;
+    width: min(280px, 78vw);
+}
+
+.intro-phase-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #64748b;
 }
 
 .studio-intro .loader-dot {
@@ -499,7 +632,7 @@ main {
     background: linear-gradient(90deg, #18e6c8 0%, #38bdf8 48%, #8b5cf6 78%, #f5b951 100%);
     transform-origin: left center;
     transform: scaleX(0);
-    animation: introProgress 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    animation: introProgress 4.15s linear forwards;
 }
 
 @keyframes introWordRise {

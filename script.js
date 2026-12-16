@@ -15,7 +15,7 @@
     const STUDIO_WHATSAPP = "919322342957";
     const THEME_STORAGE_KEY = "ns_theme";
 
-    /* ---------------- Studio Intro & Hello Reveal ---------------- */
+    /* ---------------- 4-Act Cinematic Studio Intro ---------------- */
     function initStudioIntro() {
         const intro = document.getElementById("studioIntro");
         if (!intro) return;
@@ -28,53 +28,93 @@
         document.body.classList.add("intro-active");
 
         const skipBtn = document.getElementById("skipIntro");
-        const cycleEl = document.getElementById("introGreetingCycle");
-        const greetings = ["Namaste \u00B7 Welcome", "Bonjour \u00B7 Hola", "Digital Engineering Studio"];
-        let greetingIndex = 0;
+        const actLogo = document.getElementById("introActLogo");
+        const actHello = document.getElementById("introActHello");
+        const actFeatures = document.getElementById("introActFeatures");
+        const featureWord = document.getElementById("introFeatureWord");
+        const phaseLabel = document.getElementById("introPhaseLabel");
 
-        const cycleTimer = cycleEl
-            ? setInterval(() => {
-                  greetingIndex += 1;
-                  if (greetingIndex < greetings.length) {
-                      cycleEl.textContent = greetings[greetingIndex];
-                  } else {
-                      clearInterval(cycleTimer);
-                  }
-              }, 520)
-            : null;
-
+        const timers = [];
         let revealed = false;
-        const startTime = Date.now();
-        const MIN_INTRO_MS = 2050;
 
-        const revealPortfolio = () => {
+        const clearAllTimers = () => {
+            while (timers.length) {
+                clearTimeout(timers.pop());
+            }
+        };
+
+        const boomRevealPortfolio = () => {
             if (revealed) return;
             revealed = true;
-            if (cycleTimer) clearInterval(cycleTimer);
+            clearAllTimers();
+            if (phaseLabel) phaseLabel.textContent = "[ 04 / LAUNCHING ]";
+            intro.classList.add("is-boom");
+            setTimeout(() => {
+                intro.classList.add("is-leaving");
+                document.body.classList.remove("intro-active");
+            }, 190);
+        };
+
+        const instantSkip = () => {
+            if (revealed) return;
+            revealed = true;
+            clearAllTimers();
             intro.classList.add("is-leaving");
             document.body.classList.remove("intro-active");
         };
 
-        const scheduleReveal = () => {
-            const elapsed = Date.now() - startTime;
-            const remaining = Math.max(0, MIN_INTRO_MS - elapsed);
-            setTimeout(revealPortfolio, remaining);
-        };
-
-        skipBtn?.addEventListener("click", revealPortfolio);
-
+        skipBtn?.addEventListener("click", instantSkip);
         document.addEventListener("keydown", (event) => {
             if (event.key === "Escape" && !revealed) {
-                revealPortfolio();
+                instantSkip();
             }
         });
 
-        if (document.readyState === "complete") {
-            scheduleReveal();
-        } else {
-            window.addEventListener("load", scheduleReveal, { once: true });
-            setTimeout(revealPortfolio, 2700);
-        }
+        // Act 2: Slow English Cursive "Hello." (starts at 1350ms)
+        timers.push(
+            setTimeout(() => {
+                if (revealed) return;
+                actLogo?.classList.remove("is-active");
+                actLogo?.classList.add("is-exit");
+                actHello?.classList.add("is-active");
+                if (phaseLabel) phaseLabel.textContent = "[ 02 / HELLO ]";
+            }, 1350)
+        );
+
+        // Act 3: Accelerating Kinetic Feature Showcase (starts at 2750ms)
+        const featureBeats = [
+            { text: "Company Websites", cls: "", delay: 0 },
+            { text: "Full-Stack Platforms", cls: "accent-teal", delay: 340 },
+            { text: "UI / UX Systems", cls: "accent-serif", delay: 610 },
+            { text: "Local Storefronts", cls: "", delay: 820 },
+            { text: "Cloud & SEO", cls: "accent-teal", delay: 985 },
+            { text: "NOVASYNDICATE.", cls: "accent-gold", delay: 1120 }
+        ];
+
+        timers.push(
+            setTimeout(() => {
+                if (revealed) return;
+                actHello?.classList.remove("is-active");
+                actHello?.classList.add("is-exit");
+                actFeatures?.classList.add("is-active");
+                if (phaseLabel) phaseLabel.textContent = "[ 03 / WHAT WE BUILD ]";
+
+                featureBeats.forEach((beat) => {
+                    timers.push(
+                        setTimeout(() => {
+                            if (revealed || !featureWord) return;
+                            featureWord.className = `intro-feature-word ${beat.cls}`.trim();
+                            featureWord.textContent = beat.text;
+                            void featureWord.offsetWidth;
+                            featureWord.classList.add("is-pop");
+                        }, beat.delay)
+                    );
+                });
+            }, 2750)
+        );
+
+        // Act 4: BOOM Portfolio Reveal (starts at 4150ms)
+        timers.push(setTimeout(boomRevealPortfolio, 4150));
     }
 
     /* ---------------- 3-Dot Bouncing Preloader ---------------- */
