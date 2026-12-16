@@ -1,10 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services - NovaSyndicate Studios</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services &mdash; NovaSyndicate Studios</title>
+    <meta name="description" content="Explore custom website development, full-stack web apps, storefronts, redesigns, and end-to-end deployment services by NovaSyndicate Studios.">
+    <meta name="keywords" content="website development services, full-stack apps, business websites, landing pages, website redesign, NovaSyndicate Studios">
+    <meta property="og:title" content="Services &mdash; NovaSyndicate Studios">
+    <meta property="og:description" content="High-performance, responsive, and conversion-focused digital platforms built with precision.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -12,82 +21,200 @@
     <div class="container nav-container">
         <div class="brand">
             <a href="index.html" class="brand-link">
-                <img src="assets/logo_bg.png" alt="NovaSyndicate Logo">
+                <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
                 <div class="brand-text">
-                    <h1>NOVASYNDICATE STUDIOS</h1>
-                    <span>Web Development & Deployment</span>
+                    <span class="brand-name">NovaSyndicate Studios</span>
+                    <span>Web Engineering &amp; Deployment</span>
                 </div>
             </a>
         </div>
 
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Primary Navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="services.html">Services</a>
             <a href="contact.html">Contact</a>
+            <a href="contact.html" class="nav-cta">Start Project</a>
         </nav>
-        <div class="hamburger" id="hamburger">
+
+        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
             <span></span>
             <span></span>
             <span></span>
-        </div>
+        </button>
     </div>
 </header>
 
+<main>
+    <!-- HERO -->
+    <section class="services-hero">
+        <div class="container page-hero-content fade">
+            <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Studio Capabilities
+            </span>
+            <h1>Professional Website &amp; Platform Services</h1>
+            <p>
+                High-performance, responsive, and conversion-focused digital platforms engineered
+                from first concept through secure cloud deployment.
+            </p>
+        </div>
+    </section>
 
-<!-- HERO -->
-<section class="services-hero">
+    <!-- SERVICES GRID -->
+    <section class="services-section">
+        <div class="container services-grid">
+
+            <article class="service-card fade">
+                <span class="service-tag">Authority</span>
+                <h3>Business Websites</h3>
+                <p>Credible multi-page websites built to position your company as the obvious choice in your market.</p>
+                <ul class="service-features">
+                    <li>Custom dark or light design system</li>
+                    <li>Clear messaging &amp; conversion hierarchy</li>
+                    <li>On-page SEO &amp; Open Graph setup</li>
+                </ul>
+                <a href="contact.html?service=Business%20Website" class="case-link">Inquire about Business Site &rarr;</a>
+            </article>
+
+            <article class="service-card fade">
+                <span class="service-tag">Engineering</span>
+                <h3>Full-Stack Web Apps</h3>
+                <p>Interactive web applications, portals, and business dashboards engineered around real workflows.</p>
+                <ul class="service-features">
+                    <li>Structured frontend &amp; backend architecture</li>
+                    <li>Clean data &amp; role-based workflows</li>
+                    <li>Responsive dashboard &amp; portal UI</li>
+                </ul>
+                <a href="contact.html?service=Full-Stack%20Web%20App" class="case-link">Discuss Web App Scope &rarr;</a>
+            </article>
+
+            <article class="service-card fade">
+                <span class="service-tag">Local Growth</span>
+                <h3>Restaurant &amp; Local Business</h3>
+                <p>Mobile-first digital storefronts designed to help local brands get discovered and capture inquiries.</p>
+                <ul class="service-features">
+                    <li>Fast catalog, menu &amp; location showcase</li>
+                    <li>Direct WhatsApp &amp; call triggers</li>
+                    <li>Local search structure &amp; fast load</li>
+                </ul>
+                <a href="contact.html?service=Local%20Business%20Website" class="case-link">Launch Local Presence &rarr;</a>
+            </article>
+
+            <article class="service-card fade">
+                <span class="service-tag">Personal Brand</span>
+                <h3>Portfolio Websites</h3>
+                <p>Showcase your work, case studies, and expertise with polish that attracts high-value opportunities.</p>
+                <ul class="service-features">
+                    <li>Case study &amp; project highlight grids</li>
+                    <li>Editorial typography &amp; motion polish</li>
+                    <li>Direct client inquiry workflows</li>
+                </ul>
+                <a href="contact.html?service=Portfolio%20Website" class="case-link">Build Your Portfolio &rarr;</a>
+            </article>
+
+            <article class="service-card fade">
+                <span class="service-tag">Conversion</span>
+                <h3>Landing Pages</h3>
+                <p>Focused campaign and product launch pages engineered specifically to convert traffic into leads.</p>
+                <ul class="service-features">
+                    <li>High-clarity hero &amp; proof blocks</li>
+                    <li>Sub-second static edge performance</li>
+                    <li>Streamlined CTA &amp; lead handoff</li>
+                </ul>
+                <a href="contact.html?service=Landing%20Page" class="case-link">Start a Landing Page &rarr;</a>
+            </article>
+
+            <article class="service-card fade">
+                <span class="service-tag">Upgrade &amp; Ops</span>
+                <h3>Redesign &amp; Deployment</h3>
+                <p>Modernize an outdated site into a cohesive system, complete with domain, SSL, and hosting setup.</p>
+                <ul class="service-features">
+                    <li>UI/UX overhaul &amp; code cleanup</li>
+                    <li>Domain DNS, HTTPS &amp; Vercel launch</li>
+                    <li>Sitemap &amp; Search Console readiness</li>
+                </ul>
+                <a href="contact.html?service=Redesign%20%26%20Deployment" class="case-link">Upgrade Existing Site &rarr;</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip fade" aria-label="Included in Every Build">
+        <div class="container trust-strip-inner">
+            <div class="trust-item">100% Custom Responsive Code</div>
+            <div class="trust-item">Clean Semantic HTML5</div>
+            <div class="trust-item">SEO &amp; Sitemap Ready</div>
+            <div class="trust-item">Managed Production Launch</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-panel fade">
+                <span class="eyebrow">Start Building</span>
+                <h2>Ready to Launch Your Website?</h2>
+                <p>
+                    Tell us what you&rsquo;re building and we&rsquo;ll reply within 24 hours with clear next steps.
+                </p>
+                <div class="btn-group center">
+                    <a href="contact.html" class="btn-primary">Start Your Project &rarr;</a>
+                    <a href="index.html#work" class="btn-secondary">Explore Featured Work</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
     <div class="container">
-        <h2>Professional Website Development Services</h2>
-        <p>High-performance, responsive and conversion-focused digital platforms built with precision.</p>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand-link">
+                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    <div class="brand-text">
+                        <span class="brand-name">NovaSyndicate Studios</span>
+                        <span>Web Engineering &amp; Deployment</span>
+                    </div>
+                </a>
+                <p>
+                    A focused creative tech studio crafting fast, reliable websites and full-stack digital
+                    platforms for modern businesses.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Direct Channels</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:novasyndicate.studio@gmail.com">novasyndicate.studio@gmail.com</a></li>
+                    <li><a href="https://wa.me/919322342957" target="_blank" rel="noopener">WhatsApp: +91 9322342957</a></li>
+                    <li><a href="https://instagram.com/novasyndicatestudios" target="_blank" rel="noopener">Instagram: @novasyndicatestudios</a></li>
+                    <li><a href="https://t.me/NovaSyndicateBot" target="_blank" rel="noopener">Telegram: @NovaSyndicateBot</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 NovaSyndicate Studios. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
     </div>
-</section>
-
-
-<!-- SERVICES GRID -->
-<section class="services-section">
-    <div class="container services-grid">
-
-        <div class="service-card fade">
-            <h3>Business Websites</h3>
-            <p>Professional websites that position your brand as credible and trustworthy.</p>
-        </div>
-        
-        <div class="service-card fade">
-            <h3>Restaurant & Local Business</h3>
-            <p>Get discovered online and turn visitors into paying customers.</p>
-        </div>
-        
-        <div class="service-card fade">
-            <h3>Portfolio Websites</h3>
-            <p>Show your work in a way that attracts opportunities and clients.</p>
-        </div>
-        
-        <div class="service-card fade">
-            <h3>Landing Pages</h3>
-            <p>Focused pages built specifically to generate leads and sales.</p>
-        </div>
-        
-        <div class="service-card fade">
-            <h3>Website Redesign</h3>
-            <p>Upgrade your outdated website into a modern conversion machine.</p>
-        </div>
-        
-        <div class="service-card fade">
-            <h3>Deployment & Setup</h3>
-            <p>Domain, hosting and secure launch handled end-to-end.</p>
-        </div>
-        
-    </div>
-</section>
-
-
-<section class="cta">
-    <div class="container">
-        <h2>Ready to Launch Your Website?</h2>
-        <a href="contact.html" class="btn-primary">Start Your Project</a>
-    </div>
-</section>
+</footer>
 
 <script src="script.js"></script>
 </body>

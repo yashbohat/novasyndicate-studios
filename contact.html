@@ -1,137 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact - NovaSyndicate Studios</title>
-<meta name="description" content="Contact NovaSyndicate Studios for professional website development and deployment services.">
-<meta name="description" content="NovaSyndicate Studios — Professional website development & deployment. We build responsive, fast and modern websites. Contact us now.">
-<meta name="keywords" content="web development, website design, portfolio websites, business websites, deployment, NovaSyndicate">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &mdash; NovaSyndicate Studios</title>
+    <meta name="description" content="Contact NovaSyndicate Studios for professional website engineering, full-stack builds, and production deployment. Direct response within 24 hours.">
+    <meta name="keywords" content="contact NovaSyndicate Studios, hire web developer, website consultation, web deployment">
+    <meta property="og:title" content="Contact &mdash; NovaSyndicate Studios">
+    <meta property="og:description" content="Start your website or full-stack web application project with NovaSyndicate Studios.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header id="header">
     <div class="container nav-container">
-
         <div class="brand">
             <a href="index.html" class="brand-link">
-                <img src="assets/logo_bg.png" alt="NovaSyndicate Logo">
+                <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
                 <div class="brand-text">
-                    <h1>NOVASYNDICATE STUDIOS</h1>
-                    <span>Web Development & Deployment</span>
+                    <span class="brand-name">NovaSyndicate Studios</span>
+                    <span>Web Engineering &amp; Deployment</span>
                 </div>
             </a>
         </div>
 
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Primary Navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="services.html">Services</a>
             <a href="contact.html">Contact</a>
+            <a href="#brief-builder" class="nav-cta">Start Project</a>
         </nav>
 
-        <div class="hamburger" id="hamburger">
+        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
             <span></span>
             <span></span>
             <span></span>
-        </div>
-
+        </button>
     </div>
 </header>
 
+<main>
+    <!-- CONTACT HERO -->
+    <section class="contact-hero">
+        <div class="container contact-hero-content fade">
+            <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Start A Conversation
+            </span>
+            <h1>Let&rsquo;s Build Something Serious.</h1>
+            <p>
+                Whether you&rsquo;re launching a new brand, shipping a web app, or upgrading an outdated site,
+                we&rsquo;re ready to craft a high-performance digital platform tailored to your goals.
+            </p>
+            <span class="contact-tagline">Professional &middot; Fast &middot; Reliable</span>
+        </div>
+    </section>
 
-<!-- CONTACT HERO -->
-<section class="contact-hero">
-    <div class="contact-glow"></div>
-
-    <div class="container fade contact-hero-content">
-        <h2>Let’s Build Something Serious.</h2>
-        <p>
-            Whether you're launching a new business or upgrading your digital presence,
-            we’re ready to craft a high-performance website tailored to your goals.
-        </p>
-        <span class="contact-tagline">Professional. Fast. Reliable.</span>
-    </div>
-</section>
-
-
-<!-- CONTACT METHODS -->
-<section class="section fade contact-section">
-    <div class="container">
-
-        <h2 class="section-title center">Direct Contact</h2>
-        <p class="section-sub center">
-            Reach out through any platform below. We respond within 24 hours.
-        </p>
-
-        <div class="contact-grid">
-
-            <a href="mailto:novasyndicate.studio@gmail.com" class="contact-card">
-                <h3>Email</h3>
-                <p>novasyndicate.studio@gmail.com</p>
-                <span class="contact-action">Send a detailed project brief →</span>
-            </a>
-
-            <a href="https://wa.me/919322342957" target="_blank" class="contact-card">
-                <h3>WhatsApp</h3>
-                <p>+91 9322342957</p>
-                <span class="contact-action">Quick consultation chat →</span>
-            </a>
-
-            <a href="https://instagram.com/novasyndicatestudios" target="_blank" rel="noopener"" class="contact-card">
-                <h3>Instagram</h3>
-                <p>@novasyndicatestudios</p>
-                <span class="contact-action">View updates & connect →</span>
-            </a>
-
-            <a href="https://t.me/NovaSyndicateBot" target="_blank" rel="noopener"" class="contact-card">
-                <h3>Telegram Support Bot</h3>
-                <p>@NovaSyndicateBot</p>
-                <span class="contact-action">View updates & connect →</span>
-            </a>
-
-            
-            <div class="contact-card static">
-                <h3>Location</h3>
-                <p>India</p>
-                <span class="contact-action">Available for remote projects</span>
+    <!-- CONTACT METHODS & BRIEF COMPOSER -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="section-header center fade">
+                <span class="section-label">Channels</span>
+                <h2 class="section-title">Direct Contact</h2>
+                <p class="section-sub">
+                    Reach out through any platform below or compose a quick project brief. We respond within 24 hours.
+                </p>
             </div>
 
+            <div class="contact-grid">
+                <div class="contact-card fade">
+                    <div>
+                        <span class="contact-card-label">Primary Inbox</span>
+                        <h3>Email</h3>
+                        <p>novasyndicate.studio@gmail.com</p>
+                    </div>
+                    <div class="contact-card-actions">
+                        <a href="mailto:novasyndicate.studio@gmail.com" class="contact-action">Send project brief &rarr;</a>
+                        <button type="button" class="btn-ghost" data-copy="novasyndicate.studio@gmail.com">Copy Email</button>
+                    </div>
+                </div>
+
+                <div class="contact-card fade">
+                    <div>
+                        <span class="contact-card-label">Fast Chat</span>
+                        <h3>WhatsApp</h3>
+                        <p>+91 9322342957</p>
+                    </div>
+                    <div class="contact-card-actions">
+                        <a href="https://wa.me/919322342957" target="_blank" rel="noopener" class="contact-action">Quick consultation &rarr;</a>
+                        <button type="button" class="btn-ghost" data-copy="+91 9322342957">Copy Number</button>
+                    </div>
+                </div>
+
+                <div class="contact-card fade">
+                    <div>
+                        <span class="contact-card-label">Social</span>
+                        <h3>Instagram</h3>
+                        <p>@novasyndicatestudios</p>
+                    </div>
+                    <div class="contact-card-actions">
+                        <a href="https://instagram.com/novasyndicatestudios" target="_blank" rel="noopener" class="contact-action">View updates &amp; DM &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="contact-card fade">
+                    <div>
+                        <span class="contact-card-label">Instant Bot</span>
+                        <h3>Telegram Support Bot</h3>
+                        <p>@NovaSyndicateBot</p>
+                    </div>
+                    <div class="contact-card-actions">
+                        <a href="https://t.me/NovaSyndicateBot" target="_blank" rel="noopener" class="contact-action">Message on Telegram &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="contact-card static fade">
+                    <div>
+                        <span class="contact-card-label">Availability</span>
+                        <h3>Location</h3>
+                        <p>India &mdash; Serving Remote Clients Worldwide</p>
+                    </div>
+                    <div class="contact-card-actions">
+                        <span class="contact-action">Response SLA: Under 24 Hours</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE PROJECT BRIEF COMPOSER -->
+            <div class="brief-box fade" id="brief-builder">
+                <div class="brief-header">
+                    <span class="section-label">Quick Brief Composer</span>
+                    <h3>Prepare Your Project Brief</h3>
+                    <p>Fill out the essentials below and launch directly into Email or WhatsApp &mdash; no waiting on forms.</p>
+                </div>
+
+                <div class="brief-context-banner" id="briefContext" role="status" aria-live="polite"></div>
+
+                <form id="briefForm" novalidate>
+                    <div class="brief-form-grid">
+                        <div class="form-field">
+                            <label for="briefName">Your Name / Brand</label>
+                            <input type="text" id="briefName" name="name" placeholder="e.g., Rohan Sharma / Acme Studio" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="briefType">Project Type</label>
+                            <select id="briefType" name="type">
+                                <option value="Business Website">Business Website</option>
+                                <option value="Full-Stack Web App">Full-Stack Web App</option>
+                                <option value="Local Business Website">Restaurant &amp; Local Business</option>
+                                <option value="Portfolio Website">Portfolio Website</option>
+                                <option value="Landing Page">Landing Page</option>
+                                <option value="Redesign & Deployment">Website Redesign &amp; Deployment</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="briefTimeline">Target Timeline</label>
+                            <select id="briefTimeline" name="timeline">
+                                <option value="ASAP (1-2 weeks)">ASAP (1&ndash;2 weeks)</option>
+                                <option value="This Month (2-4 weeks)">This Month (2&ndash;4 weeks)</option>
+                                <option value="Flexible / Exploring">Flexible / Exploring</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="briefReference">Reference or Existing URL (Optional)</label>
+                            <input type="text" id="briefReference" name="reference" placeholder="e.g., Similar to MentorIND / yoursite.com">
+                        </div>
+
+                        <div class="form-field full">
+                            <label for="briefNotes">Project Goals &amp; Key Features</label>
+                            <textarea id="briefNotes" name="notes" rows="4" placeholder="Briefly describe what you're building, target audience, and any specific integrations or pages needed..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="brief-actions">
+                        <button type="button" class="btn-primary" id="sendEmailBrief">Send via Email &rarr;</button>
+                        <button type="button" class="btn-secondary" id="sendWhatsappBrief">Send via WhatsApp</button>
+                        <button type="button" class="btn-ghost" id="copyBriefBtn">Copy Brief Text</button>
+                    </div>
+
+                    <div class="brief-feedback" id="briefFeedback" role="status" aria-live="polite"></div>
+                </form>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-
-<!-- FINAL CTA -->
-<section class="cta fade">
-    <div class="container">
-        <h2>Ready to Upgrade Your Online Presence?</h2>
-        <p style="margin-bottom:30px;color:#aaa;">
-            Let’s discuss your vision and turn it into a powerful digital asset.
-        </p>
-        <a href="mailto:yashbohat321@gmail.com" class="btn-primary red-btn">
-            Start Your Project Today
-        </a>
-    </div>
-</section>
+    <!-- FINAL CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-panel fade">
+                <span class="eyebrow">Direct Studio Line</span>
+                <h2>Ready to Upgrade Your Online Presence?</h2>
+                <p>
+                    Let&rsquo;s discuss your vision and turn it into a fast, high-trust digital asset.
+                </p>
+                <div class="btn-group center">
+                    <a href="mailto:novasyndicate.studio@gmail.com" class="btn-primary">
+                        Start Your Project Today &rarr;
+                    </a>
+                    <a href="https://wa.me/919322342957" target="_blank" rel="noopener" class="btn-secondary">
+                        Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <footer>
     <div class="container">
-        <p>© 2026 NovaSyndicate Studios. All rights reserved.</p>
-        <p style="color:#777; margin-top:8px;">
-            Crafted with precision for modern brands.
-        </p>
-        <a href="terms.html" target="_blank" rel="noopener">Terms & Conditions</a>
-        <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand-link">
+                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    <div class="brand-text">
+                        <span class="brand-name">NovaSyndicate Studios</span>
+                        <span>Web Engineering &amp; Deployment</span>
+                    </div>
+                </a>
+                <p>
+                    Crafted with precision for modern brands. Focused web engineering, UI/UX, and reliable deployment.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Direct Channels</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:novasyndicate.studio@gmail.com">novasyndicate.studio@gmail.com</a></li>
+                    <li><a href="https://wa.me/919322342957" target="_blank" rel="noopener">WhatsApp: +91 9322342957</a></li>
+                    <li><a href="https://instagram.com/novasyndicatestudios" target="_blank" rel="noopener">Instagram: @novasyndicatestudios</a></li>
+                    <li><a href="https://t.me/NovaSyndicateBot" target="_blank" rel="noopener">Telegram: @NovaSyndicateBot</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 NovaSyndicate Studios. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
     </div>
 </footer>
 
 <script src="script.js"></script>
 </body>
-
 </html>
-
-
-

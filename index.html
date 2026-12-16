@@ -1,177 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NovaSyndicate Studios</title>
-<meta name="google-site-verification" content="2LYD8xKgO2v0XMEz4jMUsKjuzw1YkO-37NXwAWM7YCw" />
-<meta name="description" content="NovaSyndicate Studios - Web Development & Deployment for modern businesses.">
-<meta name="description" content="NovaSyndicate Studios — Professional website development & deployment. We build responsive, fast and modern websites. Contact us now.">
-<meta name="keywords" content="web development, website design, portfolio websites, business websites, deployment, NovaSyndicate">
-<link rel="icon" type="image/png" href="assets/favicon.png?v=3">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaSyndicate Studios &mdash; Web Engineering &amp; Digital Deployment</title>
+    <meta name="google-site-verification" content="2LYD8xKgO2v0XMEz4jMUsKjuzw1YkO-37NXwAWM7YCw">
+    <meta name="description" content="NovaSyndicate Studios designs, engineers, and deploys high-performance websites and full-stack web platforms for ambitious brands and growing businesses.">
+    <meta name="keywords" content="web development, full-stack web apps, UI UX design, portfolio websites, business websites, deployment, NovaSyndicate Studios">
+    <meta property="og:title" content="NovaSyndicate Studios &mdash; Web Engineering &amp; Digital Deployment">
+    <meta property="og:description" content="High-performance websites, full-stack systems, and conversion-focused digital platforms built with precision.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://novasyndicate-studios.vercel.app/">
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header id="header">
     <div class="container nav-container">
         <div class="brand">
             <a href="index.html" class="brand-link">
-                <img src="assets/logo_bg.png" alt="NovaSyndicate Logo">
+                <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
                 <div class="brand-text">
-                    <h1>NOVASYNDICATE STUDIOS</h1>
-                    <span>Web Development & Deployment</span>
+                    <span class="brand-name">NovaSyndicate Studios</span>
+                    <span>Web Engineering &amp; Deployment</span>
                 </div>
             </a>
         </div>
 
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Primary Navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="services.html">Services</a>
             <a href="contact.html">Contact</a>
+            <a href="contact.html" class="nav-cta">Start Project</a>
         </nav>
-        <div class="hamburger" id="hamburger">
+
+        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
             <span></span>
             <span></span>
             <span></span>
-        </div>
+        </button>
     </div>
 </header>
 
-
-<!-- HERO -->
-<section class="hero">
-    <div class="container hero-content fade">
-        <h2>Your Website Is Your Digital Reputation.</h2>
-        <p>We build high-performance websites that help businesses look professional, build trust and grow faster.</p>
-        <a href="contact.html" class="btn-primary">Start Your Project</a>
-    </div>
-</section>
-
-<!-- TRUST STRIP -->
-<section class="trust-strip fade">
-    <div class="trust-item">Trusted by Growing Brands</div>
-    <div class="trust-item">Performance Score: 100</div>
-    <div class="trust-item">Fully Responsive</div>
-    <div class="trust-item">Secure Deployment</div>
-</section>
-
-<!-- PROBLEM SECTION -->
-<section class="section fade">
-    <div class="container">
-        <h2 class="section-title">Is Your Website Holding You Back?</h2>
-
-        <div class="grid">
-            <div class="card">
-                <h3>Outdated Design</h3>
-                <p>If your website looks old, visitors leave instantly.</p>
+<main>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-layout">
+            <div class="hero-content fade">
+                <span class="eyebrow">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    Digital Engineering &amp; Launch Studio
+                </span>
+                <h1>Your Website Is Your Digital Reputation.</h1>
+                <p>
+                    We design, engineer, and deploy high-trust websites and full-stack web platforms
+                    that sharpen brand authority, load instantaneously, and turn attention into action.
+                </p>
+                <div class="btn-group">
+                    <a href="contact.html" class="btn-primary">Start Your Project &rarr;</a>
+                    <a href="#work" class="btn-secondary">Explore Case Studies</a>
+                </div>
             </div>
 
-            <div class="card">
-                <h3>Slow Performance</h3>
-                <p>Slow websites damage trust and reduce conversions.</p>
+            <aside class="hero-panel fade" aria-label="Studio Engineering Benchmarks">
+                <div class="hero-panel-head">
+                    <span class="hero-panel-title">Studio Benchmarks</span>
+                    <span class="status-pill">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        Taking Projects
+                    </span>
+                </div>
+                <div class="hero-metrics-grid">
+                    <div class="metric-box">
+                        <span class="metric-value">100/100</span>
+                        <span class="metric-label">Performance &amp; Core Web Vitals focus</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">100%</span>
+                        <span class="metric-label">Custom responsive code, zero bloat</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">End-to-End</span>
+                        <span class="metric-label">UI/UX, build, domain &amp; launch</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">&lt; 24h</span>
+                        <span class="metric-label">Direct studio consultation turnaround</span>
+                    </div>
+                </div>
+                <div class="hero-panel-foot">
+                    <span>Ready for web apps, storefronts &amp; company sites.</span>
+                    <a href="services.html">View Scope &rarr;</a>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip fade" aria-label="Studio Standards">
+        <div class="container trust-strip-inner">
+            <div class="trust-item">Trusted by Growing Brands</div>
+            <div class="trust-item">Performance Score: 100</div>
+            <div class="trust-item">Mobile-First &amp; Responsive</div>
+            <div class="trust-item">Secure Cloud Deployment</div>
+        </div>
+    </section>
+
+    <!-- FEATURED WORK / CASE STUDIES -->
+    <section class="section" id="work">
+        <div class="container">
+            <div class="section-header fade">
+                <span class="section-label">Featured Work</span>
+                <h2 class="section-title">Selected Platforms &amp; Digital Builds</h2>
+                <p class="section-sub">
+                    Real-world full-stack applications, business operations tools, and local commerce
+                    experiences engineered for clarity, reliability, and speed.
+                </p>
             </div>
 
-            <div class="card">
-                <h3>No Clear Structure</h3>
-                <p>Confusing layouts fail to convert visitors into clients.</p>
+            <div class="case-grid">
+                <article class="case-card fade">
+                    <div class="case-visual case-visual--mint">
+                        <div class="case-top-row">
+                            <span class="case-badge">Full-Stack Platform</span>
+                            <span class="case-domain">EdTech &amp; Mentorship</span>
+                        </div>
+                        <h3>MentorIND</h3>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            Engineered a structured mentorship and career-guidance web platform connecting
+                            learners with mentors through clear discovery flows, responsive layouts, and
+                            streamlined booking and inquiry architecture.
+                        </p>
+                        <ul class="tag-list" aria-label="Deliverables">
+                            <li>UI/UX System</li>
+                            <li>Full-Stack Build</li>
+                            <li>Responsive Web</li>
+                            <li>Deployment</li>
+                        </ul>
+                        <a href="contact.html?project=MentorIND" class="case-link">
+                            Build a similar platform &rarr;
+                        </a>
+                    </div>
+                </article>
+
+                <article class="case-card fade">
+                    <div class="case-visual case-visual--indigo">
+                        <div class="case-top-row">
+                            <span class="case-badge">Operations Web App</span>
+                            <span class="case-domain">Inventory &amp; SaaS</span>
+                        </div>
+                        <h3>Ventoryx</h3>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            Architected an inventory and operations web system designed for real-time clarity,
+                            structured stock workflows, and a fast dark-mode interface tailored for daily
+                            operational teams.
+                        </p>
+                        <ul class="tag-list" aria-label="Deliverables">
+                            <li>System Architecture</li>
+                            <li>Dashboard UI</li>
+                            <li>Workflow Logic</li>
+                            <li>Speed Tuned</li>
+                        </ul>
+                        <a href="contact.html?project=Ventoryx" class="case-link">
+                            Discuss a web application &rarr;
+                        </a>
+                    </div>
+                </article>
+
+                <article class="case-card fade">
+                    <div class="case-visual case-visual--gold">
+                        <div class="case-top-row">
+                            <span class="case-badge">Digital Storefront</span>
+                            <span class="case-domain">Local Retail</span>
+                        </div>
+                        <h3>Sai Supermart</h3>
+                    </div>
+                    <div class="case-body">
+                        <p>
+                            Built a fast, mobile-first retail storefront and local digital presence enabling
+                            customers to browse offerings effortlessly, verify store trust, and reach the
+                            team in seconds.
+                        </p>
+                        <ul class="tag-list" aria-label="Deliverables">
+                            <li>Storefront UI</li>
+                            <li>Local SEO</li>
+                            <li>Mobile UX</li>
+                            <li>Instant Inquiry</li>
+                        </ul>
+                        <a href="contact.html?project=Sai%20Supermart" class="case-link">
+                            Launch a local storefront &rarr;
+                        </a>
+                    </div>
+                </article>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-
-<!-- SERVICES -->
-<section class="section fade">
-    <div class="container">
-        <h2 class="section-title">What We Build</h2>
-
-        <div class="grid">
-            <div class="card">
-                <h3>Business Websites</h3>
-                <p>Professional websites built to create authority.</p>
+    <!-- PROBLEM SECTION -->
+    <section class="section dark">
+        <div class="container">
+            <div class="section-header fade">
+                <span class="section-label">The Friction</span>
+                <h2 class="section-title">Is Your Website Holding You Back?</h2>
+                <p class="section-sub">
+                    First impressions happen in milliseconds. When a site feels dated or slow, credibility
+                    drops before your offer is ever read.
+                </p>
             </div>
 
-            <div class="card">
-                <h3>Restaurant & Shop Websites</h3>
-                <p>Modern digital presence for local brands.</p>
-            </div>
+            <div class="grid grid-3">
+                <div class="card fade">
+                    <span class="card-index">01</span>
+                    <h3>Outdated Design</h3>
+                    <p>If your digital presence looks generic or neglected, prospective clients question your standards immediately.</p>
+                </div>
 
-            <div class="card">
-                <h3>Portfolio Websites</h3>
-                <p>Clean showcase websites for creators.</p>
-            </div>
+                <div class="card fade">
+                    <span class="card-index">02</span>
+                    <h3>Slow Performance</h3>
+                    <p>Bloated templates and sluggish mobile pages silently kill engagement, search visibility, and conversions.</p>
+                </div>
 
-            <div class="card">
-                <h3>Deployment & Hosting</h3>
-                <p>Secure setup, domain configuration and launch.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<!-- PROCESS SECTION -->
-<section class="section fade">
-    <div class="container">
-        <h2 class="section-title">Our Process</h2>
-
-        <div class="grid">
-            <div class="card">
-                <h3>1. Planning</h3>
-                <p>Understanding your business goals and structure.</p>
-            </div>
-
-            <div class="card">
-                <h3>2. Design</h3>
-                <p>Clean and professional UI with clear hierarchy.</p>
-            </div>
-
-            <div class="card">
-                <h3>3. Development</h3>
-                <p>Optimized, responsive and scalable coding.</p>
-            </div>
-
-            <div class="card">
-                <h3>4. Launch</h3>
-                <p>Testing, deployment and final optimization.</p>
+                <div class="card fade">
+                    <span class="card-index">03</span>
+                    <h3>No Clear Structure</h3>
+                    <p>Disorganized messaging without clear navigation or calls to action leaves visitors unsure of the next step.</p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
+    <!-- SERVICES -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header fade">
+                <span class="section-label">Capabilities</span>
+                <h2 class="section-title">What We Build</h2>
+                <p class="section-sub">
+                    Focused digital products engineered from scratch for authority, speed, and long-term maintainability.
+                </p>
+            </div>
 
-<!-- FINAL CTA -->
-<section class="cta fade">
-    <div class="container">
-        <h2>Ready to Upgrade Your Online Presence?</h2>
-        <a href="contact.html" class="btn-primary">Let’s Talk</a>
-    </div>
-</section>
+            <div class="grid grid-4">
+                <div class="card fade">
+                    <span class="card-index">01</span>
+                    <h3>Business Websites</h3>
+                    <p>Tailored corporate and studio websites engineered to communicate authority and win client trust.</p>
+                </div>
 
+                <div class="card fade">
+                    <span class="card-index">02</span>
+                    <h3>Full-Stack Platforms</h3>
+                    <p>Custom interactive web applications, portals, and workflow systems built around your exact operations.</p>
+                </div>
+
+                <div class="card fade">
+                    <span class="card-index">03</span>
+                    <h3>Local &amp; Retail Sites</h3>
+                    <p>High-converting storefronts and hospitality sites designed for mobile discovery and local growth.</p>
+                </div>
+
+                <div class="card fade">
+                    <span class="card-index">04</span>
+                    <h3>Deployment &amp; Hosting</h3>
+                    <p>End-to-end DNS, SSL, edge deployment, and production optimization handled cleanly from day one.</p>
+                </div>
+            </div>
+
+            <div class="section-action-row fade">
+                <a href="services.html" class="btn-secondary">Explore All Services &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="section dark">
+        <div class="container">
+            <div class="section-header fade">
+                <span class="section-label">Methodology</span>
+                <h2 class="section-title">Our Process</h2>
+                <p class="section-sub">
+                    A disciplined four-phase workflow that takes your project from strategy to a rock-solid production launch.
+                </p>
+            </div>
+
+            <div class="grid grid-4">
+                <div class="card fade">
+                    <span class="card-index">01</span>
+                    <h3>Planning</h3>
+                    <p>Mapping business objectives, target audience flows, information hierarchy, and technical requirements.</p>
+                </div>
+
+                <div class="card fade">
+                    <span class="card-index">02</span>
+                    <h3>Design</h3>
+                    <p>Crafting a crisp obsidian-grade visual system with intentional typography and conversion clarity.</p>
+                </div>
+
+                <div class="card fade">
+                    <span class="card-index">03</span>
+                    <h3>Development</h3>
+                    <p>Writing clean, responsive, dependency-light code tuned for speed, accessibility, and scalability.</p>
+                </div>
+
+                <div class="card fade">
+                    <span class="card-index">04</span>
+                    <h3>Launch</h3>
+                    <p>Cross-device QA, domain setup, HTTPS deployment, SEO verification, and post-launch readiness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-panel fade">
+                <span class="eyebrow">Ready When You Are</span>
+                <h2>Ready to Upgrade Your Online Presence?</h2>
+                <p>
+                    Let&rsquo;s turn your ideas into a fast, modern digital asset that earns trust from the very first scroll.
+                </p>
+                <div class="btn-group center">
+                    <a href="contact.html" class="btn-primary">Let&rsquo;s Talk &rarr;</a>
+                    <a href="services.html" class="btn-secondary">Review Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <footer>
     <div class="container">
-        © 2026 NovaSyndicate Studios. All rights reserved.
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand-link">
+                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    <div class="brand-text">
+                        <span class="brand-name">NovaSyndicate Studios</span>
+                        <span>Web Engineering &amp; Deployment</span>
+                    </div>
+                </a>
+                <p>
+                    A focused creative tech studio crafting fast, reliable websites and full-stack digital
+                    platforms for modern businesses.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Direct Channels</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:novasyndicate.studio@gmail.com">novasyndicate.studio@gmail.com</a></li>
+                    <li><a href="https://wa.me/919322342957" target="_blank" rel="noopener">WhatsApp: +91 9322342957</a></li>
+                    <li><a href="https://instagram.com/novasyndicatestudios" target="_blank" rel="noopener">Instagram: @novasyndicatestudios</a></li>
+                    <li><a href="https://t.me/NovaSyndicateBot" target="_blank" rel="noopener">Telegram: @NovaSyndicateBot</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 NovaSyndicate Studios. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
     </div>
-
-<a href="terms.html" target="_blank" rel="noopener">Terms & Conditions</a>
-<a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-
 </footer>
 
 <script src="script.js"></script>
 </body>
-
 </html>
-
-
-
-
-
-
-
-
-

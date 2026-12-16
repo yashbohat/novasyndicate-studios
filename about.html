@@ -1,161 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About - NovaSyndicate Studios</title>
-<meta name="description" content="NovaSyndicate Studios — Professional website development & deployment. We build responsive, fast and modern websites. Contact us now.">
-<meta name="keywords" content="web development, website design, portfolio websites, business websites, deployment, NovaSyndicate">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About &mdash; NovaSyndicate Studios</title>
+    <meta name="description" content="Learn about NovaSyndicate Studios &mdash; a focused digital studio engineering fast, modern, and trustworthy websites and web platforms.">
+    <meta name="keywords" content="about NovaSyndicate Studios, web development studio, UI UX engineering, deployment">
+    <meta property="og:title" content="About &mdash; NovaSyndicate Studios">
+    <meta property="og:description" content="Building digital authority with strategy, clean code architecture, and precision deployment.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header id="header">
     <div class="container nav-container">
-
         <div class="brand">
             <a href="index.html" class="brand-link">
-                <img src="assets/logo_bg.png" alt="NovaSyndicate Logo">
+                <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
                 <div class="brand-text">
-                    <h1>NOVASYNDICATE STUDIOS</h1>
-                    <span>Web Development & Deployment</span>
+                    <span class="brand-name">NovaSyndicate Studios</span>
+                    <span>Web Engineering &amp; Deployment</span>
                 </div>
             </a>
         </div>
 
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Primary Navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="services.html">Services</a>
             <a href="contact.html">Contact</a>
+            <a href="contact.html" class="nav-cta">Start Project</a>
         </nav>
 
-        <div class="hamburger" id="hamburger">
+        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
             <span></span>
             <span></span>
             <span></span>
-        </div>
-
+        </button>
     </div>
 </header>
 
-
-<!-- HERO INTRO -->
-<section class="about-hero">
-    <div class="about-glow"></div>
-
-    <div class="container fade">
-        <h2 class="about-title">Building Digital Authority with Strategy & Precision</h2>
-        <p class="about-sub">
-            NovaSyndicate Studios is a focused creative tech studio dedicated to building 
-            high-performance websites for modern businesses and startups.
-        </p>
-    </div>
-</section>
-
-
-<!-- WHO WE ARE -->
-<section class="section fade">
-    <div class="container about-content">
-        <div class="about-text">
-            <h3>Who We Are</h3>
-            <p>
-                NovaSyndicate Studios is a solo-driven digital studio built on clarity, performance 
-                and design excellence. We believe a website is not just a digital page — it is 
-                a business asset that builds trust and drives growth.
-            </p>
-            <p>
-                Our approach combines modern UI principles, clean code architecture and 
-                strategic deployment practices to ensure every project performs 
-                efficiently across devices.
+<main>
+    <!-- HERO INTRO -->
+    <section class="about-hero">
+        <div class="container page-hero-content fade">
+            <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Inside The Studio
+            </span>
+            <h1 class="about-title">Building Digital Authority with Strategy &amp; Precision</h1>
+            <p class="about-sub">
+                NovaSyndicate Studios is a focused creative tech studio dedicated to building
+                high-performance websites and full-stack platforms for modern businesses and startups.
             </p>
         </div>
+    </section>
 
-        <div class="about-cards">
-            <div class="info-card">
-                <h4>Our Mission</h4>
+    <!-- WHO WE ARE -->
+    <section class="section">
+        <div class="container about-content">
+            <div class="about-text fade">
+                <span class="section-label">Who We Are</span>
+                <h3>Engineering Over Templates</h3>
                 <p>
-                    To empower businesses with professional digital platforms 
-                    that strengthen credibility and online presence.
+                    NovaSyndicate Studios is a founder-led digital studio built on clarity, performance,
+                    and design excellence. We believe a website is not just a brochure &mdash; it is a core
+                    business asset that establishes trust and accelerates growth.
+                </p>
+                <p>
+                    Our approach combines intentional UI systems, clean maintainable code architecture, and
+                    disciplined cloud deployment practices so every platform loads cleanly and scales across
+                    mobile, tablet, and desktop.
                 </p>
             </div>
 
-            <div class="info-card">
-                <h4>Our Vision</h4>
-                <p>
-                    To become a trusted creative tech studio known for precision, 
-                    performance and long-term digital partnerships.
+            <div class="about-cards fade">
+                <div class="info-card">
+                    <h4>Our Mission</h4>
+                    <p>
+                        To empower ambitious businesses and creators with engineered digital platforms
+                        that strengthen credibility and sharpen their online presence.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Our Vision</h4>
+                    <p>
+                        To be a trusted technical and creative partner known for design precision,
+                        speed, and reliable long-term execution.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE STRENGTHS -->
+    <section class="section dark">
+        <div class="container">
+            <div class="section-header center fade">
+                <span class="section-label">Standards</span>
+                <h2 class="section-title">Core Strengths</h2>
+                <p class="section-sub">
+                    Every deliverable is held to four engineering pillars from initial wireframe to live domain launch.
                 </p>
             </div>
-        </div>
-    </div>
-</section>
 
+            <div class="grid grid-4">
+                <div class="card fade">
+                    <span class="card-index">01</span>
+                    <h3>Modern UI/UX</h3>
+                    <p>Clean obsidian-grade layouts with disciplined visual hierarchy and editorial typography.</p>
+                </div>
 
-<!-- CORE STRENGTHS -->
-<section class="section dark fade">
-    <div class="container">
-        <h2 class="section-title">Core Strengths</h2>
+                <div class="card fade">
+                    <span class="card-index">02</span>
+                    <h3>Performance Focused</h3>
+                    <p>Lean, dependency-light implementation engineered for rapid loads and smooth responsiveness.</p>
+                </div>
 
-        <div class="grid">
-            <div class="card">
-                <h3>Modern UI/UX</h3>
-                <p>Clean layouts with strong visual hierarchy and professional aesthetics.</p>
-            </div>
+                <div class="card fade">
+                    <span class="card-index">03</span>
+                    <h3>Scalable Architecture</h3>
+                    <p>Modular code structures ready to grow from a sharp landing presence into a full-stack app.</p>
+                </div>
 
-            <div class="card">
-                <h3>Performance Focused</h3>
-                <p>Optimized structure ensuring fast loading and responsive experience.</p>
-            </div>
-
-            <div class="card">
-                <h3>Scalable Architecture</h3>
-                <p>Structured code that supports future growth and feature expansion.</p>
-            </div>
-
-            <div class="card">
-                <h3>Secure Deployment</h3>
-                <p>Proper hosting configuration and secure deployment practices.</p>
+                <div class="card fade">
+                    <span class="card-index">04</span>
+                    <h3>Secure Deployment</h3>
+                    <p>Verified DNS routing, SSL certificates, and clean production hosting configuration.</p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
+    <!-- WHY WE EXIST -->
+    <section class="section">
+        <div class="container fade">
+            <div class="section-header center">
+                <span class="section-label">Perspective</span>
+                <h2 class="section-title">Why We Exist</h2>
+            </div>
+            <p class="center-text">
+                Too many businesses settle for slow, generic templates that blur into the background.
+                NovaSyndicate Studios exists to close the gap between visual polish and technical execution &mdash;
+                delivering digital platforms that feel authoritative, load fast, and convert clearly.
+            </p>
+        </div>
+    </section>
 
-<!-- WHY WE EXIST -->
-<section class="section fade">
-    <div class="container">
-        <h2 class="section-title">Why We Exist</h2>
-        <p class="center-text">
-            Many businesses struggle with outdated or underperforming websites. 
-            NovaSyndicate Studios exists to bridge the gap between design and 
-            technical precision — delivering digital platforms that are 
-            visually strong, technically sound and strategically built.
-        </p>
-    </div>
-</section>
-
-
-<!-- CTA -->
-<section class="cta fade">
-    <div class="container">
-        <h2>Let’s Build Your Digital Presence.</h2>
-        <a href="contact.html" class="btn-primary">Start Now</a>
-    </div>
-</section>
-
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-panel fade">
+                <span class="eyebrow">Work With Us</span>
+                <h2>Let&rsquo;s Build Your Digital Presence.</h2>
+                <p>
+                    Share your goals and timeline, and we&rsquo;ll map out a tailored engineering plan for your site or platform.
+                </p>
+                <div class="btn-group center">
+                    <a href="contact.html" class="btn-primary">Start Now &rarr;</a>
+                    <a href="index.html#work" class="btn-secondary">View Case Studies</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <footer>
     <div class="container">
-        © 2026 NovaSyndicate Studios. All rights reserved.
-        <a href="terms.html" target="_blank" rel="noopener">Terms & Conditions</a>
-        <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand-link">
+                    <img src="assets/logo_bg.png" alt="NovaSyndicate Studios Logo">
+                    <div class="brand-text">
+                        <span class="brand-name">NovaSyndicate Studios</span>
+                        <span>Web Engineering &amp; Deployment</span>
+                    </div>
+                </a>
+                <p>
+                    A focused creative tech studio crafting fast, reliable websites and full-stack digital
+                    platforms for modern businesses.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Direct Channels</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:novasyndicate.studio@gmail.com">novasyndicate.studio@gmail.com</a></li>
+                    <li><a href="https://wa.me/919322342957" target="_blank" rel="noopener">WhatsApp: +91 9322342957</a></li>
+                    <li><a href="https://instagram.com/novasyndicatestudios" target="_blank" rel="noopener">Instagram: @novasyndicatestudios</a></li>
+                    <li><a href="https://t.me/NovaSyndicateBot" target="_blank" rel="noopener">Telegram: @NovaSyndicateBot</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 NovaSyndicate Studios. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
     </div>
 </footer>
 
 <script src="script.js"></script>
 </body>
-
 </html>
-
