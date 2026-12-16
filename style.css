@@ -943,15 +943,17 @@ header.menu-open::after {
 .nav a.nav-cta {
     margin-left: 6px;
     padding: 9px 18px;
-    background: var(--text-primary);
-    color: var(--bg-canvas);
-    font-weight: 600;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+    color: var(--accent-ink);
+    font-weight: 700;
     border: 1px solid transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px rgba(24, 230, 200, 0.2);
 }
 
 .nav a.nav-cta:hover {
-    background: var(--accent);
-    color: var(--accent-ink);
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px rgba(24, 230, 200, 0.3);
 }
 
 /* Animated Day / Night Sky Toggle */
@@ -1487,18 +1489,19 @@ h1, h2, h3, h4 {
 }
 
 .btn-primary {
-    background: var(--accent);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
     color: var(--accent-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 22px rgba(24, 230, 200, 0.2);
 }
 
 .btn-primary:hover {
-    background: var(--accent-hover);
+    filter: brightness(1.07);
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(24, 230, 200, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 30px rgba(24, 230, 200, 0.32);
 }
 
 html[data-theme="light"] .btn-primary:hover {
-    box-shadow: 0 10px 24px rgba(11, 122, 111, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 28px rgba(11, 122, 111, 0.28);
 }
 
 .btn-secondary {
@@ -1575,6 +1578,10 @@ html[data-theme="light"] .btn-primary:hover {
     font-size: 1.08em;
     font-weight: 400;
     color: var(--accent);
+}
+
+.nowrap {
+    white-space: nowrap;
 }
 
 .hero-lead {
@@ -1924,9 +1931,10 @@ html[data-theme="light"] .btn-primary:hover {
 }
 
 .filter-tab.active {
-    background: var(--text-primary);
-    border-color: var(--text-primary);
-    color: var(--bg-canvas);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+    border-color: transparent;
+    color: var(--accent-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(24, 230, 200, 0.22);
 }
 
 .skills-grid {
@@ -2008,7 +2016,8 @@ html[data-theme="light"] .btn-primary:hover {
     height: 100%;
     width: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-secondary) 100%);
+    box-shadow: 0 0 12px rgba(24, 230, 200, 0.45);
     transform-origin: left center;
     transform: scaleX(0);
     transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
@@ -2184,9 +2193,14 @@ html[data-theme="light"] .btn-primary:hover {
 }
 
 .case-card.is-featured .case-mockup-frame {
-    padding: 18px 18px 0;
+    padding: 20px;
     border-bottom: 0;
     border-right: 1px solid var(--border-hairline);
+}
+
+.case-card.is-featured .ui-window {
+    border-radius: 12px;
+    border-bottom: 1px solid var(--border-hairline);
 }
 
 .case-mockup-frame::after {
@@ -2483,9 +2497,10 @@ html[data-theme="light"] .btn-primary:hover {
 .case-actions {
     margin-top: auto;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px 12px;
     padding-top: 16px;
     border-top: 1px solid var(--border-hairline);
 }
@@ -3783,7 +3798,9 @@ footer {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: var(--bg-elevated);
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--border-strong);
     color: var(--text-primary);
     cursor: pointer;
@@ -5124,9 +5141,24 @@ html[data-theme="light"] .frost-card p {
         text-align: center;
     }
 
+    .studio-meta-bar {
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .studio-meta-item {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-pill);
+        padding: 4px 10px;
+        font-size: 10.5px;
+    }
+
     .back-to-top {
-        right: 16px;
-        bottom: 16px;
+        width: 38px;
+        height: 38px;
+        right: 14px;
+        bottom: 14px;
     }
 }
 
