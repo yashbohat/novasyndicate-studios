@@ -2581,6 +2581,369 @@
         animId = window.requestAnimationFrame(render);
     }
 
+    /* ---------------- Retro 2000s Twilight Fireflies ---------------- */
+    function initRetroFireflies() {
+        if (!document.body.classList.contains("retro2k-page")) return;
+
+        const canvas = document.getElementById("retroFirefliesCanvas");
+        if (!canvas || !canvas.getContext) return;
+
+        const btn = document.getElementById("retroFireflyBtn");
+        const label = document.getElementById("retroFireflyLabel");
+
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) return;
+
+        const ctx = canvas.getContext("2d");
+        let w = 0;
+        let h = 0;
+        let dpr = 1;
+        let denseMode = false;
+        let animId = 0;
+        let flies = [];
+
+        const isMobile = () => window.innerWidth <= 760;
+        const targetCount = () => {
+            if (isMobile()) return denseMode ? 28 : 15;
+            return denseMode ? 48 : 24;
+        };
+
+        const createFly = () => ({
+            x: Math.random() * (w || window.innerWidth),
+            y: Math.random() * (h || window.innerHeight),
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: -0.14 - Math.random() * 0.34,
+            r: 1.4 + Math.random() * 2.1,
+            phase: Math.random() * Math.PI * 2,
+            pulseFreq: 0.025 + Math.random() * 0.032,
+            swayFreq: 0.01 + Math.random() * 0.014,
+            warmKind: Math.random() < 0.72 ? "lime" : "peach"
+        });
+
+        const syncCount = () => {
+            const needed = targetCount();
+            while (flies.length < needed) flies.push(createFly());
+            if (flies.length > needed) flies.length = needed;
+        };
+
+        const resize = () => {
+            dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            canvas.style.width = `${w}px`;
+            canvas.style.height = `${h}px`;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            syncCount();
+        };
+
+        let tick = 0;
+        const render = () => {
+            if (document.hidden) {
+                animId = 0;
+                return;
+            }
+            tick += 1;
+            ctx.clearRect(0, 0, w, h);
+
+            const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
+            for (let i = 0; i < flies.length; i += 1) {
+                const f = flies[i];
+                f.x += f.vx + Math.sin(tick * f.swayFreq + f.phase) * 0.25;
+                f.y += f.vy;
+
+                if (f.y < -20 || f.x < -25 || f.x > w + 25) {
+                    flies[i] = createFly();
+                    flies[i].y = h + 14;
+                }
+
+                const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tick * f.pulseFreq + f.phase));
+                const glowR = f.r * (denseMode ? 5.2 : 4.2);
+
+                const rgb = isLight
+                    ? (f.warmKind === "lime" ? "138, 168, 42" : "212, 108, 62")
+                    : (f.warmKind === "lime" ? "220, 248, 122" : "255, 162, 112");
+
+                const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, glowR);
+                grad.addColorStop(0, `rgba(${rgb}, ${(pulse * (isLight ? 0.55 : 0.78)).toFixed(3)})`);
+                grad.addColorStop(0.45, `rgba(${rgb}, ${(pulse * 0.22).toFixed(3)})`);
+                grad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, glowR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = `rgba(255, 253, 232, ${(pulse * (isLight ? 0.65 : 0.92)).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r * 0.65, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            animId = window.requestAnimationFrame(render);
+        };
+
+        if (btn) {
+            btn.addEventListener("click", () => {
+                denseMode = !denseMode;
+                btn.setAttribute("aria-pressed", String(denseMode));
+                if (label) {
+                    label.textContent = denseMode ? "Fireflies: Summer Field" : "Fireflies: Twilight Glow";
+                }
+                syncCount();
+            });
+        }
+
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && !animId) {
+                animId = window.requestAnimationFrame(render);
+            }
+        });
+
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
+        flies = Array.from({ length: targetCount() }, createFly);
+        animId = window.requestAnimationFrame(render);
+    }
+
+    /* ---------------- Full-Page Your Name Ribbon Looping Around Contact Cards ---------------- */
+    function initContactMusubiRibbon() {
+        if (!document.body.classList.contains("retro2k-page")) return;
+
+        const svg = document.getElementById("contactMusubiSvg");
+        const core = document.getElementById("contactRibbonCore");
+        const glow = document.getElementById("contactRibbonGlow");
+        const sub = document.getElementById("contactRibbonSub");
+        const knot = document.getElementById("contactRibbonKnot");
+        const halo = document.getElementById("contactRibbonHalo");
+        if (!svg || !core || typeof core.getTotalLength !== "function") return;
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) return;
+
+        const docBox = (el) => {
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            const sx = window.scrollX || 0;
+            const sy = window.scrollY || 0;
+            return {
+                left: r.left + sx,
+                right: r.right + sx,
+                top: r.top + sy,
+                bottom: r.bottom + sy,
+                width: r.width,
+                height: r.height,
+                cx: r.left + sx + r.width * 0.5,
+                cy: r.top + sy + r.height * 0.5
+            };
+        };
+
+        const catmullRomToBezier = (pts) => {
+            if (pts.length < 2) return "";
+            let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+            const tension = 0.44;
+            for (let i = 0; i < pts.length - 1; i += 1) {
+                const p0 = pts[i === 0 ? i : i - 1];
+                const p1 = pts[i];
+                const p2 = pts[i + 1];
+                const p3 = pts[i + 2 < pts.length ? i + 2 : pts.length - 1];
+
+                const cp1x = p1[0] + ((p2[0] - p0[0]) / 6) * (tension / 0.5);
+                const cp1y = p1[1] + ((p2[1] - p0[1]) / 6) * (tension / 0.5);
+                const cp2x = p2[0] - ((p3[0] - p1[0]) / 6) * (tension / 0.5);
+                const cp2y = p2[1] - ((p3[1] - p1[1]) / 6) * (tension / 0.5);
+
+                d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+            }
+            return d;
+        };
+
+        let coreLen = 1;
+        let glowLen = 1;
+        let subLen = 1;
+        let currentProg = 0.25;
+        let targetProg = 0.25;
+        let rafId = 0;
+        let docH = 1;
+
+        const getScrollProgress = () => {
+            const viewReach = (window.scrollY || 0) + window.innerHeight * 0.80;
+            return Math.max(0.16, Math.min(1, viewReach / Math.max(1, docH)));
+        };
+
+        const renderRibbon = (prog) => {
+            const p = Math.max(0, Math.min(1, prog));
+            core.style.strokeDashoffset = String(coreLen * (1 - p));
+            if (glow) glow.style.strokeDashoffset = String(glowLen * (1 - p));
+            if (sub) sub.style.strokeDashoffset = String(subLen * (1 - Math.max(0, p - 0.03)));
+
+            if (knot || halo) {
+                const pt = core.getPointAtLength(Math.max(0, Math.min(coreLen, coreLen * p)));
+                if (knot) {
+                    knot.setAttribute("cx", pt.x.toFixed(1));
+                    knot.setAttribute("cy", pt.y.toFixed(1));
+                }
+                if (halo) {
+                    halo.setAttribute("cx", pt.x.toFixed(1));
+                    halo.setAttribute("cy", pt.y.toFixed(1));
+                }
+            }
+        };
+
+        const buildPath = () => {
+            const W = document.documentElement.clientWidth || window.innerWidth;
+            docH = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+            svg.setAttribute("viewBox", `0 0 ${W} ${docH}`);
+
+            const clampX = (x) => Math.max(12, Math.min(W - 12, x));
+            const pts = [];
+
+            const hero = docBox(document.querySelector(".retro-hero-card"));
+            const cards = Array.from(document.querySelectorAll("#retroContactGrid .contact-card"))
+                .map(docBox)
+                .filter(Boolean);
+            const brief = docBox(document.querySelector(".brief-box.retro-window"));
+            const cta = docBox(document.querySelector(".retro-cta-panel"));
+
+            pts.push([clampX(W * 0.86), 72]);
+
+            if (hero) {
+                pts.push([clampX(hero.right + 44), hero.top + hero.height * 0.28]);
+                pts.push([clampX(hero.right + 30), hero.bottom + 14]);
+                pts.push([clampX(hero.left - 34), hero.bottom + 34]);
+            }
+
+            if (cards.length) {
+                const rows = [];
+                cards.forEach((box) => {
+                    const existing = rows.find((row) => Math.abs(row[0].top - box.top) < 38);
+                    if (existing) existing.push(box);
+                    else rows.push([box]);
+                });
+
+                rows.forEach((row, rIdx) => {
+                    row.sort((a, b) => a.left - b.left);
+                    if (row.length === 1) {
+                        const c = row[0];
+                        if (rIdx % 2 === 0) {
+                            pts.push([clampX(c.left - 22), c.top + c.height * 0.24]);
+                            pts.push([clampX(c.left - 14), c.bottom + 14]);
+                            pts.push([clampX(c.right + 16), c.bottom + 18]);
+                        } else {
+                            pts.push([clampX(c.right + 22), c.top + c.height * 0.24]);
+                            pts.push([clampX(c.right + 14), c.bottom + 14]);
+                            pts.push([clampX(c.left - 16), c.bottom + 18]);
+                        }
+                        return;
+                    }
+
+                    if (rIdx % 2 === 0) {
+                        pts.push([clampX(row[0].left - 24), row[0].top + row[0].height * 0.18]);
+                        pts.push([row[0].cx, row[0].bottom + 16]);
+                        for (let i = 1; i < row.length; i += 1) {
+                            const prev = row[i - 1];
+                            const cur = row[i];
+                            const gapX = (prev.right + cur.left) * 0.5;
+                            if (i % 2 === 1) {
+                                pts.push([gapX, cur.top - 16]);
+                                pts.push([cur.cx, cur.top - 22]);
+                            } else {
+                                pts.push([gapX, cur.bottom + 16]);
+                                pts.push([cur.cx, cur.bottom + 18]);
+                            }
+                        }
+                        const last = row[row.length - 1];
+                        pts.push([clampX(last.right + 26), last.bottom + 16]);
+                    } else {
+                        const rev = [...row].reverse();
+                        pts.push([clampX(rev[0].right + 26), rev[0].top + rev[0].height * 0.20]);
+                        pts.push([rev[0].cx, rev[0].bottom + 18]);
+                        for (let i = 1; i < rev.length; i += 1) {
+                            const prev = rev[i - 1];
+                            const cur = rev[i];
+                            const gapX = (prev.left + cur.right) * 0.5;
+                            if (i % 2 === 1) {
+                                pts.push([gapX, cur.top - 16]);
+                                pts.push([cur.cx, cur.top - 20]);
+                            } else {
+                                pts.push([gapX, cur.bottom + 18]);
+                                pts.push([cur.cx, cur.bottom + 20]);
+                            }
+                        }
+                        const last = rev[rev.length - 1];
+                        pts.push([clampX(last.left - 26), last.bottom + 18]);
+                    }
+                });
+            }
+
+            if (brief) {
+                pts.push([clampX(brief.left - 24), brief.top + 54]);
+                pts.push([clampX(brief.left - 18), brief.bottom - 38]);
+                pts.push([brief.cx, brief.bottom + 20]);
+                pts.push([clampX(brief.right + 24), brief.bottom - 24]);
+            }
+
+            if (cta) {
+                pts.push([clampX(cta.right + 24), cta.top + cta.height * 0.45]);
+                pts.push([cta.cx, cta.bottom + 18]);
+                pts.push([clampX(cta.left - 22), cta.bottom + 32]);
+            }
+
+            pts.push([clampX(W * 0.52), docH - 36]);
+
+            const d = catmullRomToBezier(pts);
+            core.setAttribute("d", d);
+            if (glow) glow.setAttribute("d", d);
+            if (sub) sub.setAttribute("d", d);
+
+            coreLen = Math.max(1, core.getTotalLength());
+            glowLen = glow ? Math.max(1, glow.getTotalLength()) : coreLen;
+            subLen = sub ? Math.max(1, sub.getTotalLength()) : coreLen;
+
+            core.style.strokeDasharray = `${coreLen}`;
+            if (glow) glow.style.strokeDasharray = `${glowLen}`;
+            if (sub) sub.style.strokeDasharray = `${subLen}`;
+
+            targetProg = getScrollProgress();
+            currentProg = targetProg;
+            renderRibbon(currentProg);
+        };
+
+        const tick = () => {
+            const diff = targetProg - currentProg;
+            if (Math.abs(diff) < 0.001) {
+                currentProg = targetProg;
+                renderRibbon(currentProg);
+                rafId = 0;
+                return;
+            }
+            currentProg += diff * 0.18;
+            renderRibbon(currentProg);
+            rafId = window.requestAnimationFrame(tick);
+        };
+
+        const onScroll = () => {
+            targetProg = getScrollProgress();
+            if (!rafId) rafId = window.requestAnimationFrame(tick);
+        };
+
+        let resizeTimer = 0;
+        const onResize = () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(buildPath, 120);
+        };
+
+        buildPath();
+        window.addEventListener("load", buildPath, { once: true });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(buildPath);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onResize, { passive: true });
+    }
+
     /* ---------------- Initialize Studio Engine ---------------- */
     initStudioIntro();
     initPageLoader();
@@ -2614,4 +2977,6 @@
     initBriefComposer();
     initColdSnowPage();
     initNotebookBotanicals();
+    initRetroFireflies();
+    initContactMusubiRibbon();
 })();

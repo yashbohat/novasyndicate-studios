@@ -9,26 +9,27 @@
     <meta property="og:title" content="Contact &mdash; NovaSyndicate Studios">
     <meta property="og:description" content="Start your website or full-stack web application project with NovaSyndicate Studios.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://novasyndicate-studios.vercel.app/assets/og-image.png">
+    <meta property="og:image" content="https://novasyndicate-studios.vercel.app/assets/contact-retro-bg.webp">
     <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png?v=4">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=4">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4">
+    <link rel="preload" as="image" href="assets/contact-retro-bg.webp">
     <meta name="author" content="Yash Bohat - Founder &amp; Director, NovaSyndicate Studios">
     <script>
         (function () {
             try {
                 var saved = localStorage.getItem("ns_theme");
-                var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-                document.documentElement.setAttribute("data-theme", saved || preferred);
+                document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
             } catch (e) {}
+            document.documentElement.classList.add("js-enhanced");
         })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="retro2k-page">
 
 <div class="page-loader" id="pageLoader" role="status" aria-label="Loading NovaSyndicate Studios">
     <div class="loader-dots" aria-hidden="true">
@@ -37,6 +38,28 @@
         <span class="loader-dot-wrap"><span class="loader-dot"></span><span class="loader-shadow"></span></span>
     </div>
     <span class="loader-brand">NovaSyndicate Studios</span>
+</div>
+
+<!-- TWILIGHT FIREFLIES & DAPPLED LIGHT CANVAS -->
+<canvas class="retro-fireflies-canvas" id="retroFirefliesCanvas" aria-hidden="true"></canvas>
+
+<!-- FULL-PAGE YOUR NAME MUSUBI WINDING RIBBON (LOOPS AROUND ALL CARDS) -->
+<div class="contact-ribbon-layer" id="contactMusubiWrap" aria-hidden="true">
+    <svg class="contact-ribbon-svg" id="contactMusubiSvg" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="contactMusubiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff4d6d"/>
+                <stop offset="32%" stop-color="#ff9e64"/>
+                <stop offset="65%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#18e6c8"/>
+            </linearGradient>
+        </defs>
+        <path id="contactRibbonGlow" fill="none" stroke="url(#contactMusubiGrad)" stroke-width="11" stroke-linecap="round" opacity="0.24"/>
+        <path id="contactRibbonCore" fill="none" stroke="url(#contactMusubiGrad)" stroke-width="2.8" stroke-linecap="round"/>
+        <path id="contactRibbonSub" fill="none" stroke="url(#contactMusubiGrad)" stroke-width="1.35" stroke-dasharray="7 10" stroke-linecap="round" opacity="0.52"/>
+        <circle id="contactRibbonHalo" cx="0" cy="0" r="14" fill="url(#contactMusubiGrad)" opacity="0.30"/>
+        <circle id="contactRibbonKnot" cx="0" cy="0" r="5" fill="#fff7ed" stroke="#ff4d6d" stroke-width="2.2"/>
+    </svg>
 </div>
 
 <header id="header">
@@ -58,7 +81,7 @@
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="services.html">Services</a>
-                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="active">Contact</a>
                 <a href="#brief-builder" class="nav-cta">Start Project</a>
             </nav>
 
@@ -94,32 +117,55 @@
 </header>
 
 <main>
-    <!-- CONTACT HERO -->
-    <section class="contact-hero">
-        <div class="container contact-hero-content fade">
-            <span class="section-label">[ Start A Conversation ]</span>
-            <h1>Let&rsquo;s Build Something <em class="serif-italic">Serious</em>.</h1>
+    <!-- RETRO 2000s COASTAL DUSK HERO -->
+    <section class="contact-hero retro-hero">
+        <div class="retro-hero-backdrop" aria-hidden="true">
+            <img src="assets/contact-retro-bg.webp" alt="" width="1440" height="810" loading="eager" decoding="async" class="retro-hero-img">
+            <div class="retro-hero-veil"></div>
+            <div class="retro-scanlines"></div>
+        </div>
+
+        <div class="container contact-hero-content retro-hero-card fade">
+            <div class="retro-badge-row">
+                <span class="section-label retro-pill">[ 2003 LOG // STUDIO LINE ]</span>
+                <span class="retro-lcd-chip">
+                    <span class="lcd-dot" aria-hidden="true"></span>
+                    SIGNAL: FULL
+                </span>
+            </div>
+            <h1>Let&rsquo;s Build Something <em class="serif-italic">Unforgettable</em>.</h1>
             <p>
                 Whether you&rsquo;re launching a company website, shipping a custom web app, or upgrading
-                your storefront, we&rsquo;re ready to build something your customers trust immediately.
+                your storefront &mdash; send a direct signal and build something your customers trust immediately.
             </p>
-            <span class="contact-tagline">Professional &middot; Fast &middot; Reliable</span>
+            <div class="retro-hero-actions">
+                <a href="#brief-builder" class="btn-primary magnetic">Open Dispatch Window &rarr;</a>
+                <button type="button" class="btn-secondary retro-firefly-btn" id="retroFireflyBtn" aria-pressed="false">
+                    <span class="firefly-orb" aria-hidden="true"></span>
+                    <span id="retroFireflyLabel">Fireflies: Twilight Glow</span>
+                </button>
+            </div>
+            <span class="contact-tagline retro-epigraph">Sunset Coastline &middot; Direct Founder Line &middot; 24h Reply</span>
         </div>
     </section>
 
-    <!-- CONTACT METHODS & BRIEF COMPOSER -->
-    <section class="contact-section">
+    <!-- CONTACT METHODS & RETRO 2003 BRIEF COMPOSER -->
+    <section class="contact-section retro-section">
         <div class="container">
-            <div class="section-header center fade">
-                <span class="section-label">[ Direct Channels ]</span>
-                <h2 class="section-title">Reach the Studio Directly</h2>
+            <div class="section-header center fade retro-section-head">
+                <span class="section-label retro-pill">[ Direct Frequency Channels ]</span>
+                <h2 class="section-title">Reach the Studio <em class="serif-italic">Directly</em></h2>
                 <p class="section-sub">
-                    Choose any channel below or compose a structured brief. Direct studio response within 24 hours.
+                    Follow the red-thread connection across any channel below or dispatch a structured brief straight from our desk.
                 </p>
             </div>
 
-            <div class="contact-grid">
-                <div class="contact-card fade">
+            <div class="contact-grid retro-contact-grid" id="retroContactGrid">
+                <div class="contact-card retro-card fade">
+                    <div class="retro-card-top">
+                        <span class="retro-ch">CH-01 // MAIL</span>
+                        <span class="retro-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </div>
                     <div>
                         <span class="contact-card-label">Primary Inbox</span>
                         <h3>Email</h3>
@@ -131,7 +177,11 @@
                     </div>
                 </div>
 
-                <div class="contact-card fade">
+                <div class="contact-card retro-card fade">
+                    <div class="retro-card-top">
+                        <span class="retro-ch">CH-02 // FLIP SMS</span>
+                        <span class="retro-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </div>
                     <div>
                         <span class="contact-card-label">Fast Consultation</span>
                         <h3>WhatsApp</h3>
@@ -143,7 +193,11 @@
                     </div>
                 </div>
 
-                <div class="contact-card fade">
+                <div class="contact-card retro-card fade">
+                    <div class="retro-card-top">
+                        <span class="retro-ch">CH-03 // VISUAL FEED</span>
+                        <span class="retro-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </div>
                     <div>
                         <span class="contact-card-label">Social</span>
                         <h3>Instagram</h3>
@@ -154,7 +208,11 @@
                     </div>
                 </div>
 
-                <div class="contact-card fade">
+                <div class="contact-card retro-card fade">
+                    <div class="retro-card-top">
+                        <span class="retro-ch">CH-04 // INSTANT RELAY</span>
+                        <span class="retro-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </div>
                     <div>
                         <span class="contact-card-label">Bot Channel</span>
                         <h3>Telegram Support Bot</h3>
@@ -165,7 +223,11 @@
                     </div>
                 </div>
 
-                <div class="contact-card static fade">
+                <div class="contact-card retro-card static fade">
+                    <div class="retro-card-top">
+                        <span class="retro-ch">CH-05 // STUDIO DESK</span>
+                        <span class="retro-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </div>
                     <div>
                         <span class="contact-card-label">Studio Hours</span>
                         <h3>Location &amp; Timezone</h3>
@@ -177,73 +239,92 @@
                 </div>
             </div>
 
-            <!-- INTERACTIVE PROJECT BRIEF COMPOSER -->
-            <div class="brief-box fade" id="brief-builder">
-                <div class="brief-header">
-                    <span class="section-label">[ Quick Brief Composer ]</span>
-                    <h3>Prepare Your Project Brief</h3>
-                    <p>Fill out the essentials below and launch straight into WhatsApp, Gmail Web, or your mail app.</p>
+            <!-- RETRO 2003 DESKTOP MESSENGER BRIEF COMPOSER -->
+            <div class="brief-box retro-window fade" id="brief-builder">
+                <div class="retro-win-bar" aria-hidden="true">
+                    <div class="retro-win-title">
+                        <span class="win-led"></span>
+                        <span>NovaSyndicate Messenger 2003 &mdash; Project_Brief.exe</span>
+                    </div>
+                    <div class="retro-win-btns">
+                        <span>_</span>
+                        <span>[]</span>
+                        <span>x</span>
+                    </div>
                 </div>
 
-                <div class="brief-context-banner" id="briefContext" role="status" aria-live="polite"></div>
-
-                <form id="briefForm" novalidate>
-                    <div class="brief-form-grid">
-                        <div class="form-field">
-                            <label for="briefName">Your Name / Company</label>
-                            <input type="text" id="briefName" name="name" placeholder="e.g., Rohan Sharma / Apex Labs" required>
-                        </div>
-
-                        <div class="form-field">
-                            <label for="briefType">Project Type</label>
-                            <select id="briefType" name="type">
-                                <option value="Business Website">Business Website</option>
-                                <option value="Full-Stack Web App">Full-Stack Web App</option>
-                                <option value="Local Business Website">Restaurant &amp; Local Business</option>
-                                <option value="Portfolio Website">Portfolio Website</option>
-                                <option value="Landing Page">Landing Page</option>
-                                <option value="Redesign & Deployment">Website Redesign &amp; Deployment</option>
-                            </select>
-                        </div>
-
-                        <div class="form-field">
-                            <label for="briefTimeline">Target Timeline</label>
-                            <select id="briefTimeline" name="timeline">
-                                <option value="ASAP (1-2 weeks)">ASAP (1&ndash;2 weeks)</option>
-                                <option value="This Month (2-4 weeks)">This Month (2&ndash;4 weeks)</option>
-                                <option value="Flexible / Exploring">Flexible / Exploring</option>
-                            </select>
-                        </div>
-
-                        <div class="form-field">
-                            <label for="briefReference">Reference or Estimate Note (Optional)</label>
-                            <input type="text" id="briefReference" name="reference" placeholder="e.g., Similar to MentorIND / yoursite.com">
-                        </div>
-
-                        <div class="form-field full">
-                            <label for="briefNotes">Project Goals &amp; Key Requirements</label>
-                            <textarea id="briefNotes" name="notes" rows="4" placeholder="Briefly describe your business, target customers, and what pages or features you need..." required></textarea>
-                        </div>
+                <div class="retro-win-body">
+                    <div class="brief-header">
+                        <span class="section-label retro-pill">[ Quick Brief Composer ]</span>
+                        <h3>Prepare Your Project Brief</h3>
+                        <p>Fill out the essentials below and launch straight into WhatsApp, Gmail Web, or your mail app.</p>
                     </div>
 
-                    <div class="brief-actions">
-                        <button type="button" class="btn-primary" id="sendWhatsappBrief">Send via WhatsApp &rarr;</button>
-                        <button type="button" class="btn-secondary" id="sendGmailBrief">Open in Gmail (Web)</button>
-                        <button type="button" class="btn-secondary" id="sendEmailBrief">Default Mail App</button>
-                        <button type="button" class="btn-ghost" id="copyBriefBtn">Copy Brief Text</button>
-                    </div>
+                    <div class="brief-context-banner" id="briefContext" role="status" aria-live="polite"></div>
 
-                    <div class="brief-feedback" id="briefFeedback" role="status" aria-live="polite"></div>
-                </form>
+                    <form id="briefForm" novalidate>
+                        <div class="brief-form-grid">
+                            <div class="form-field">
+                                <label for="briefName">Your Name / Company</label>
+                                <input type="text" id="briefName" name="name" placeholder="e.g., Rohan Sharma / Apex Labs" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="briefType">Project Type</label>
+                                <select id="briefType" name="type">
+                                    <option value="Business Website">Business Website</option>
+                                    <option value="Full-Stack Web App">Full-Stack Web App</option>
+                                    <option value="Local Business Website">Restaurant &amp; Local Business</option>
+                                    <option value="Portfolio Website">Portfolio Website</option>
+                                    <option value="Landing Page">Landing Page</option>
+                                    <option value="Redesign & Deployment">Website Redesign &amp; Deployment</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="briefTimeline">Target Timeline</label>
+                                <select id="briefTimeline" name="timeline">
+                                    <option value="ASAP (1-2 weeks)">ASAP (1&ndash;2 weeks)</option>
+                                    <option value="This Month (2-4 weeks)">This Month (2&ndash;4 weeks)</option>
+                                    <option value="Flexible / Exploring">Flexible / Exploring</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="briefReference">Reference or Estimate Note (Optional)</label>
+                                <input type="text" id="briefReference" name="reference" placeholder="e.g., Similar to MentorIND / yoursite.com">
+                            </div>
+
+                            <div class="form-field full">
+                                <label for="briefNotes">Project Goals &amp; Key Requirements</label>
+                                <textarea id="briefNotes" name="notes" rows="4" placeholder="Briefly describe your business, target customers, and what pages or features you need..." required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="brief-actions">
+                            <button type="button" class="btn-primary" id="sendWhatsappBrief">Send via WhatsApp &rarr;</button>
+                            <button type="button" class="btn-secondary" id="sendGmailBrief">Open in Gmail (Web)</button>
+                            <button type="button" class="btn-secondary" id="sendEmailBrief">Default Mail App</button>
+                            <button type="button" class="btn-ghost" id="copyBriefBtn">Copy Brief Text</button>
+                        </div>
+
+                        <div class="brief-feedback" id="briefFeedback" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+
+                <div class="retro-win-status" aria-hidden="true">
+                    <span>STATUS: ONLINE (IST)</span>
+                    <span>CHATS CONNECTED: YASH BOHAT &mdash; DIRECT DISPATCH</span>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- FINAL CTA -->
-    <section class="cta">
+    <section class="cta retro-cta">
         <div class="container">
-            <div class="cta-panel fade">
-                <span class="section-label">[ Direct Studio Line ]</span>
+            <div class="cta-panel retro-cta-panel fade">
+                <span class="section-label retro-pill">[ Direct Studio Line ]</span>
                 <h2>Ready to Upgrade Your Online Presence?</h2>
                 <p>
                     Let&rsquo;s discuss your goals and turn them into a fast, trustworthy digital asset.
