@@ -45,11 +45,9 @@
 <div class="studio-intro" id="studioIntro" role="status" aria-label="Welcome to NovaSyndicate Studios">
     <button type="button" class="intro-skip" id="skipIntro">Skip Intro &rarr;</button>
     <div class="intro-stage">
-        <div class="intro-top-row">
-            <span class="intro-mark">
-                <img src="assets/logo-mark.svg" alt="NovaSyndicate Studios Logo">
-            </span>
-            <span class="intro-kicker">NovaSyndicate Studios</span>
+        <div class="intro-logo-wrap">
+            <span class="intro-cosmic-ring" aria-hidden="true"></span>
+            <img src="assets/studio-logo.jpg" alt="NovaSyndicate Studios Official Logo" class="intro-logo-img">
         </div>
 
         <div class="intro-greeting-cycle" id="introGreetingCycle" aria-hidden="true">Namaste &middot; Welcome</div>
@@ -59,7 +57,7 @@
         </div>
 
         <div class="intro-sub-mask">
-            <p class="intro-sub-text">Crafting <strong>high-trust websites</strong> &amp; scalable digital systems.</p>
+            <p class="intro-sub-text">Engineering <strong>high-trust websites</strong> &amp; scalable digital systems.</p>
         </div>
 
         <div class="intro-bottom-row">
@@ -97,6 +95,11 @@
                 <a href="contact.html">Contact</a>
                 <a href="contact.html" class="nav-cta">Start Project</a>
             </nav>
+
+            <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick navigation menu" title="Quick Menu (Ctrl+K)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <kbd>Ctrl+K</kbd>
+            </button>
 
             <button type="button" class="theme-toggle sky-toggle" id="themeToggle" aria-label="Switch color theme" aria-pressed="false" title="Toggle Day / Night Mode">
                 <span class="sky-scene" aria-hidden="true">
@@ -774,41 +777,54 @@
         </div>
     </section>
 
-    <!-- PROCESS SECTION -->
-    <section class="section">
+    <!-- PROCESS SECTION / INTERACTIVE CLIENT ROADMAP -->
+    <section class="section" id="roadmap">
         <div class="container">
             <div class="section-header fade">
                 <span class="section-label">[ 06 / How We Ship ]</span>
                 <h2 class="section-title">A Four-Step Studio Workflow</h2>
                 <p class="section-sub">
-                    Transparent milestones from initial strategy call to production deployment.
+                    Click any milestone below to inspect exact deliverables from discovery call to live domain launch.
                 </p>
             </div>
 
-            <div class="grid grid-4">
-                <div class="card fade">
-                    <span class="card-index">01</span>
+            <div class="grid grid-4" role="tablist" aria-label="Delivery workflow milestones">
+                <button type="button" class="card process-step active fade" data-step="0" role="tab" aria-selected="true">
+                    <span class="card-index">01 &middot; DAY 1&ndash;2</span>
                     <h3>Discovery &amp; Scope</h3>
-                    <p>Align on business goals, target buyers, required pages or features, and realistic delivery milestones.</p>
-                </div>
+                    <p>Align on business goals, target buyers, required pages or features, and clear delivery milestones.</p>
+                </button>
 
-                <div class="card fade">
-                    <span class="card-index">02</span>
+                <button type="button" class="card process-step fade" data-step="1" role="tab" aria-selected="false">
+                    <span class="card-index">02 &middot; DAY 3&ndash;7</span>
                     <h3>Design Architecture</h3>
                     <p>Establish typography, layout hierarchy, interactive states, and mobile responsiveness before build-out.</p>
-                </div>
+                </button>
 
-                <div class="card fade">
-                    <span class="card-index">03</span>
+                <button type="button" class="card process-step fade" data-step="2" role="tab" aria-selected="false">
+                    <span class="card-index">03 &middot; WEEK 2&ndash;3</span>
                     <h3>Engineering &amp; QA</h3>
                     <p>Write clean, fast, accessible frontend and full-stack code tested across desktop and mobile viewports.</p>
-                </div>
+                </button>
 
-                <div class="card fade">
-                    <span class="card-index">04</span>
+                <button type="button" class="card process-step fade" data-step="3" role="tab" aria-selected="false">
+                    <span class="card-index">04 &middot; LAUNCH</span>
                     <h3>Deployment &amp; Handoff</h3>
                     <p>Connect your custom domain, verify HTTPS and SEO tags, launch live, and hand over full repository ownership.</p>
+                </button>
+            </div>
+
+            <div class="milestone-drawer fade" id="milestoneDrawer" role="tabpanel" aria-live="polite">
+                <div>
+                    <span class="milestone-phase" id="milestonePhase">Phase 01 &middot; Day 1&ndash;2</span>
+                    <h3 id="milestoneTitle">Discovery, Positioning &amp; Technical Blueprint</h3>
+                    <p id="milestoneDesc">We map your core client offer, audit existing links or competitors, lock page architecture, and share a clear milestone plan before writing code.</p>
                 </div>
+                <ul class="milestone-list" id="milestoneList">
+                    <li>Scope &amp; sitemap blueprint confirmed</li>
+                    <li>Fixed timeline &amp; milestone schedule</li>
+                    <li>Direct WhatsApp / Email check-in channel</li>
+                </ul>
             </div>
         </div>
     </section>

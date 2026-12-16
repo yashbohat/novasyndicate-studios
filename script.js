@@ -45,7 +45,7 @@
 
         let revealed = false;
         const startTime = Date.now();
-        const MIN_INTRO_MS = 1750;
+        const MIN_INTRO_MS = 2050;
 
         const revealPortfolio = () => {
             if (revealed) return;
@@ -73,7 +73,7 @@
             scheduleReveal();
         } else {
             window.addEventListener("load", scheduleReveal, { once: true });
-            setTimeout(revealPortfolio, 2500);
+            setTimeout(revealPortfolio, 2700);
         }
     }
 
@@ -1235,6 +1235,270 @@
         }
     }
 
+    /* ---------------- Subtle 3D Perspective Tilt ---------------- */
+    function initPerspectiveTilt() {
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        document.querySelectorAll(".hero-showcase, .case-card").forEach((el) => {
+            el.addEventListener("pointermove", (event) => {
+                const rect = el.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const nx = (event.clientX - rect.left) / rect.width - 0.5;
+                const ny = (event.clientY - rect.top) / rect.height - 0.5;
+                el.classList.add("is-tilting");
+                el.style.setProperty("--tilt-x", `${(-ny * 6).toFixed(2)}deg`);
+                el.style.setProperty("--tilt-y", `${(nx * 6).toFixed(2)}deg`);
+            });
+
+            el.addEventListener("pointerleave", () => {
+                el.classList.remove("is-tilting");
+                el.style.setProperty("--tilt-x", "0deg");
+                el.style.setProperty("--tilt-y", "0deg");
+            });
+        });
+    }
+
+    /* ---------------- Interactive Client Delivery Roadmap ---------------- */
+    function initDeliveryRoadmap() {
+        const steps = document.querySelectorAll(".process-step[data-step]");
+        const phaseEl = document.getElementById("milestonePhase");
+        const titleEl = document.getElementById("milestoneTitle");
+        const descEl = document.getElementById("milestoneDesc");
+        const listEl = document.getElementById("milestoneList");
+        if (!steps.length || !phaseEl || !titleEl || !descEl || !listEl) return;
+
+        const ROADMAP = [
+            {
+                phase: "Phase 01 \u00B7 Day 1\u20132",
+                title: "Discovery, Positioning & Technical Blueprint",
+                desc: "We map your core client offer, audit existing links or competitors, lock page architecture, and share a clear milestone plan before writing code.",
+                items: [
+                    "Scope & sitemap blueprint confirmed",
+                    "Fixed timeline & milestone schedule",
+                    "Direct WhatsApp / Email check-in channel"
+                ]
+            },
+            {
+                phase: "Phase 02 \u00B7 Day 3\u20137",
+                title: "Design Architecture & Interactive Prototype",
+                desc: "We craft your typography hierarchy, color tokens (Dark & Light parity), mobile navigation flows, and bespoke card/UI previews for review.",
+                items: [
+                    "Live staging preview URL on Vercel",
+                    "Desktop & mobile layout sign-off",
+                    "Refined copy hierarchy & CTA placement"
+                ]
+            },
+            {
+                phase: "Phase 03 \u00B7 Week 2\u20133",
+                title: "Clean Full-Stack Build & Cross-Device QA",
+                desc: "We build fast, dependency-light frontend and full-stack modules, test every interactive state, and audit speed and accessibility.",
+                items: [
+                    "Responsive testing across viewports",
+                    "SEO meta, Open Graph & sitemap verification",
+                    "Zero console errors & optimized payloads"
+                ]
+            },
+            {
+                phase: "Phase 04 \u00B7 Launch Day",
+                title: "Custom Domain, SSL & 100% Ownership Handover",
+                desc: "We connect your domain DNS, enforce HTTPS, run final live link verification, and hand over full repository ownership.",
+                items: [
+                    "Custom domain DNS & SSL active",
+                    "Full Git repository & code handoff",
+                    "Post-launch support & maintenance readiness"
+                ]
+            }
+        ];
+
+        steps.forEach((step) => {
+            step.addEventListener("click", () => {
+                const idx = Number(step.getAttribute("data-step")) || 0;
+                const data = ROADMAP[idx];
+                if (!data) return;
+
+                steps.forEach((s) => {
+                    const active = s === step;
+                    s.classList.toggle("active", active);
+                    s.setAttribute("aria-selected", String(active));
+                });
+
+                phaseEl.textContent = data.phase;
+                titleEl.textContent = data.title;
+                descEl.textContent = data.desc;
+                listEl.innerHTML = "";
+                data.items.forEach((text) => {
+                    const li = document.createElement("li");
+                    li.textContent = text;
+                    listEl.appendChild(li);
+                });
+            });
+        });
+    }
+
+    /* ---------------- Studio Command Palette (Ctrl+K) ---------------- */
+    function initCommandPalette() {
+        const trigger = document.getElementById("cmdTrigger");
+        const isNested = window.location.pathname.split("/").filter(Boolean).includes("work");
+        const prefix = isNested ? "../" : "";
+
+        const backdrop = document.createElement("div");
+        backdrop.className = "cmd-backdrop";
+        backdrop.id = "commandPalette";
+        backdrop.setAttribute("role", "dialog");
+        backdrop.setAttribute("aria-modal", "true");
+        backdrop.setAttribute("aria-label", "Studio Quick Command Menu");
+        backdrop.setAttribute("aria-hidden", "true");
+        backdrop.innerHTML = `
+            <div class="cmd-dialog">
+                <div class="cmd-input-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input type="text" id="cmdInput" placeholder="Jump to case studies, estimator, live sites, or actions..." autocomplete="off">
+                </div>
+                <div class="cmd-list" id="cmdList" role="listbox"></div>
+                <div class="cmd-footer">
+                    <span>Up/Down to navigate &middot; Enter to run</span>
+                    <span>ESC to close</span>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(backdrop);
+
+        const input = document.getElementById("cmdInput");
+        const listEl = document.getElementById("cmdList");
+
+        const COMMANDS = [
+            { title: "Featured Work & Case Studies", hint: "Section", run: () => { window.location.href = `${prefix}index.html#work`; } },
+            { title: "Estimate Project Scope (INR / USD)", hint: "Calculator", run: () => { window.location.href = `${prefix}index.html#estimator`; } },
+            { title: "Before vs. After Redesign Slider", hint: "Compare", run: () => { window.location.href = `${prefix}index.html#redesignSlider`; } },
+            { title: "Case Study: MentorIND", hint: "Full-Stack", run: () => { window.location.href = `${prefix}work/mentorind.html`; } },
+            { title: "Visit Live: mentorind.com", hint: "External \u2197", run: () => { window.open("https://mentorind.com/", "_blank", "noopener"); } },
+            { title: "Case Study: Ventoryx", hint: "Operations App", run: () => { window.location.href = `${prefix}work/ventoryx.html`; } },
+            { title: "Visit Live: Ventoryx App", hint: "External \u2197", run: () => { window.open("https://ventoryx-sales-inventory-vhyp.arcada.app/login", "_blank", "noopener"); } },
+            { title: "Case Study: Sai Supermart", hint: "Storefront", run: () => { window.location.href = `${prefix}work/sai-supermart.html`; } },
+            { title: "Services & Capabilities", hint: "Page", run: () => { window.location.href = `${prefix}services.html`; } },
+            { title: "About NovaSyndicate Studios", hint: "Page", run: () => { window.location.href = `${prefix}about.html`; } },
+            { title: "Start a Project / Brief Builder", hint: "Contact", run: () => { window.location.href = `${prefix}contact.html#brief-builder`; } },
+            { title: "Switch Day / Night Theme", hint: "Action", run: () => { document.getElementById("themeToggle")?.click(); } },
+            {
+                title: "Copy Studio Email (novasyndicate.studio@gmail.com)",
+                hint: "Clipboard",
+                run: async () => {
+                    try {
+                        await copyText(STUDIO_EMAIL);
+                        showToast(`Copied: ${STUDIO_EMAIL}`);
+                    } catch (_e) {
+                        showToast(STUDIO_EMAIL);
+                    }
+                }
+            },
+            { title: "Message on WhatsApp", hint: "External \u2197", run: () => { window.open(`https://wa.me/${STUDIO_WHATSAPP}`, "_blank", "noopener"); } }
+        ];
+
+        let filtered = COMMANDS.slice();
+        let selectedIdx = 0;
+
+        const closePalette = () => {
+            backdrop.classList.remove("open");
+            backdrop.setAttribute("aria-hidden", "true");
+        };
+
+        const renderList = () => {
+            if (!listEl) return;
+            listEl.innerHTML = "";
+            if (!filtered.length) {
+                const empty = document.createElement("div");
+                empty.className = "cmd-item";
+                empty.textContent = "No matching studio routes or actions.";
+                listEl.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach((cmd, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = idx === selectedIdx ? "cmd-item selected" : "cmd-item";
+                btn.setAttribute("role", "option");
+                btn.setAttribute("aria-selected", String(idx === selectedIdx));
+
+                const titleSpan = document.createElement("span");
+                titleSpan.className = "cmd-item-title";
+                titleSpan.textContent = cmd.title;
+
+                const hintSpan = document.createElement("span");
+                hintSpan.className = "cmd-item-hint";
+                hintSpan.textContent = cmd.hint;
+
+                btn.appendChild(titleSpan);
+                btn.appendChild(hintSpan);
+                btn.addEventListener("click", () => {
+                    closePalette();
+                    cmd.run();
+                });
+                listEl.appendChild(btn);
+            });
+        };
+
+        const openPalette = () => {
+            filtered = COMMANDS.slice();
+            selectedIdx = 0;
+            if (input) input.value = "";
+            renderList();
+            backdrop.classList.add("open");
+            backdrop.setAttribute("aria-hidden", "false");
+            setTimeout(() => input?.focus(), 30);
+        };
+
+        trigger?.addEventListener("click", openPalette);
+
+        input?.addEventListener("input", () => {
+            const q = input.value.trim().toLowerCase();
+            filtered = COMMANDS.filter(
+                (c) => c.title.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q)
+            );
+            selectedIdx = 0;
+            renderList();
+        });
+
+        input?.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowDown") {
+                event.preventDefault();
+                if (filtered.length) {
+                    selectedIdx = (selectedIdx + 1) % filtered.length;
+                    renderList();
+                }
+            } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                if (filtered.length) {
+                    selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length;
+                    renderList();
+                }
+            } else if (event.key === "Enter" && filtered[selectedIdx]) {
+                event.preventDefault();
+                const chosen = filtered[selectedIdx];
+                closePalette();
+                chosen.run();
+            }
+        });
+
+        backdrop.addEventListener("click", (event) => {
+            if (event.target === backdrop) closePalette();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+                event.preventDefault();
+                if (backdrop.classList.contains("open")) {
+                    closePalette();
+                } else {
+                    openPalette();
+                }
+            } else if (event.key === "Escape" && backdrop.classList.contains("open")) {
+                closePalette();
+            }
+        });
+    }
+
     /* ---------------- Initialize Studio Engine ---------------- */
     initStudioIntro();
     initPageLoader();
@@ -1249,6 +1513,9 @@
     initRevealAnimations();
     initCardSpotlight();
     initNavbarSpotlight();
+    initPerspectiveTilt();
+    initDeliveryRoadmap();
+    initCommandPalette();
     initSkillFilter();
     initBeforeAfterSlider();
     initScopeEstimator();
