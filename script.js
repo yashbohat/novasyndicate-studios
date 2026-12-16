@@ -15,6 +15,68 @@
     const STUDIO_WHATSAPP = "919322342957";
     const THEME_STORAGE_KEY = "ns_theme";
 
+    /* ---------------- Studio Intro & Hello Reveal ---------------- */
+    function initStudioIntro() {
+        const intro = document.getElementById("studioIntro");
+        if (!intro) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            intro.classList.add("is-leaving");
+            return;
+        }
+
+        document.body.classList.add("intro-active");
+
+        const skipBtn = document.getElementById("skipIntro");
+        const cycleEl = document.getElementById("introGreetingCycle");
+        const greetings = ["Namaste \u00B7 Welcome", "Bonjour \u00B7 Hola", "Digital Engineering Studio"];
+        let greetingIndex = 0;
+
+        const cycleTimer = cycleEl
+            ? setInterval(() => {
+                  greetingIndex += 1;
+                  if (greetingIndex < greetings.length) {
+                      cycleEl.textContent = greetings[greetingIndex];
+                  } else {
+                      clearInterval(cycleTimer);
+                  }
+              }, 520)
+            : null;
+
+        let revealed = false;
+        const startTime = Date.now();
+        const MIN_INTRO_MS = 1750;
+
+        const revealPortfolio = () => {
+            if (revealed) return;
+            revealed = true;
+            if (cycleTimer) clearInterval(cycleTimer);
+            intro.classList.add("is-leaving");
+            document.body.classList.remove("intro-active");
+        };
+
+        const scheduleReveal = () => {
+            const elapsed = Date.now() - startTime;
+            const remaining = Math.max(0, MIN_INTRO_MS - elapsed);
+            setTimeout(revealPortfolio, remaining);
+        };
+
+        skipBtn?.addEventListener("click", revealPortfolio);
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !revealed) {
+                revealPortfolio();
+            }
+        });
+
+        if (document.readyState === "complete") {
+            scheduleReveal();
+        } else {
+            window.addEventListener("load", scheduleReveal, { once: true });
+            setTimeout(revealPortfolio, 2500);
+        }
+    }
+
     /* ---------------- 3-Dot Bouncing Preloader ---------------- */
     function initPageLoader() {
         const loader = document.getElementById("pageLoader");
@@ -1174,6 +1236,7 @@
     }
 
     /* ---------------- Initialize Studio Engine ---------------- */
+    initStudioIntro();
     initPageLoader();
     initThemeToggle();
     initStudioClock();
